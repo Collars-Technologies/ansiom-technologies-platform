@@ -1,0 +1,2013 @@
+[
+  {
+    "id": "stone-engraving-single-heavy-duty",
+    "division": "stone",
+    "status": "available",
+    "category": "Stone Engraving CNC",
+    "tag": "Single Head",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "Single Head Heavy-Duty Stone Engraving CNC",
+    "series": "Industrial Granite & Marble Engraving Machine (1530)",
+    "description": "Heavy-duty 3D stone carving CNC router for monument, headstone, and slab engraving. Built with a rigid structure, HIWIN linear rails, and NK105 control for consistent production output.",
+    "image": "/machines/stone-engraving-single-heavy-duty.png",
+    "specs": [
+      "Working area: 2000×3000×400 mm+",
+      "Spindle: 7.5 kW water-cooled",
+      "Rails: 30mm HIWIN square",
+      "Controller: NK105 G2/G3"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Working Area (options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Structure",
+        "value": "Heavy-duty body structure"
+      },
+      {
+        "key": "Drive Motors",
+        "value": "1.5 kW full servo motor & driver"
+      },
+      {
+        "key": "Linear Guides",
+        "value": "30mm HIWIN square guide rails"
+      },
+      {
+        "key": "Transmission",
+        "value": "Helical rack & pinion with planetary gearbox"
+      },
+      {
+        "key": "Spindle",
+        "value": "7.5 kW water cooling spindle, up to 24,000 rpm"
+      },
+      {
+        "key": "Table",
+        "value": "T-slot table with stainless steel (SS) bed"
+      },
+      {
+        "key": "Control System",
+        "value": "NK105 G2/G3"
+      },
+      {
+        "key": "Lubrication",
+        "value": "Auto oiling system"
+      },
+      {
+        "key": "Software / Formats",
+        "value": "ArtCAM, G-code, USB interface"
+      }
+    ],
+    "features": [
+      "Heavy-duty welded construction",
+      "30mm HIWIN rails for accuracy",
+      "Auto oiling for long life",
+      "Production-ready for granite and marble"
+    ],
+    "applications": [
+      "Monument & headstone engraving",
+      "3D relief carving on slabs",
+      "Lettering and pattern engraving",
+      "Decorative stone panels"
+    ],
+    "applicationImages": [
+      "/usecases/engraving.svg",
+      "/usecases/pillar.svg",
+      "/usecases/fabrication.svg"
+    ]
+  },
+  {
+    "id": "stone-engraving-double-head",
+    "division": "stone",
+    "status": "available",
+    "category": "Stone Engraving CNC",
+    "tag": "Double Head",
+    "tagColor": "text-secondary bg-secondary/10 border-secondary/20",
+    "name": "Double Head Stone Engraving CNC",
+    "series": "Dual-Head High-Efficiency Stone CNC Center",
+    "description": "Dual-spindle stone engraving CNC for higher throughput—run two identical jobs simultaneously for faster production in granite and marble engraving workflows.",
+    "image": "/machines/stone-engraving-double-head.png",
+    "specs": [
+      "Working area: 2000×3000×400 mm+",
+      "Spindle: 2×7.5 kW",
+      "Rails: 30mm HIWIN",
+      "Controller: NK105 G2/G3"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Working Area (options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Structure",
+        "value": "Heavy-duty body structure"
+      },
+      {
+        "key": "Drive Motors",
+        "value": "1.5 kW full servo motor & driver"
+      },
+      {
+        "key": "Linear Guides",
+        "value": "30mm HIWIN square guide rails"
+      },
+      {
+        "key": "Transmission",
+        "value": "Helical rack & pinion with planetary gearbox"
+      },
+      {
+        "key": "Spindles",
+        "value": "2 × 7.5 kW water cooling spindles, up to 24,000 rpm"
+      },
+      {
+        "key": "Table",
+        "value": "T-slot table with stainless steel (SS) bed"
+      },
+      {
+        "key": "Control System",
+        "value": "NK105 G2/G3"
+      },
+      {
+        "key": "Lubrication",
+        "value": "Auto oiling system"
+      },
+      {
+        "key": "Software / Formats",
+        "value": "ArtCAM, G-code, USB interface"
+      }
+    ],
+    "features": [
+      "Dual independent engraving heads",
+      "Higher throughput for batch work",
+      "Auto oiling + robust transmission",
+      "Designed for mass-production engraving"
+    ],
+    "applications": [
+      "Batch headstone engraving",
+      "Twin-part production (ornaments)",
+      "Mass production of stone signage",
+      "Decorative carving series jobs"
+    ],
+    "applicationImages": [
+      "/usecases/engraving.svg",
+      "/usecases/fabrication.svg",
+      "/usecases/cutting.svg"
+    ]
+  },
+  {
+    "id": "stone-engraving-2445-without-bed",
+    "division": "stone",
+    "status": "available",
+    "category": "Stone Engraving CNC",
+    "tag": "Large Format",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "2445 Stone Engraving CNC (Without Bed)",
+    "series": "Large Format Stone Slab CNC",
+    "description": "Large-format stone engraving CNC designed for slab engraving workflows. Configurable working sizes and high-rigidity motion system with NK105 control.",
+    "image": "/machines/stone-engraving-2445-without-bed.png",
+    "specs": [
+      "Working area: up to 2450×4600×600",
+      "Servo: Yakotec 1.5 kW",
+      "Rails: 30mm HIWIN",
+      "Controller: NK105 G3"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Working Area (options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Drive Motors",
+        "value": "Yakotec 1.5 kW servo motor & driver"
+      },
+      {
+        "key": "Linear Guides",
+        "value": "30mm HIWIN square guide rails"
+      },
+      {
+        "key": "Transmission",
+        "value": "Helical rack & pinion with planetary gearbox"
+      },
+      {
+        "key": "Spindle",
+        "value": "7.5 kW water cooling spindle, up to 24,000 rpm"
+      },
+      {
+        "key": "Control System",
+        "value": "NK105 G3"
+      },
+      {
+        "key": "Lubrication",
+        "value": "Auto oiling system"
+      },
+      {
+        "key": "Software / Formats",
+        "value": "ArtCAM, G-code, USB interface"
+      }
+    ],
+    "features": [
+      "Large-format slab workflows",
+      "Servo motion for accuracy",
+      "Reliable control and connectivity",
+      "Optimized for engraving and carving"
+    ],
+    "applications": [
+      "Large stone slab engraving",
+      "Architectural cladding patterns",
+      "Decorative panels",
+      "Custom stone signage"
+    ],
+    "applicationImages": [
+      "/usecases/engraving.svg",
+      "/usecases/fabrication.svg",
+      "/usecases/cutting.svg"
+    ]
+  },
+  {
+    "id": "dual-75kw-rotating-saw-blade-cnc",
+    "division": "stone",
+    "status": "available",
+    "category": "Stone Cutting CNC",
+    "tag": "Rotating Blade",
+    "tagColor": "text-secondary bg-secondary/10 border-secondary/20",
+    "name": "Dual 7.5 kW Rotating Saw Blade CNC",
+    "series": "Stone Cutting CNC | 360° Rotation",
+    "description": "Dual-blade stone cutting CNC with 360° rotating capability for faster cuts and flexible angle operations. Designed with heavy-duty frame and auto lubrication for production cutting.",
+    "image": "/machines/dual-75kw-rotating-saw-blade-cnc.png",
+    "specs": [
+      "Blades: 2×7.5 kW",
+      "Rotation: 360°",
+      "Rails: HIWIN 25mm",
+      "Controller: NK105 G2 (4-axis)"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Working Area (options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Structure",
+        "value": "Heavy-duty welded steel tube frame"
+      },
+      {
+        "key": "Transmission",
+        "value": "Gear and rack system"
+      },
+      {
+        "key": "Linear Guides",
+        "value": "Taiwan HIWIN 25mm square rails (X, Y, Z)"
+      },
+      {
+        "key": "Control System",
+        "value": "NK105 G2 (4-axis)"
+      },
+      {
+        "key": "Drive System",
+        "value": "YAKO hybrid servo motors & drivers"
+      },
+      {
+        "key": "Saw Blades",
+        "value": "Dual 7.5 kW saw blades (360° rotating)"
+      },
+      {
+        "key": "Table",
+        "value": "PVC + aluminum T-slot table"
+      },
+      {
+        "key": "Cooling",
+        "value": "Stainless steel water tank"
+      },
+      {
+        "key": "Lubrication",
+        "value": "Automatic oil lubrication system"
+      }
+    ],
+    "features": [
+      "Angle cutting flexibility",
+      "Heavy-duty tube frame",
+      "Auto lubrication",
+      "Stone cutting ready cooling"
+    ],
+    "applications": [
+      "Straight slab cutting",
+      "Angle cuts for countertops",
+      "Basic chamfer operations",
+      "Production stone processing"
+    ],
+    "applicationImages": [
+      "/usecases/cutting.svg",
+      "/usecases/fabrication.svg",
+      "/usecases/engraving.svg"
+    ]
+  },
+  {
+    "id": "dual-75kw-fixed-saw-blade-cnc",
+    "division": "stone",
+    "status": "available",
+    "category": "Stone Cutting CNC",
+    "tag": "Fixed Blade",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "Dual 7.5 kW Fixed Saw Blade CNC",
+    "series": "Stone Cutting CNC | High Throughput",
+    "description": "Dual-blade fixed stone cutting CNC optimized for speed and stability in straight cutting operations. A production workhorse with heavy-duty frame and automatic lubrication.",
+    "image": "/machines/dual-75kw-fixed-saw-blade-cnc.png",
+    "specs": [
+      "Blades: 2×7.5 kW",
+      "Controller: NK105 G2 (3-axis)",
+      "Rails: HIWIN 25mm",
+      "Cooling: SS water tank"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Working Area (options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Structure",
+        "value": "Heavy-duty welded steel tube frame"
+      },
+      {
+        "key": "Transmission",
+        "value": "Gear and rack system"
+      },
+      {
+        "key": "Linear Guides",
+        "value": "Taiwan HIWIN 25mm square rails (X, Y, Z)"
+      },
+      {
+        "key": "Control System",
+        "value": "NK105 G2 (3-axis)"
+      },
+      {
+        "key": "Drive System",
+        "value": "YAKO hybrid servo motors & drivers"
+      },
+      {
+        "key": "Saw Blades",
+        "value": "Dual 7.5 kW saw blades (fixed)"
+      },
+      {
+        "key": "Table",
+        "value": "PVC + aluminum T-slot table"
+      },
+      {
+        "key": "Cooling",
+        "value": "Stainless steel water tank"
+      },
+      {
+        "key": "Lubrication",
+        "value": "Automatic oil lubrication system"
+      }
+    ],
+    "features": [
+      "Stable straight-cut output",
+      "Heavy-duty frame",
+      "Auto lubrication",
+      "Production cutting workflow"
+    ],
+    "applications": [
+      "High-volume straight cuts",
+      "Stone slab sizing",
+      "Workshop cutting operations",
+      "Standard processing workflows"
+    ],
+    "applicationImages": [
+      "/usecases/cutting.svg",
+      "/usecases/fabrication.svg",
+      "/usecases/engraving.svg"
+    ]
+  },
+  {
+    "id": "semi-spindle-and-lathe-cnc",
+    "division": "stone",
+    "status": "available",
+    "category": "Multipurpose Stone CNC",
+    "tag": "Multifunction",
+    "tagColor": "text-secondary bg-secondary/10 border-secondary/20",
+    "name": "SEMI Spindle and Lathe CNC",
+    "series": "Engraving + Saw + Rotary",
+    "description": "Multifunction stone CNC combining engraving spindles, blade saw, and rotary axis for pillar work and mixed operations—ideal for workshops needing both detail and shaping.",
+    "image": "/machines/semi-spindle-and-lathe-cnc.png",
+    "specs": [
+      "Spindles: 2×7.5 kW",
+      "Saw blade: 15 kW (400mm)",
+      "Rotary: 600×3600 mm",
+      "Controller: NK105 G3 (4-axis)"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Control System",
+        "value": "NK105 G3 (4 axis)"
+      },
+      {
+        "key": "Spindles",
+        "value": "2 × 7.5 kW water-cooled spindles"
+      },
+      {
+        "key": "Saw Blades",
+        "value": "15 kW saw blades (400mm diameter)"
+      },
+      {
+        "key": "Rotary Axis",
+        "value": "(600 × 3600 mm) rotary units"
+      },
+      {
+        "key": "Rotary Motor",
+        "value": "2.3 kW servo motor with electronic brake"
+      },
+      {
+        "key": "Linear Guides",
+        "value": "Taiwan HIWIN 30mm square rails"
+      },
+      {
+        "key": "Lubrication",
+        "value": "Automatic oiling system"
+      }
+    ],
+    "features": [
+      "All-in-one mixed workflow machine",
+      "Rotary axis for pillar shaping",
+      "High power blade + spindles",
+      "Auto oiling for durability"
+    ],
+    "applications": [
+      "Pillar engraving and shaping",
+      "Mixed carving + cutting operations",
+      "Baluster production",
+      "Workshop multipurpose jobs"
+    ],
+    "applicationImages": [
+      "/usecases/pillar.svg",
+      "/usecases/engraving.svg",
+      "/usecases/cutting.svg"
+    ]
+  },
+  {
+    "id": "stone-profiling-single-head",
+    "division": "stone",
+    "status": "available",
+    "category": "Multipurpose Stone CNC",
+    "tag": "Profiling",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "Stone Single Head Profiling CNC Machine",
+    "series": "Profiling + Blade Saw",
+    "description": "Stone profiling CNC for edge shaping and profiling operations with a water-cooled spindle and blade saw—built for repeatable production profiles.",
+    "image": "/machines/stone-profiling-single-head.png",
+    "specs": [
+      "Spindle: 7.5 kW",
+      "Blade: 15 HP (400mm)",
+      "Rails: HIWIN 30mm",
+      "Controller: NK105 G3 (4-axis)"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Working Area (options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Frame",
+        "value": "Steel tube welded frame"
+      },
+      {
+        "key": "Transmission",
+        "value": "Gear and helical rack"
+      },
+      {
+        "key": "Linear Guides",
+        "value": "Taiwan HIWIN 30mm square rails"
+      },
+      {
+        "key": "Control System",
+        "value": "NK105 G3 (4 axis)"
+      },
+      {
+        "key": "Drive Motors",
+        "value": "AC 1.5 kW servo motors & drivers"
+      },
+      {
+        "key": "Spindle",
+        "value": "7.5 kW water-cooled spindle"
+      },
+      {
+        "key": "Saw Blade",
+        "value": "15 HP saw blade (400mm diameter)"
+      },
+      {
+        "key": "Cooling",
+        "value": "Stainless steel water tank"
+      },
+      {
+        "key": "Lubrication",
+        "value": "Automatic oiling system"
+      }
+    ],
+    "features": [
+      "Repeatable edge profiling",
+      "Rigid motion system",
+      "Stone-ready cooling",
+      "Auto oiling for durability"
+    ],
+    "applications": [
+      "Countertop edge profiling",
+      "Decorative moldings",
+      "Repeatable profile production",
+      "Workshop profiling operations"
+    ],
+    "applicationImages": [
+      "/usecases/cutting.svg",
+      "/usecases/fabrication.svg",
+      "/usecases/engraving.svg"
+    ]
+  },
+  {
+    "id": "stone-profiling-double-head",
+    "division": "stone",
+    "status": "available",
+    "category": "Multipurpose Stone CNC",
+    "tag": "Profiling",
+    "tagColor": "text-secondary bg-secondary/10 border-secondary/20",
+    "name": "Stone Double Head Profiling CNC Machine",
+    "series": "High Throughput Profiling",
+    "description": "Double head profiling CNC for higher throughput edge shaping and profiling—designed for production lines and batch processing.",
+    "image": "/machines/stone-profiling-double-head.png",
+    "specs": [
+      "Spindles: 2×7.5 kW",
+      "Blades: 2×15 HP",
+      "Rails: HIWIN 30mm",
+      "Controller: NK105 G3 (4-axis)"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Working Area (options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Frame",
+        "value": "Steel tube welded frame"
+      },
+      {
+        "key": "Transmission",
+        "value": "Gear and helical rack"
+      },
+      {
+        "key": "Linear Guides",
+        "value": "Taiwan HIWIN 30mm square rails"
+      },
+      {
+        "key": "Control System",
+        "value": "NK105 G3 (4 axis)"
+      },
+      {
+        "key": "Drive Motors",
+        "value": "AC 1.5 kW servo motors & drivers"
+      },
+      {
+        "key": "Spindles",
+        "value": "2 × 7.5 kW water-cooled spindles"
+      },
+      {
+        "key": "Saw Blades",
+        "value": "2 × 15 HP saw blades (400mm diameter)"
+      },
+      {
+        "key": "Cooling",
+        "value": "Stainless steel water tank"
+      },
+      {
+        "key": "Lubrication",
+        "value": "Automatic oiling system"
+      }
+    ],
+    "features": [
+      "Double output for production",
+      "Batch-ready configuration",
+      "Stone cutting + profiling",
+      "Auto lubrication system"
+    ],
+    "applications": [
+      "High-volume edge profiling",
+      "Countertop production lines",
+      "Decorative edge runs",
+      "Batch moldings"
+    ],
+    "applicationImages": [
+      "/usecases/cutting.svg",
+      "/usecases/fabrication.svg",
+      "/usecases/engraving.svg"
+    ]
+  },
+  {
+    "id": "stone-4axis-multipurpose-single-head",
+    "division": "stone",
+    "status": "available",
+    "category": "Multipurpose Stone CNC",
+    "tag": "4-Axis",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "Stone 4 Axis Single Head Multipurpose CNC Machine",
+    "series": "Rotary + Blade + Spindle",
+    "description": "Multipurpose 4-axis stone CNC with rotary axis support for pillar work and mixed carving/cutting operations.",
+    "image": "/machines/stone-4axis-multipurpose-single-head.png",
+    "specs": [
+      "Controller: NK105 G3",
+      "Rotary: 2× (600×3600)",
+      "Spindles: 2×7.5 kW",
+      "Blades: 2×15 HP"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Control System",
+        "value": "NK105 G3 (4 axis)"
+      },
+      {
+        "key": "Spindles",
+        "value": "2 × 7.5 kW water-cooled spindles"
+      },
+      {
+        "key": "Saw Blades",
+        "value": "2 × 15 HP (400mm diameter)"
+      },
+      {
+        "key": "Rotary Axis",
+        "value": "2 × (600 × 3600 mm) rotary units"
+      },
+      {
+        "key": "Rotary Motor",
+        "value": "2.3 kW servo motor with electronic brake"
+      },
+      {
+        "key": "Linear Guides",
+        "value": "Taiwan HIWIN 30mm square rails"
+      },
+      {
+        "key": "Lubrication",
+        "value": "Automatic oiling system"
+      }
+    ],
+    "features": [
+      "Rotary axis for pillars",
+      "Mixed workflow machine",
+      "Production-ready build",
+      "Auto lubrication"
+    ],
+    "applications": [
+      "Pillar and baluster making",
+      "Mixed carving + cutting jobs",
+      "Rotary engraving on columns",
+      "Workshop multipurpose production"
+    ],
+    "applicationImages": [
+      "/usecases/pillar.svg",
+      "/usecases/engraving.svg",
+      "/usecases/cutting.svg"
+    ]
+  },
+  {
+    "id": "stone-4axis-multipurpose-double-head",
+    "division": "stone",
+    "status": "available",
+    "category": "Multipurpose Stone CNC",
+    "tag": "4-Axis",
+    "tagColor": "text-secondary bg-secondary/10 border-secondary/20",
+    "name": "Stone 4 Axis Double Head Multipurpose CNC Machine",
+    "series": "Dual Head Rotary + Blade",
+    "description": "Dual-head multipurpose stone CNC with rotary axis support—built for higher throughput pillar work and mixed fabrication workflows.",
+    "image": "/machines/stone-4axis-multipurpose-double-head.png",
+    "specs": [
+      "Controller: NK105 G3",
+      "Rotary: 2× (600×3600)",
+      "Spindles: 2×7.5 kW",
+      "Blades: 2×15 HP"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Control System",
+        "value": "NK105 G3 (4 axis)"
+      },
+      {
+        "key": "Spindles",
+        "value": "2 × 7.5 kW water-cooled spindles"
+      },
+      {
+        "key": "Saw Blades",
+        "value": "2 × 15 HP (400mm diameter)"
+      },
+      {
+        "key": "Rotary Axis",
+        "value": "2 × (600 × 3600 mm) rotary units"
+      },
+      {
+        "key": "Rotary Motor",
+        "value": "2.3 kW servo motor with electronic brake"
+      },
+      {
+        "key": "Linear Guides",
+        "value": "Taiwan HIWIN 30mm square rails"
+      },
+      {
+        "key": "Lubrication",
+        "value": "Automatic oiling system"
+      }
+    ],
+    "features": [
+      "Higher throughput configuration",
+      "Rotary axis for columns",
+      "Stone blade + spindle operations",
+      "Auto lubrication system"
+    ],
+    "applications": [
+      "Batch pillar turning and engraving",
+      "High-throughput multipurpose jobs",
+      "Column processing",
+      "Workshop scale production"
+    ],
+    "applicationImages": [
+      "/usecases/pillar.svg",
+      "/usecases/engraving.svg",
+      "/usecases/fabrication.svg"
+    ]
+  },
+  {
+    "id": "stone-tilting-spindle-4axis-double-head",
+    "division": "stone",
+    "status": "available",
+    "category": "Multipurpose Stone CNC",
+    "tag": "Tilting A-Axis",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "4-Axis (Tilting Spindle) Double Head Stone CNC Machine",
+    "series": "A-Axis ±90°",
+    "description": "Double head stone CNC with heavy-duty tilting spindle (A-axis) for angled carving and fabrication tasks.",
+    "image": "/machines/stone-tilting-spindle-4axis-double-head.png",
+    "specs": [
+      "A-axis: ±90°",
+      "Controller: NK105 G3-5X",
+      "Spindles: 2×7.5 kW",
+      "Rails: 30mm HIWIN"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Tilting Head (A-axis)",
+        "value": "±90° spindle tilting"
+      },
+      {
+        "key": "Control System",
+        "value": "NK105 G3-5X"
+      },
+      {
+        "key": "Spindles",
+        "value": "2 × 7.5 kW water-cooled spindles (up to 24,000 rpm)"
+      },
+      {
+        "key": "Linear Guides",
+        "value": "30mm HIWIN square guide rails"
+      },
+      {
+        "key": "Transmission",
+        "value": "Helical rack & pinion with planetary gearbox"
+      },
+      {
+        "key": "Lubrication",
+        "value": "Auto oiling system"
+      }
+    ],
+    "features": [
+      "Tilting spindle for angled operations",
+      "Advanced controller for complex work",
+      "Heavy-duty build",
+      "Auto lubrication"
+    ],
+    "applications": [
+      "Angled carving & profiling",
+      "Complex edge work",
+      "Architectural features",
+      "Advanced stone fabrication"
+    ],
+    "applicationImages": [
+      "/usecases/fabrication.svg",
+      "/usecases/cutting.svg",
+      "/usecases/engraving.svg"
+    ]
+  },
+  {
+    "id": "stone-multifunction-tilting-rotary-blade",
+    "division": "stone",
+    "status": "available",
+    "category": "Multipurpose Stone CNC",
+    "tag": "Multifunction",
+    "tagColor": "text-secondary bg-secondary/10 border-secondary/20",
+    "name": "Double Head 4-Axis (Tilting) + Rotary + Blade Saw Stone CNC (Multifunction)",
+    "series": "Tilting + Rotary + Blade",
+    "description": "Multifunction stone CNC: tilting spindle head + second head with spindle/blade saw and rotary axis for maximum flexibility in column and fabrication workflows.",
+    "image": "/machines/stone-multifunction-tilting-rotary-blade.png",
+    "specs": [
+      "Tilting head: ±90°",
+      "Rotary: 600×3000",
+      "Controller: NK105 G3-5X",
+      "Spindles: 2×7.5 kW"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Control System",
+        "value": "NK105 G3-5X"
+      },
+      {
+        "key": "Tilting Head (A-axis)",
+        "value": "±90° spindle tilting"
+      },
+      {
+        "key": "Rotary Axis",
+        "value": "(600 × 3000 mm) rotary units"
+      },
+      {
+        "key": "Rotary Motor",
+        "value": "2.3 kW servo motor with electronic brake"
+      },
+      {
+        "key": "Spindles",
+        "value": "2 × 7.5 kW water-cooled spindles"
+      },
+      {
+        "key": "Lubrication",
+        "value": "Auto oiling system"
+      }
+    ],
+    "features": [
+      "Maximum flexibility in one platform",
+      "Tilting + rotary capabilities",
+      "Configured for pillar workflows",
+      "Production-ready reliability"
+    ],
+    "applications": [
+      "Pillar shaping + engraving",
+      "Complex column profiles",
+      "Mixed cutting and carving",
+      "Advanced workshop fabrication"
+    ],
+    "applicationImages": [
+      "/usecases/pillar.svg",
+      "/usecases/engraving.svg",
+      "/usecases/fabrication.svg"
+    ]
+  },
+  {
+    "id": "stone-lathe-single-pillar-multi-function",
+    "division": "stone",
+    "status": "available",
+    "category": "Stone CNC Lathes",
+    "tag": "Lathe",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "Single-Pillar Multi-Function CNC Lathe",
+    "series": "Pillar / Column Processing",
+    "description": "Stone CNC lathe designed for detailed work on a single pillar—supports engraving, rough shaping, and finishing workflows depending on configuration.",
+    "image": "/machines/stone-lathe-single-pillar-multi-function.png",
+    "specs": [
+      "Rotary axis: 1",
+      "Typical spindle: 5.5–7.5 kW",
+      "Saw: 11–15 kW",
+      "Voltage: 380V 3-phase"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Rotary Axis",
+        "value": "1"
+      },
+      {
+        "key": "Engraving Spindle",
+        "value": "1 (typical 5.5–7.5 kW)"
+      },
+      {
+        "key": "Saw Blade",
+        "value": "1 (typical 11–15 kW)"
+      },
+      {
+        "key": "Max Pillar Diameter",
+        "value": "400–800 mm (typical)"
+      },
+      {
+        "key": "Max Pillar Length",
+        "value": "1500–3000 mm (typical)"
+      },
+      {
+        "key": "Spindle Speed",
+        "value": "0–24,000 RPM (typical)"
+      }
+    ],
+    "features": [
+      "High-detail pillar work",
+      "Configurable tooling",
+      "Production-ready motion",
+      "Suitable for custom projects"
+    ],
+    "applications": [
+      "Roman pillars and columns",
+      "Custom sculpture-like pillar work",
+      "Decorative turning",
+      "Detailed engraving on columns"
+    ],
+    "applicationImages": [
+      "/usecases/pillar.svg",
+      "/usecases/engraving.svg",
+      "/usecases/fabrication.svg"
+    ]
+  },
+  {
+    "id": "stone-lathe-dual-pillar-basic",
+    "division": "stone",
+    "status": "available",
+    "category": "Stone CNC Lathes",
+    "tag": "Lathe",
+    "tagColor": "text-secondary bg-secondary/10 border-secondary/20",
+    "name": "Dual-Pillar Basic CNC Lathe",
+    "series": "High Efficiency Pillar Shaping",
+    "description": "Dual-pillar basic CNC lathe optimized for speed and efficiency—produce two pillars simultaneously for standard profiles and batch work.",
+    "image": "/machines/stone-lathe-dual-pillar-basic.png",
+    "specs": [
+      "Rotary axes: 2",
+      "Saw: 15–18.5 kW",
+      "Focus: speed/efficiency",
+      "Voltage: 380V 3-phase"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Rotary Axes",
+        "value": "2"
+      },
+      {
+        "key": "Saw Blade",
+        "value": "1 (shared)"
+      },
+      {
+        "key": "Max Pillar Diameter",
+        "value": "300–600 mm per pillar (typical)"
+      },
+      {
+        "key": "Max Pillar Length",
+        "value": "2000–3200 mm (typical)"
+      },
+      {
+        "key": "Travel Speed",
+        "value": "20,000–30,000 mm/min (typical)"
+      }
+    ],
+    "features": [
+      "Two pillars simultaneously",
+      "Optimized for standard profiles",
+      "Efficient batch production",
+      "Production-ready build"
+    ],
+    "applications": [
+      "Standard pillar shaping",
+      "Batch balusters",
+      "Repeatable column profiles",
+      "Production workshops"
+    ],
+    "applicationImages": [
+      "/usecases/pillar.svg",
+      "/usecases/cutting.svg",
+      "/usecases/fabrication.svg"
+    ]
+  },
+  {
+    "id": "stone-lathe-quad-pillar-high-efficiency",
+    "division": "stone",
+    "status": "available",
+    "category": "Stone CNC Lathes",
+    "tag": "Lathe",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "Quad-Pillar High-Efficiency CNC Lathe",
+    "series": "Mass Production",
+    "description": "High-volume CNC lathe designed for mass production of standard pillars and balusters with multi-axis rotary setup and high power cutting tools.",
+    "image": "/machines/stone-lathe-quad-pillar-high-efficiency.png",
+    "specs": [
+      "Rotary axes: 4",
+      "Saws: 2",
+      "High-volume output",
+      "Voltage: 380V 3-phase"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Rotary Axes",
+        "value": "4"
+      },
+      {
+        "key": "Cutting Blades",
+        "value": "2"
+      },
+      {
+        "key": "Max Pillar Diameter",
+        "value": "200–500 mm per pillar (typical)"
+      },
+      {
+        "key": "Max Pillar Length",
+        "value": "1500–3000 mm (typical)"
+      },
+      {
+        "key": "Travel Speed",
+        "value": "25,000–35,000 mm/min (typical)"
+      }
+    ],
+    "features": [
+      "Factory-scale throughput",
+      "Multiple pillars in one cycle",
+      "Optimized for uniform output",
+      "Production-focused design"
+    ],
+    "applications": [
+      "Mass production balusters",
+      "High-volume pillar batches",
+      "Uniform column production",
+      "Factory production lines"
+    ],
+    "applicationImages": [
+      "/usecases/pillar.svg",
+      "/usecases/fabrication.svg",
+      "/usecases/cutting.svg"
+    ]
+  },
+  {
+    "id": "stone-lathe-dual-pillar-dual-function",
+    "division": "stone",
+    "status": "available",
+    "category": "Stone CNC Lathes",
+    "tag": "Lathe",
+    "tagColor": "text-secondary bg-secondary/10 border-secondary/20",
+    "name": "Dual-Pillar Dual-Function CNC Lathe",
+    "series": "Speed + Detail (Dual Tools)",
+    "description": "Dual-pillar CNC lathe combining speed and detail with dual blades and dual engraving spindles—ideal for semi-custom paired production.",
+    "image": "/machines/stone-lathe-dual-pillar-dual-function.jpg",
+    "specs": [
+      "Rotary axes: 2",
+      "Blades: 2",
+      "Spindles: 2",
+      "Voltage: 380V 3-phase"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Rotary Axes",
+        "value": "2"
+      },
+      {
+        "key": "Cutting Blades",
+        "value": "2"
+      },
+      {
+        "key": "Engraving Spindles",
+        "value": "2"
+      },
+      {
+        "key": "Max Pillar Length",
+        "value": "2000–3600 mm (typical)"
+      },
+      {
+        "key": "Spindle Speed",
+        "value": "0–24,000 RPM (typical)"
+      }
+    ],
+    "features": [
+      "Two pillars with detailed engraving",
+      "Higher speed with dual tools",
+      "Suitable for paired ornate columns",
+      "Production-ready build"
+    ],
+    "applications": [
+      "Paired ornate columns",
+      "Semi-custom pillar production",
+      "Engraved pillar surfaces",
+      "High-output decorative work"
+    ],
+    "applicationImages": [
+      "/usecases/pillar.svg",
+      "/usecases/engraving.svg",
+      "/usecases/fabrication.svg"
+    ]
+  },
+  {
+    "id": "robotic-arm-7-axis-coming-soon",
+    "division": "stone",
+    "status": "coming_soon",
+    "category": "Robotic / Sculpture CNC",
+    "tag": "7-Axis",
+    "tagColor": "text-foreground/60 bg-muted border-border",
+    "name": "Robotic Arm 7 Axis",
+    "series": "Coming Soon",
+    "description": "7-axis robotic arm solution for complex sculpture carving and advanced stone machining workflows. Marked as coming soon until final configuration is published.",
+    "image": "/machines/robotic-arm-7-axis-coming-soon.png",
+    "specs": [
+      "Axis: 7",
+      "Category: Sculpture",
+      "Status: Coming Soon",
+      "Contact: For details"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Status",
+        "value": "Coming Soon"
+      }
+    ],
+    "features": [
+      "Request technical details",
+      "Discuss your application"
+    ],
+    "applications": [
+      "Complex sculpture carving",
+      "Multi-angle machining",
+      "Advanced 3D relief work"
+    ],
+    "applicationImages": [
+      "/usecases/engraving.svg",
+      "/usecases/fabrication.svg"
+    ]
+  },
+  {
+    "id": "stone-bridge-saw-5axis-jusan",
+    "division": "stone",
+    "status": "available",
+    "category": "Stone Bridge Saws",
+    "tag": "5-Axis",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "5-Axis Stone Bridge Saw Cutting Machine",
+    "series": "(5+3) Stone Bridge Cutting Saw | Jusan System",
+    "description": "5-axis bridge saw cutting machine for advanced stone fabrication—supports complex miters, curves, and multi-angle cuts with touchscreen control and CAD/CAM import.",
+    "image": "/machines/stone-bridge-saw-5axis-jusan.jpg",
+    "specs": [
+      "Table: 3200×2000 mm",
+      "Blade: 360–700 mm",
+      "C-axis: 0–360°",
+      "A-axis: 0–180°"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Worktable Size",
+        "value": "3200 × 2000 mm"
+      },
+      {
+        "key": "Cutting Area (XYZ)",
+        "value": "3200 × 2000 × 300 mm"
+      },
+      {
+        "key": "Max Blade Diameter",
+        "value": "360–700 mm"
+      },
+      {
+        "key": "Control System",
+        "value": "Jusan System (Touchscreen)"
+      },
+      {
+        "key": "Main Motor Power",
+        "value": "15 kW"
+      },
+      {
+        "key": "Electric Spindle",
+        "value": "7.5 kW"
+      },
+      {
+        "key": "C-Axis",
+        "value": "0–360° blade rotation"
+      },
+      {
+        "key": "A-Axis",
+        "value": "0–180° blade tilting"
+      },
+      {
+        "key": "Formats",
+        "value": "CAD/CAM/DXF/G-code import"
+      },
+      {
+        "key": "Additional",
+        "value": "Camera, suction cup"
+      }
+    ],
+    "features": [
+      "Full 5-axis fabrication freedom",
+      "Touchscreen control workflow",
+      "Complex miter and chamfer cuts",
+      "CAD/CAM-ready production"
+    ],
+    "applications": [
+      "Countertop fabrication",
+      "Sink cutouts and complex bevels",
+      "Miter joints and chamfers",
+      "High-value stone fabrication"
+    ],
+    "applicationImages": [
+      "/usecases/cutting.svg",
+      "/usecases/fabrication.svg",
+      "/usecases/engraving.svg"
+    ]
+  },
+  {
+    "id": "diamond-wire-saw-cnc",
+    "division": "stone",
+    "status": "available",
+    "category": "Diamond Wire Saw",
+    "tag": "Wire Saw",
+    "tagColor": "text-secondary bg-secondary/10 border-secondary/20",
+    "name": "CNC Diamond Wire Saw Machine",
+    "series": "Granite / Marble Block Cutting & Profiling",
+    "description": "CNC diamond wire saw for granite/marble block cutting and profiling with variable wire speed, servo-driven motion, and DXF-support control.",
+    "image": "/machines/diamond-wire-saw-cnc.jpg",
+    "specs": [
+      "Max block: 20 ton",
+      "Wire speed: 0–40 m/s",
+      "Accuracy: ±0.2 mm",
+      "Main motor: 15 kW"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Max Cutting (X/Y/Z)",
+        "value": "3000 / 2000 / 1500 mm"
+      },
+      {
+        "key": "Max Block Weight",
+        "value": "20 ton"
+      },
+      {
+        "key": "Wire Speed",
+        "value": "0–40 m/s (variable)"
+      },
+      {
+        "key": "Main Motor",
+        "value": "15 kW"
+      },
+      {
+        "key": "Total Power",
+        "value": "25 kW"
+      },
+      {
+        "key": "Control",
+        "value": "CNC + PLC, touchscreen HMI, DXF support"
+      },
+      {
+        "key": "Cooling",
+        "value": "Water spray (2–4 m³/hr)"
+      }
+    ],
+    "features": [
+      "High-efficiency block cutting",
+      "DXF-driven automation",
+      "Servo-driven precision motion",
+      "Variable wire speed control"
+    ],
+    "applications": [
+      "Block cutting in processing plants",
+      "Profiling and shaping",
+      "High-efficiency slab production",
+      "Quarry/plant operations"
+    ],
+    "applicationImages": [
+      "/usecases/blockcut.svg",
+      "/usecases/cutting.svg",
+      "/usecases/fabrication.svg"
+    ]
+  },
+  {
+    "id": "stone-sculpture-carving-5-6-axis",
+    "division": "stone",
+    "status": "available",
+    "category": "Robotic / Sculpture CNC",
+    "tag": "5–6 Axis",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "5 and 6 Axis Sculpture Carving CNC",
+    "series": "Sculpture & Monument Carving",
+    "description": "Listed in our stone CNC catalogue as a dedicated sculpture carving configuration for complex 3D figures and large reliefs. Final axis count, rotary options, and tooling are specified per project—contact us for the technical sheet matching your material and block size.",
+    "image": "/machines/stone-sculpture-carving-5-6-axis.png",
+    "specs": [
+      "Axes: 5–6 (configurable)",
+      "Application: Sculpture & 3D carving",
+      "Motion: Industrial stone CNC platform",
+      "Quote: Full spec on request"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Catalogue designation",
+        "value": "5 and 6 axis sculpture carving machine"
+      },
+      {
+        "key": "Axes",
+        "value": "5–6 interpolated axes (configuration per quotation)"
+      },
+      {
+        "key": "Working area (typical options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Structure & motion (typical)",
+        "value": "Heavy-duty frame; HIWIN-class square rails; helical rack & pinion with planetary gearbox"
+      },
+      {
+        "key": "Spindle (typical)",
+        "value": "High-torque water-cooled stone spindle (power per configuration)"
+      },
+      {
+        "key": "Control (typical)",
+        "value": "Multi-axis capable CNC (NK105 family or equivalent, per build)"
+      },
+      {
+        "key": "Documentation",
+        "value": "Complete motor, inverter, and accessory tables supplied with formal quotation"
+      }
+    ],
+    "features": [
+      "Large 3D sculpture and figure work",
+      "Multi-axis tool orientation for undercuts",
+      "Built on production stone CNC architecture",
+      "Engineering review for your block size"
+    ],
+    "applications": [
+      "Temple and monument sculpture",
+      "Large 3D stone figures",
+      "Deep relief work",
+      "Custom art and replica projects"
+    ],
+    "applicationImages": [
+      "/usecases/engraving.svg",
+      "/usecases/pillar.svg",
+      "/usecases/fabrication.svg"
+    ]
+  },
+  {
+    "id": "stone-sculpture-carving-5-6-7-axis",
+    "division": "stone",
+    "status": "available",
+    "category": "Robotic / Sculpture CNC",
+    "tag": "5–7 Axis",
+    "tagColor": "text-secondary bg-secondary/10 border-secondary/20",
+    "name": "5, 6 and 7 Axis Sculpture Carving CNC",
+    "series": "Maximum Freedom Carving",
+    "description": "Catalogue configuration spanning five through seven interpolated axes for the most demanding sculpture programs—ideal when simultaneous rotary, tilt, and positioner axes are required. We confirm the exact kinematic layout and controller package for each order.",
+    "image": "/machines/stone-sculpture-carving-5-6-7-axis.png",
+    "specs": [
+      "Axes: 5–7 (project-specific)",
+      "Ideal: Complex multi-surface sculpture",
+      "Platform: Heavy stone CNC base",
+      "Engineering: Per application"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Catalogue designation",
+        "value": "5, 6 and 7 axis sculpture carving machine"
+      },
+      {
+        "key": "Axes",
+        "value": "5, 6, or 7 interpolated axes depending on configuration"
+      },
+      {
+        "key": "Working area (typical options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Structure & motion (typical)",
+        "value": "Heavy-duty welded frame; precision linear guides; servo-driven axes"
+      },
+      {
+        "key": "Spindle / wrist (typical)",
+        "value": "High-power water-cooled spindle; wrist/positioner options per layout"
+      },
+      {
+        "key": "Control (typical)",
+        "value": "Multi-axis CNC / CAM workflow (controller per build)"
+      },
+      {
+        "key": "Documentation",
+        "value": "Detailed axis diagram and spec tables with quotation"
+      }
+    ],
+    "features": [
+      "Highest axis count in the sculpture line-up",
+      "Suited to compound curves and undercuts",
+      "Coordinated rotary and tilt strategies",
+      "Factory-supported commissioning"
+    ],
+    "applications": [
+      "Advanced monument sculpture",
+      "Multi-sided figures in one setup",
+      "Complex 3D art pieces",
+      "Heritage restoration blocks"
+    ],
+    "applicationImages": [
+      "/usecases/engraving.svg",
+      "/usecases/fabrication.svg",
+      "/usecases/pillar.svg"
+    ]
+  },
+  {
+    "id": "stone-statue-double-head-making",
+    "division": "stone",
+    "status": "available",
+    "category": "Robotic / Sculpture CNC",
+    "tag": "Double Head",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "Double Head Statue Making CNC",
+    "series": "Statue & Figure Production",
+    "description": "Listed in the catalogue as “Double head blusture making machine” (statue making). Twin heads increase throughput for symmetric or paired statue work. Spindle count, spacing, and table length are finalized against your model height and material.",
+    "image": "/machines/stone-statue-double-head-making.jpeg",
+    "specs": [
+      "Heads: 2 (statue / figure work)",
+      "Throughput: Paired or symmetric jobs",
+      "Table: Long-format options",
+      "Quote: Spacing & Z travel"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Catalogue designation",
+        "value": "Double head blusture making machine (statue making)"
+      },
+      {
+        "key": "Heads",
+        "value": "2 × carving / milling heads (layout per quotation)"
+      },
+      {
+        "key": "Working area (typical options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Structure & motion (typical)",
+        "value": "Heavy-duty body; HIWIN-class rails; rack-and-pinion drives"
+      },
+      {
+        "key": "Spindles (typical)",
+        "value": "2 × water-cooled stone spindles (kW per configuration)"
+      },
+      {
+        "key": "Control (typical)",
+        "value": "Synchronized dual-head control (NK105 family or equivalent)"
+      },
+      {
+        "key": "Documentation",
+        "value": "Head spacing, fixturing, and motor tables with quotation"
+      }
+    ],
+    "features": [
+      "Parallel machining on two vertical surfaces",
+      "Higher output for statue batches",
+      "Shared catalogue motion package with engraving line",
+      "Custom fixture planning available"
+    ],
+    "applications": [
+      "Stone statues and busts",
+      "Temple figure pairs",
+      "Decorative human / animal forms",
+      "Large ornament series"
+    ],
+    "applicationImages": [
+      "/usecases/pillar.svg",
+      "/usecases/engraving.svg",
+      "/usecases/fabrication.svg"
+    ]
+  },
+  {
+    "id": "stone-carving-lathe-single-head-3-axis",
+    "division": "stone",
+    "status": "available",
+    "category": "Robotic / Sculpture CNC",
+    "tag": "Carving + Lathe",
+    "tagColor": "text-secondary bg-secondary/10 border-secondary/20",
+    "name": "Single Head Carving and Lathe (3 Axis) CNC",
+    "series": "Turn + Detail in One",
+    "description": "Catalogue entry: “Single head carving and lathe 3 axis machine”—combines rotary lathe-style work with a three-axis carving stack for columns, balusters, and turned pieces that also need relief or lettering. Rotary length and chuck style are specified per job.",
+    "image": "/machines/stone-carving-lathe-single-head-3-axis.png",
+    "specs": [
+      "Axes: 3 + rotary (typical)",
+      "Single carving head",
+      "Lathe: Rotary axis add-on",
+      "Control: Multi-axis capable"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Catalogue designation",
+        "value": "Single head carving and lathe 3 axis machine"
+      },
+      {
+        "key": "Axes",
+        "value": "3-axis Cartesian + rotary axis for turning / pillar work"
+      },
+      {
+        "key": "Working area (typical options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Rotary (typical)",
+        "value": "Rotary unit length and diameter per quotation (compare SEMI / lathe family)"
+      },
+      {
+        "key": "Spindle (typical)",
+        "value": "1 × water-cooled stone spindle"
+      },
+      {
+        "key": "Structure & motion (typical)",
+        "value": "Heavy-duty frame; servo drives; HIWIN-class guides"
+      },
+      {
+        "key": "Documentation",
+        "value": "Rotary motor, brake, and tailstock options in quotation pack"
+      }
+    ],
+    "features": [
+      "Turning plus surface carving without a second machine",
+      "Suited to columns and shafts",
+      "Single-head simplicity for smaller shops",
+      "Aligned with catalogue multipurpose stone range"
+    ],
+    "applications": [
+      "Balusters with carved bands",
+      "Column bases and capitals",
+      "Shafts with lettering",
+      "Rotary + flat relief combination"
+    ],
+    "applicationImages": [
+      "/usecases/pillar.svg",
+      "/usecases/engraving.svg",
+      "/usecases/cutting.svg"
+    ]
+  },
+  {
+    "id": "stone-carving-triple-head",
+    "division": "stone",
+    "status": "available",
+    "category": "Robotic / Sculpture CNC",
+    "tag": "Triple Head",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "Triple Head CNC Carving Machine",
+    "series": "High Throughput Carving",
+    "description": "From the catalogue line “3 head cnc carving machine”. Three independent or ganged heads for wide slabs or tripled output on repeat patterns—ideal for high-volume relief, panel, or tile-type production.",
+    "image": "/machines/stone-carving-triple-head.png",
+    "specs": [
+      "Heads: 3",
+      "Target: Wide panels / batch relief",
+      "Motion: Stone CNC platform",
+      "Spacing: Per quotation"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Catalogue designation",
+        "value": "3 head cnc carving machine"
+      },
+      {
+        "key": "Heads",
+        "value": "3 × carving heads (spacing and gantry width per build)"
+      },
+      {
+        "key": "Working area (typical options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Structure & motion (typical)",
+        "value": "Reinforced gantry for multi-head loading; rack & pinion; servo axes"
+      },
+      {
+        "key": "Spindles (typical)",
+        "value": "3 × water-cooled spindles (matched kW)"
+      },
+      {
+        "key": "Control (typical)",
+        "value": "Multi-head synchronized control"
+      },
+      {
+        "key": "Documentation",
+        "value": "Head pitch diagram and power schedule with quotation"
+      }
+    ],
+    "features": [
+      "Three times single-head coverage on suitable layouts",
+      "Batch production for repeat reliefs",
+      "Heavy gantry engineering",
+      "Dust and water management per stone shop standards"
+    ],
+    "applications": [
+      "Wide façade panels",
+      "Batch memorial panels",
+      "Flooring or cladding pattern runs",
+      "Industrial decorative series"
+    ],
+    "applicationImages": [
+      "/usecases/engraving.svg",
+      "/usecases/fabrication.svg",
+      "/usecases/cutting.svg"
+    ]
+  },
+  {
+    "id": "stone-sculpture-making-4-axis",
+    "division": "stone",
+    "status": "available",
+    "category": "Robotic / Sculpture CNC",
+    "tag": "4-Axis",
+    "tagColor": "text-secondary bg-secondary/10 border-secondary/20",
+    "name": "Sculpture Making CNC (4 Axis)",
+    "series": "4-Axis Sculpture Line",
+    "description": "Catalogue listing: “Scupture making cnc machine, 4 axis” (spelling as printed). Four-axis sculpture routing for indexed rotary work, simpler figures, and many monument jobs where a full five-axis wrist is not required.",
+    "image": "/machines/stone-sculpture-making-4-axis.png",
+    "specs": [
+      "Axes: 4",
+      "Focus: Sculpture & rotary detail",
+      "Control: 4-axis capable",
+      "Typical: Catalogue stone platform"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Catalogue designation",
+        "value": "Scupture making cnc machine, 4 axis"
+      },
+      {
+        "key": "Axes",
+        "value": "4-axis (3 linear + rotary indexer or equivalent)"
+      },
+      {
+        "key": "Working area (typical options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Structure & motion (typical)",
+        "value": "Heavy-duty stone CNC construction; precision guides"
+      },
+      {
+        "key": "Spindle (typical)",
+        "value": "Water-cooled stone spindle (kW per configuration)"
+      },
+      {
+        "key": "Control (typical)",
+        "value": "4-axis CNC (NK105 family or equivalent)"
+      },
+      {
+        "key": "Documentation",
+        "value": "Rotary fixture and program samples with quotation"
+      }
+    ],
+    "features": [
+      "Cost-effective entry to multi-axis sculpture",
+      "Rotary jobs without full five-axis complexity",
+      "Same service footprint as rest of stone line",
+      "Training on 4-axis CAM available"
+    ],
+    "applications": [
+      "4-sided statue indexing",
+      "Rotary relief on columns",
+      "Medium complexity 3D work",
+      "Workshop upgrade from pure 3-axis"
+    ],
+    "applicationImages": [
+      "/usecases/engraving.svg",
+      "/usecases/pillar.svg",
+      "/usecases/fabrication.svg"
+    ]
+  },
+  {
+    "id": "stone-sculpture-making-5-axis",
+    "division": "stone",
+    "status": "available",
+    "category": "Robotic / Sculpture CNC",
+    "tag": "5-Axis Sculpture",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "Sculpture Making CNC (5 Axis)",
+    "series": "5-Axis Sculpture Line",
+    "description": "Catalogue listing: “Sculpture making cnc machine 5 axis”. Continuous five-axis carving for deep undercuts, compound curves, and fine detail on large figures—distinct from our 5-axis bridge saw, which is optimized for slab cutting.",
+    "image": "/machines/stone-sculpture-making-5-axis.png",
+    "specs": [
+      "Axes: 5 (sculpture)",
+      "Use: Figures & deep 3D",
+      "Not a bridge saw",
+      "Spec: Per quotation"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Catalogue designation",
+        "value": "Sculpture making cnc machine 5 axis"
+      },
+      {
+        "key": "Axes",
+        "value": "5-axis simultaneous carving (wrist / fork layout per build)"
+      },
+      {
+        "key": "Working area (typical options)",
+        "value": "2000×3000×400 | 2000×3600×600 | 2000×4500×600 | 2450×4600×600 mm (custom)"
+      },
+      {
+        "key": "Structure & motion (typical)",
+        "value": "High-rigidity portal or gantry suited to carving forces"
+      },
+      {
+        "key": "Spindle (typical)",
+        "value": "High-torque water-cooled spindle; tool changer optional"
+      },
+      {
+        "key": "Control & CAM (typical)",
+        "value": "5-axis post and simulation supported on request"
+      },
+      {
+        "key": "Documentation",
+        "value": "Kinematic limits, reach diagram, and power tables with quotation"
+      }
+    ],
+    "features": [
+      "True 5-axis tool paths for sculpture",
+      "Better surface finish on compound curves",
+      "Separate from bridge-saw fabrication line",
+      "Application engineering included"
+    ],
+    "applications": [
+      "Fine art stone sculpture",
+      "Complex figure undercuts",
+      "Premium monument work",
+      "Architectural sculptural elements"
+    ],
+    "applicationImages": [
+      "/usecases/engraving.svg",
+      "/usecases/fabrication.svg",
+      "/usecases/pillar.svg"
+    ]
+  },
+  {
+    "id": "cnc-wood-coming-soon",
+    "division": "wood",
+    "status": "coming_soon",
+    "category": "CNC Wood Machines",
+    "tag": "Coming Soon",
+    "tagColor": "text-foreground/60 bg-muted border-border",
+    "name": "CNC Wood Machines",
+    "series": "Launching Soon",
+    "description": "Our CNC wood machine lineup is coming soon. Contact us for early access and specifications.",
+    "image": "/products/coming-soon.svg",
+    "specs": [
+      "Division: Wood",
+      "Status: Coming Soon",
+      "Updates: On request",
+      "Support: Available"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Status",
+        "value": "Coming Soon"
+      }
+    ],
+    "features": [
+      "Request early information",
+      "Get notified on launch"
+    ]
+  },
+  {
+    "id": "atl-3015-fiber-laser",
+    "division": "laser",
+    "status": "available",
+    "category": "Fiber Laser Cutting",
+    "tag": "Fiber Laser",
+    "tagColor": "text-primary bg-primary/10 border-primary/20",
+    "name": "ATL 3015 Fiber Laser Cutting Machine",
+    "series": "Ansiom Laser · ATL 1530 / 1540 Series · Metal Fabrication",
+    "description": "Industrial fiber laser cutting machine for metal fabrication — stainless steel, carbon steel, aluminum, copper, and alloys. The ATL 3015 platform (working area 1530×3050 mm) ships with Bochu FSCUT2000E + CypCut E control, MAX/Raycus fiber source options, Boci BLT310 auto-focus head, CE heavy-duty frame, and cast-aluminum gantry for high-speed sheet cutting.",
+    "image": "/machines/laser/laser-1.jpg",
+    "specs": [
+      "Working area: 1530×3050 mm",
+      "Laser: 3000W (1.5–12 kW options)",
+      "Idle speed: up to 120 m/min",
+      "Controller: Bochu FSCUT2000E"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Model",
+        "value": "ATL 3015-3000W (series ATL 1530 / 1540 and related formats)"
+      },
+      {
+        "key": "Working Area",
+        "value": "1530 × 3050 mm"
+      },
+      {
+        "key": "Laser Power",
+        "value": "3000W standard — optional 1500W, 2000W, 6000W, 12000W"
+      },
+      {
+        "key": "Laser Generator",
+        "value": "Raycus / MAX Photonics fiber source"
+      },
+      {
+        "key": "Laser Wavelength",
+        "value": "1064 nm (source center ~1080 ±5 nm per generator)"
+      },
+      {
+        "key": "Fiber Laser Cutting Head",
+        "value": "Boci BLT310 / Raytools — auto-focus, suited to ~3 kW class cutting"
+      },
+      {
+        "key": "Working Table",
+        "value": "Sawtooth / serrated support table (replaceable sections)"
+      },
+      {
+        "key": "Maximum Idle Running Speed",
+        "value": "120 m/min"
+      },
+      {
+        "key": "Maximum Acceleration",
+        "value": "1.2 G"
+      },
+      {
+        "key": "Position Accuracy",
+        "value": "±0.05 mm/m"
+      },
+      {
+        "key": "Repeat Positional Accuracy",
+        "value": "±0.02 mm"
+      },
+      {
+        "key": "Control System",
+        "value": "Bochu FSCUT2000E with CypCut E software (nesting, side patrol, obstacle avoidance)"
+      },
+      {
+        "key": "Position Type",
+        "value": "Red-dot positioning"
+      },
+      {
+        "key": "Machine Frame",
+        "value": "CE-standard heavy-duty welded frame with cast aluminum gantry"
+      },
+      {
+        "key": "Linear Guides",
+        "value": "Italy WKTe / PEK square linear rails"
+      },
+      {
+        "key": "Transmission",
+        "value": "Taiwan EBL / J&T gear; Z-axis TBI ball screw"
+      },
+      {
+        "key": "Servo Motors",
+        "value": "Inovance / Delta — X 850W, Y 850W, Z 400W"
+      },
+      {
+        "key": "Reducer",
+        "value": "France Motoreducer / DESBOER (or Italy Motovario class)"
+      },
+      {
+        "key": "Cooling System",
+        "value": "S&A / Tongfei / Hanli industrial water chiller"
+      },
+      {
+        "key": "Auxiliary Gas",
+        "value": "Oxygen, nitrogen, or air"
+      },
+      {
+        "key": "Power Consumption (typ.)",
+        "value": "≤ 17.2 kW average at ~80% cutting duty (3 kW class configuration)"
+      },
+      {
+        "key": "Working Voltage",
+        "value": "380 V / 50 Hz"
+      },
+      {
+        "key": "Fiber Module Working Life",
+        "value": "More than 100,000 hours"
+      },
+      {
+        "key": "Work Environment",
+        "value": "0–45 °C, moisture 45–85%"
+      },
+      {
+        "key": "Machine Dimension (L×W×H)",
+        "value": "4600 × 2800 × 1700 mm"
+      },
+      {
+        "key": "Net / Gross Weight",
+        "value": "Approx. 2250 kg"
+      },
+      {
+        "key": "Packing Volume",
+        "value": "Approx. 24 CBM — typically one 20GP container"
+      },
+      {
+        "key": "Delivery Time",
+        "value": "25–30 working days (season dependent)"
+      },
+      {
+        "key": "Warranty & Service",
+        "value": "One-year machine warranty; three-year support terms as quoted; 24-hour online service"
+      },
+      {
+        "key": "Included Consumables (typical)",
+        "value": "10× cutting nozzles, 5× protective mirrors, manual + video"
+      },
+      {
+        "key": "Electrical",
+        "value": "France Schneider Electric devices"
+      },
+      {
+        "key": "Optional Auxiliaries",
+        "value": "Air purifier, exhaust fan, air compressor + water tank + dryer"
+      }
+    ],
+    "features": [
+      "MAX / Raycus fiber source with Boci BLT310 auto-focus head",
+      "Bochu FSCUT2000E + CypCut E for nesting and production cutting",
+      "CE heavy-duty frame and aviation-grade cast aluminum gantry",
+      "Italy rails, Taiwan gearing, Inovance/Delta servos for high-speed accuracy"
+    ],
+    "applications": [
+      "Fiber laser cutting of carbon steel and stainless steel sheets",
+      "Precision nest cutting of thick plate, brackets, and flanges",
+      "High-speed contour cutting of gears, sprockets, and machine parts",
+      "Production cutting of hooks, combs, and heavy fabrication components",
+      "Clean-edge cutting of aluminum and alloy sheet for metal shops"
+    ],
+    "applicationImages": [
+      "/usecases/laser/metal-cut-action-1.jpg",
+      "/usecases/laser/metal-cut-action-2.jpg",
+      "/usecases/laser/cut-metal-05.jpg",
+      "/usecases/laser/cut-metal-08.jpg",
+      "/usecases/laser/cut-metal-12.jpg",
+      "/usecases/laser/cut-metal-15.jpg",
+      "/usecases/laser/cut-metal-06.jpg",
+      "/usecases/laser/cut-metal-16.jpg"
+    ],
+    "capabilities": [
+      "/machines/laser/laser-1.jpg",
+      "/machines/laser/laser-2.jpg",
+      "/machines/laser/laser-3.jpg",
+      "/machines/laser/laser-4.jpg"
+    ],
+    "cataloguePdf": "/catalogues/ansiom-atl-fiber-laser-catalogue.pdf",
+    "cataloguePages": [],
+    "catalogueSections": [
+      {
+        "id": "cover",
+        "label": "Cover",
+        "page": 1
+      },
+      {
+        "id": "machine-detail",
+        "label": "Machine Detail",
+        "page": 2
+      },
+      {
+        "id": "parameters",
+        "label": "Parameters",
+        "page": 4
+      },
+      {
+        "id": "cutting-data",
+        "label": "Cutting Data",
+        "page": 5
+      },
+      {
+        "id": "main-parts",
+        "label": "Main Parts",
+        "page": 7
+      },
+      {
+        "id": "optional",
+        "label": "Optional Parts",
+        "page": 11
+      },
+      {
+        "id": "consumables",
+        "label": "Consumables",
+        "page": 12
+      },
+      {
+        "id": "samples",
+        "label": "Samples",
+        "page": 13
+      },
+      {
+        "id": "cost",
+        "label": "Cost Analysis",
+        "page": 14
+      },
+      {
+        "id": "quality",
+        "label": "Quality",
+        "page": 17
+      },
+      {
+        "id": "production",
+        "label": "Production",
+        "page": 18
+      },
+      {
+        "id": "about",
+        "label": "About Us",
+        "page": 19
+      }
+    ]
+  },
+  {
+    "id": "automation-coming-soon",
+    "division": "automation",
+    "status": "coming_soon",
+    "category": "Automation",
+    "tag": "Coming Soon",
+    "tagColor": "text-foreground/60 bg-muted border-border",
+    "name": "Automation",
+    "series": "Launching Soon",
+    "description": "Automation solutions are coming soon. Contact us to explore your production goals.",
+    "image": "/products/coming-soon.svg",
+    "specs": [
+      "Division: Automation",
+      "Status: Coming Soon",
+      "Updates: On request",
+      "Support: Available"
+    ],
+    "fullSpecs": [
+      {
+        "key": "Status",
+        "value": "Coming Soon"
+      }
+    ],
+    "features": [
+      "Request early information",
+      "Get notified on launch"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+# Website on Netlify. Values such as addresses and secrets are set in the Netlify settings, never here:
+# see docs/deployment/free-tier-deployment-guide.md
+[build]
+  base = "frontend"
+  # The API must be awake, because the pages are filled from it.
+  command = "npm run build"
+  # Relative to the base folder
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"

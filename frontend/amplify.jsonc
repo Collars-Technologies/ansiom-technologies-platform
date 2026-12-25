@@ -1,0 +1,10 @@
+{
+  // Hosting of the website on AWS Amplify. See docs/deployment/free-tier-deployment-guide.md
+  "name": "ansiom-website",
+  "deploy": {
+    "install": "npm ci",
+    // Pinned to the version that was built and run on this project.
+    "build": "npx --yes @aws-amplifygen3/adapter-nextjs@1.1.1 build",
+    "output_directory": ".amplify"
+  }
+}

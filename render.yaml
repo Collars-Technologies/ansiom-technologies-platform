@@ -1,0 +1,70 @@
+# API on Render, used when "New Blueprint" is chosen there. It creates one free web service and nothing else.
+# "sync: false" means: Render asks for the value. Never write a value of those here.
+# What to enter: docs/deployment/free-tier-deployment-guide.md
+services:
+  - type: web
+    name: ansiom-api
+    runtime: docker
+    plan: free
+    # Cannot be changed later. The nearest one to India. Choose the same for the database.
+    region: singapore
+    branch: main
+    rootDir: backend
+    healthCheckPath: /actuator/health
+    # Every new version is started by hand. A new version can change the database for good.
+    autoDeployTrigger: "off"
+    envVars:
+      # Fixed values
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: SWAGGER_ENABLED
+        value: "false"
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: MEDIA_STORAGE
+        value: s3
+      - key: S3_REGION
+        value: auto
+      # Made by Render, never shown to anybody else
+      - key: JWT_SECRET
+        generateValue: true
+      # Addresses
+      - key: SITE_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: REVALIDATE_URL
+        sync: false
+      - key: MEDIA_PUBLIC_URL
+        sync: false
+      # The same value as at the website
+      - key: REVALIDATE_SECRET
+        sync: false
+      # Database (Neon)
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      # First administrator, only for an empty database
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Email (Resend)
+      - key: EMAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      # Files (Cloudflare R2)
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false

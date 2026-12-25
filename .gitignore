@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+target/
+node_modules/
+.next/
+.idea/
+.vscode/
+*.log
+backend/media/
+*.dump
+*.env.backup
+*.sql.gz
+*.tgz
+*.pem
+*.key
+.netlify/
+.DS_Store
+__pycache__/
+# Test results
+test-results/
+# Records of an editor extension
+.github/modernize/

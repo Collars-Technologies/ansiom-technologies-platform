@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+/* Colours, fonts and shapes from docs/phase-1/06-design-system.md. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #070e1d;
+  --color-text: #394556;
+  --color-soft: #475569;
+  --color-blue-500: #0f82e6;
+  --color-blue-700: #0b5cad;
+  --color-blue-800: #094a8c;
+  --color-gold-500: #fab505;
+  --color-gold-700: #8a5a00;
+  --color-surface: #f5f8fc;
+  --color-line: #dde4ee;
+  --color-control: #76849a;
+  --color-whatsapp: #0b7a43;
+  --color-whatsapp-dark: #086136;
+  --color-danger: #b42318;
+
+  /* Latin letters come from the first font, Devanagari from the second. */
+  --font-sans: var(--font-inter), var(--font-hindi), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-hindi), system-ui, sans-serif;
+
+  --text-hero: clamp(2.5rem, 1.7rem + 3.2vw, 4.75rem);
+  --text-h1: clamp(2.125rem, 1.6rem + 2.4vw, 3.75rem);
+  --text-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.875rem);
+  --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+
+  --radius-input: 10px;
+  --radius-card: 24px;
+  --shadow-raised: 0 12px 32px -12px rgb(7 14 29 / 0.18);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-page: 77.5rem;
+}
+
+@layer base {
+  html {
+    /* Keeps focused fields clear of the fixed header and the phone bar. */
+    scroll-padding: 6rem 0 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  /* Room for the vowel marks above and below Hindi letters. */
+  :lang(hi) :is(h1, h2, h3) {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blue-500);
+    outline-offset: 3px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+@utility page {
+  width: 100%;
+  max-width: calc(var(--container-page) + 2.5rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@utility section {
+  padding-block: clamp(4rem, 3rem + 4vw, 7rem);
+}
+
+/* Blue to gold. At least 3.4 contrast along its whole length. */
+@utility headline {
+  background: linear-gradient(100deg, #0b5cad 30%, #b87a00 80%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  @media (forced-colors: active) {
+    color: CanvasText;
+  }
+}
+
+/* The toolpath: one gold line that draws itself. pathLength="1" on the SVG path makes it work. */
+@utility toolpath {
+  fill: none;
+  stroke: var(--color-gold-500);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: draw 900ms var(--ease-out-soft) both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@utility rise {
+  animation: rise 500ms var(--ease-out-soft) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* The phone bar steps aside while someone types, so the keyboard does not push it over the form. */
+body:has(:is(input:not([type="checkbox"]), textarea):focus) .action-bar {
+  transform: translateY(110%);
+}
+
+/* Cards rise while they scroll into view. Browsers without scroll timelines simply show them. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    transform: translateY(40px);
+  }
+}
+
+/* Registration marks, the companion of the toolpath. */
+.corner-marks {
+  --mark: linear-gradient(var(--color-gold-500) 0 0);
+  background-image: var(--mark), var(--mark), var(--mark), var(--mark), var(--mark), var(--mark), var(--mark), var(--mark);
+  background-size: 22px 2px, 2px 22px;
+  background-position:
+    20px 20px, 20px 20px,
+    calc(100% - 20px) 20px, calc(100% - 20px) 20px,
+    20px calc(100% - 20px), 20px calc(100% - 20px),
+    calc(100% - 20px) calc(100% - 20px), calc(100% - 20px) calc(100% - 20px);
+  background-repeat: no-repeat;
+}
+
+/* One working pass of the drawn machine, shorter than five seconds, then it rests. Phones show it at
+   rest, because redrawing so many lines would keep them too busy. */
+[data-part] .toolpath {
+  animation: none;
+}
+@media (min-width: 1024px) {
+  .machine-working .toolpath {
+    animation: draw 4.2s linear both;
+  }
+  .machine-working .machine-gantry {
+    animation: gantry 4.6s ease-in-out;
+  }
+  .machine-working .machine-head {
+    animation: head 1.15s ease-in-out 4;
+  }
+}
+@keyframes gantry {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translate(-103.9px, -60px);
+  }
+  75% {
+    transform: translate(86.6px, 50px);
+  }
+}
+@keyframes head {
+  50% {
+    transform: translate(-26px, 15px);
+  }
+}
+
+/* The 3D hero takes over from the drawing. */
+.fade-in {
+  animation: fade-in 700ms ease-out;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.marquee-line {
+  /* Waits until the page has finished loading. */
+  animation: marquee 32s linear 3s infinite;
+}
+[data-paused] .marquee-line {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Gold tick in front of list items. */
+.tick {
+  position: relative;
+  padding-left: 2.25rem;
+}
+.tick::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 0.3rem;
+  width: 1.1rem;
+  height: 0.55rem;
+  border: solid var(--color-gold-500);
+  border-width: 0 0 3px 3px;
+  transform: rotate(-45deg);
+}
+
+/* Articles and other long texts. */
+.prose {
+  font-size: 1.125rem;
+}
+.prose > * {
+  max-width: 68ch;
+}
+.prose > * + * {
+  margin-top: 1.25rem;
+}
+.prose h2 {
+  margin-top: 3rem;
+  font-size: var(--text-h3);
+}
+.prose h3 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+}
+.prose :is(ul, ol) {
+  padding-left: 1.4rem;
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.5rem;
+}
+.prose li::marker {
+  color: var(--color-gold-700);
+}
+.prose a {
+  color: var(--color-blue-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose blockquote {
+  border-left: 4px solid var(--color-gold-500);
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.prose img {
+  border-radius: 1rem;
+}
+
+/* Tables of the admin panel. On phones every row becomes a card with the column names beside the values. */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.admin-table :is(th, td) {
+  padding: 0.5rem 0.875rem;
+  vertical-align: middle;
+}
+.admin-table th {
+  border-bottom: 1px solid var(--color-control);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.admin-table tbody tr + tr {
+  border-top: 1px solid var(--color-line);
+}
+@media (max-width: 767px) {
+  .admin-table thead {
+    display: none;
+  }
+  .admin-table tr {
+    display: block;
+    padding-block: 0.75rem;
+  }
+  .admin-table td {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.25rem;
+  }
+  .admin-table td::before {
+    content: attr(data-label);
+    font-size: 0.9375rem;
+  }
+  .admin-table td:empty,
+  .admin-table td[data-label=""]::before {
+    display: none;
+  }
+  .admin-table td[data-label=""] {
+    display: block;
+  }
+}
+
+/* Page changes. The header stays still; a machine photo grows from its card into the page. */
+::view-transition-group(*) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-line {
+    animation: none !important;
+  }
+  .marquee-button {
+    display: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

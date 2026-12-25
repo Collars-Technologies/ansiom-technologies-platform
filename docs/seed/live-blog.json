@@ -1,0 +1,356 @@
+[
+  {
+    "slug": "how-to-choose-cnc-bridge-saw",
+    "title": "How to Choose the Right CNC Bridge Saw for Your Stone Workshop",
+    "excerpt": "Selecting a CNC bridge saw is one of the most critical decisions for a stone fabrication business. Here's everything you need to know before investing.",
+    "category": "Buying Guide",
+    "date": "April 5, 2026",
+    "readTime": "6 min read",
+    "image": "/machines/at-cnc-3axis-bridge-saw.png",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "A CNC bridge saw is the backbone of any modern stone fabrication workshop. Whether you process granite countertops, marble slabs, or engineered stone, the right machine can double your output and cut rejection rates to near zero. But with so many models on the market — from 4-axis to 5-axis, from 15kW to 30kW — how do you choose?"
+      },
+      {
+        "type": "heading",
+        "text": "1. Understand Your Production Volume"
+      },
+      {
+        "type": "paragraph",
+        "text": "The first factor is daily slab throughput. If your workshop processes fewer than 20 slabs per day, a 4-axis bridge saw like the AT-Cubo 625 4A is more than adequate. For high-volume shops handling 50+ slabs per shift, a 5-axis machine with a larger table (3500×2200mm) and a more powerful spindle (22kW) ensures you never become a bottleneck."
+      },
+      {
+        "type": "heading",
+        "text": "2. Axis Count: 4-Axis vs 5-Axis"
+      },
+      {
+        "type": "paragraph",
+        "text": "A 4-axis bridge saw gives you X, Y, Z, and A (tilt) movement — enough for straight cuts and standard miter cuts up to 45°. A 5-axis machine adds a continuous C-axis (rotation), enabling 0°–90° miter cuts, edge profiling, curved cuts, and complex 3D shapes all from a single setup. If you handle high-value architectural stonework or custom kitchens, the 5-axis premium pays for itself quickly."
+      },
+      {
+        "type": "heading",
+        "text": "3. Spindle Power and Blade Size"
+      },
+      {
+        "type": "list",
+        "items": [
+          "15 kW / 625mm blade — Ideal for standard granite and marble up to 220mm depth",
+          "22 kW / 625mm blade — Required for hard stone, thick slabs, and high-speed production",
+          "Water cooling — Non-negotiable for blade life and cut quality on abrasive stone",
+          "Auto blade change — Valuable for shops that switch between blade sizes frequently"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "4. Control System and Software"
+      },
+      {
+        "type": "paragraph",
+        "text": "Modern CNC bridge saws should run an intuitive touchscreen controller with CAD/CAM import capability. AT CNC machines ship with the AT CNC Pro Controller (4-axis) or AT CNC 5X Pro Controller (5-axis), both supporting DXF import, automatic tool path generation, and remote diagnostics. Always verify that the software supports your CAD program before purchasing."
+      },
+      {
+        "type": "highlight",
+        "text": "Pro Tip: Always request a live cutting demo on your own stone type before finalising any bridge saw purchase. Edge finish, chipping, and dimensional accuracy vary significantly between machines even at the same spec level."
+      },
+      {
+        "type": "heading",
+        "text": "5. After-Sales Support"
+      },
+      {
+        "type": "paragraph",
+        "text": "A bridge saw is a long-term investment. Ensure your supplier provides on-site installation, operator training, spare parts availability, and at minimum a 1-year warranty on all mechanical and electrical components. Ansiom Technologies provides 24/7 technical support across 30+ countries with remote diagnostics capability."
+      }
+    ]
+  },
+  {
+    "slug": "fiber-laser-maintenance-tips",
+    "title": "5 Essential Maintenance Tips for Your Fiber Laser Cutting Machine",
+    "excerpt": "Proper maintenance of your fiber laser system prevents costly downtime and keeps cut quality at its peak. Follow these five practices every week.",
+    "category": "Maintenance",
+    "date": "March 28, 2026",
+    "readTime": "5 min read",
+    "image": "/blog-fiber-laser-maintenance.png",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "A fiber laser cutting machine is a high-precision instrument. Unlike traditional cutting tools, the optics, nozzle, and assist gas system require consistent care to maintain peak performance. Neglected machines see cut quality degrade within weeks — coarse edges, increased dross, and positional drift. Here are five non-negotiable maintenance practices."
+      },
+      {
+        "type": "heading",
+        "text": "1. Clean the Protective Lens Daily"
+      },
+      {
+        "type": "paragraph",
+        "text": "The protective lens inside the cutting head is the most vulnerable component. Metal spatter and fume deposits accumulate on its surface during cutting. A contaminated lens reduces beam transmission, causes localised heating, and in severe cases cracks the lens under load. Clean it daily with lens-grade isopropyl alcohol and a lint-free wipe using a circular motion from centre outward."
+      },
+      {
+        "type": "heading",
+        "text": "2. Check the Nozzle Before Every Shift"
+      },
+      {
+        "type": "paragraph",
+        "text": "The cutting nozzle controls assist gas flow around the beam. A worn or off-centre nozzle creates turbulent gas flow, leading to dross on the cut edge and inconsistent piercing. Inspect the nozzle aperture visually — it should be perfectly circular. Replace nozzles every 8–10 operating hours on high-power (6kW+) machines cutting thick mild steel."
+      },
+      {
+        "type": "heading",
+        "text": "3. Maintain the Chiller Unit"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Check coolant level weekly — low coolant causes the laser source to thermal-shutdown",
+          "Replace coolant every 6 months to prevent algae growth and mineral deposits",
+          "Keep chiller ambient temperature below 35°C for stable laser power output",
+          "Clean the chiller's air filter monthly to prevent overheating"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "4. Lubricate Linear Rails and Rack"
+      },
+      {
+        "type": "paragraph",
+        "text": "The X and Y linear rails and rack-and-pinion drive system require lubrication every 500 hours of operation. Use the manufacturer-specified grease — typically a lithium-based grease for rails and a heavier gear grease for the rack. Under-lubricated rails cause increased backlash, reduced positioning accuracy, and accelerated wear on both the rail and carriage bearings."
+      },
+      {
+        "type": "heading",
+        "text": "5. Calibrate the Auto-Focus Head Quarterly"
+      },
+      {
+        "type": "paragraph",
+        "text": "Auto-focus laser heads use a capacitive sensor to maintain the correct standoff distance from the material surface. Over time, sensor drift and mechanical wear cause focus height errors of 0.1–0.3mm — enough to meaningfully degrade cut quality on thin sheet. Run the manufacturer's calibration procedure quarterly, or immediately if you notice inconsistent piercing quality."
+      },
+      {
+        "type": "highlight",
+        "text": "Key Stat: Workshops that follow a structured weekly maintenance schedule report 60% fewer unplanned laser downtime events compared to those that only service machines reactively."
+      }
+    ]
+  },
+  {
+    "slug": "5axis-cnc-stone-processing",
+    "title": "Why 5-Axis CNC is the Future of Stone Processing",
+    "excerpt": "5-axis CNC machines are rapidly replacing 3-axis setups in premium stone workshops. We explain the technical and business case for making the switch.",
+    "category": "Technology",
+    "date": "March 15, 2026",
+    "readTime": "7 min read",
+    "image": "/blog-5axis-future.png",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Five years ago, 5-axis CNC stone machines were found only in the largest architectural stone fabricators. Today they are appearing in mid-sized workshops across India, the UAE, and East Africa. The shift is driven by three forces: falling machine costs, growing customer demand for complex designs, and labour cost pressure forcing shops to reduce setups."
+      },
+      {
+        "type": "heading",
+        "text": "What 5-Axis Unlocks That 3-Axis Cannot"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Continuous 0°–90° miter cuts in a single setup — no manual repositioning",
+          "Simultaneous edge profiling and face cutting without re-clamping the slab",
+          "Complex 3D sculptural shapes and architectural elements from a single program",
+          "Undercut features impossible on fixed-axis machines",
+          "Dramatic reduction in total setups per job — from 4–6 to 1–2"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "The Business Case"
+      },
+      {
+        "type": "paragraph",
+        "text": "The hidden cost in stone fabrication is setup time and slab handling damage. Every time a slab is repositioned, there is risk of chipping, misalignment, and operator injury. A 5-axis machine like the AT-Cubo 625 5A can complete a full kitchen countertop — including sink cutout, edge profiling, and mitered corners — in a single fixturing. Shops report 30–45% throughput improvement on complex jobs after switching from 3-axis to 5-axis."
+      },
+      {
+        "type": "heading",
+        "text": "Key Technical Specifications to Compare"
+      },
+      {
+        "type": "paragraph",
+        "text": "When evaluating 5-axis bridge saws, focus on three numbers: spindle power (minimum 22kW for production use), positioning accuracy (±0.05mm or better), and C-axis rotation range (must be 360° continuous, not indexed). Partial-rotation machines advertised as '5-axis' cannot do undercuts and are essentially upgraded 4-axis machines."
+      },
+      {
+        "type": "highlight",
+        "text": "Industry Insight: The global market for 5-axis CNC stone machines is growing at 18% CAGR, driven by demand for curved architectural stone facades and complex bespoke kitchen fabrication."
+      },
+      {
+        "type": "heading",
+        "text": "Is 5-Axis Right for Your Workshop?"
+      },
+      {
+        "type": "paragraph",
+        "text": "If more than 20% of your jobs involve miter joints, complex profiles, or architectural elements, the ROI on a 5-axis machine is typically under 18 months. If your work is predominantly straight cuts for standard countertops, a high-quality 4-axis machine is the smarter investment. Talk to our technical team — we can analyse your job mix and recommend the optimal configuration."
+      }
+    ]
+  },
+  {
+    "slug": "industry-4-stone-fabrication",
+    "title": "Industry 4.0 in Stone Fabrication: From Smart Sensors to SCADA",
+    "excerpt": "Smart factory technologies are arriving in stone processing. Here's how IoT, SCADA, and AI vision inspection are changing the shop floor.",
+    "category": "Industry 4.0",
+    "date": "March 2, 2026",
+    "readTime": "8 min read",
+    "image": "/at-cnc-5axis-stone-center.png",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "The term 'Industry 4.0' has been circulating in manufacturing for a decade, but its practical arrival in stone fabrication is recent. Until 2022, most stone workshops tracked production on whiteboards and relied on experienced operators to diagnose machine faults by sound and feel. That is changing fast, driven by affordable IoT hardware, cloud connectivity, and AI-powered inspection cameras."
+      },
+      {
+        "type": "heading",
+        "text": "What Industry 4.0 Actually Means for a Stone Workshop"
+      },
+      {
+        "type": "paragraph",
+        "text": "At its core, Industry 4.0 in stone fabrication means four things: real-time machine monitoring (knowing exactly what each CNC is doing and its health status), automated quality inspection (camera-based defect detection instead of manual checking), predictive maintenance (replacing parts before they fail, not after), and integrated production scheduling (digital job tracking from order to dispatch)."
+      },
+      {
+        "type": "heading",
+        "text": "SCADA and OEE Tracking"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Overall Equipment Effectiveness (OEE) tracking reveals that most stone workshops run at 55–65% OEE — Industry 4.0 tools consistently push this above 80%",
+          "SCADA dashboards surface idle time, micro-stoppages, and speed losses invisible to floor supervisors",
+          "Remote diagnostics allow machine faults to be diagnosed and often resolved without an engineer site visit",
+          "Automated shift reports replace manual production logs, freeing supervisors for higher-value tasks"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "AI Vision Inspection"
+      },
+      {
+        "type": "paragraph",
+        "text": "The AT-VisionInspect AI system uses deep learning to inspect finished stone surfaces at production speed. It detects micro-cracks, veining defects, edge chips, and dimensional deviations below 0.5mm — all in real time as slabs exit the CNC or polishing line. Defective slabs are flagged automatically before they reach the customer, reducing returns and rework cost by 40–60% in early adopter workshops."
+      },
+      {
+        "type": "highlight",
+        "text": "Real Result: A granite fabricator in Rajasthan reduced material waste by 23% in six months after deploying AI vision inspection on their polishing line — the system caught hairline cracks that human inspectors were consistently missing under production lighting."
+      },
+      {
+        "type": "heading",
+        "text": "Starting the Industry 4.0 Journey"
+      },
+      {
+        "type": "paragraph",
+        "text": "You do not need to digitise everything at once. The highest-ROI starting point for most stone workshops is adding IoT monitoring to their highest-value CNC machines and implementing a digital job tracking system. These two changes alone typically improve on-time delivery by 20–25% within the first quarter. Speak to our automation team about a phased digitisation roadmap tailored to your current setup."
+      }
+    ]
+  },
+  {
+    "slug": "granite-marble-cnc-guide",
+    "title": "Granite vs Marble: CNC Processing Differences Every Fabricator Must Know",
+    "excerpt": "Granite and marble behave very differently under CNC tooling. Getting your feeds, speeds, and tooling wrong costs you blades, time, and slabs.",
+    "category": "Technical Guide",
+    "date": "February 18, 2026",
+    "readTime": "6 min read",
+    "image": "/catalogue-3axis-stone-engraving.png",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Granite and marble are both natural stone, but from a CNC machining perspective they are very different materials. Granite is an igneous rock — extremely hard, abrasive, and consistent throughout. Marble is a metamorphic rock — softer, more porous, prone to thermal micro-fracturing, and highly variable in density even within a single slab. These differences demand different tooling, speeds, and coolant strategies."
+      },
+      {
+        "type": "heading",
+        "text": "Cutting Speeds"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Granite: Peripheral blade speed 35–45 m/s, feed rate 1.5–3 m/min depending on thickness",
+          "Marble: Peripheral speed 40–55 m/s (marble is softer, higher speed gives cleaner edge), feed rate 2–5 m/min",
+          "Quartzite: Treat like hard granite — reduce feed by 20% vs standard granite settings",
+          "Engineered stone: Follow manufacturer guidelines — resin content varies significantly"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Diamond Blade Selection"
+      },
+      {
+        "type": "paragraph",
+        "text": "For granite, use a hard-bond blade with 30–40 diamond segments. The hard bond resists the abrasive quartz and feldspar in granite, giving consistent wear. For marble, use a soft-bond blade — the softer bond wears away faster, continuously exposing fresh diamond and preventing the glaze-over that produces a rough, torn marble edge. Using a granite blade on marble is one of the most common and costly mistakes in stone workshops."
+      },
+      {
+        "type": "heading",
+        "text": "Coolant and Water Flow"
+      },
+      {
+        "type": "paragraph",
+        "text": "Marble is highly sensitive to thermal shock. Insufficient water flow during cutting causes micro-fractures along the cut edge that appear as hairline cracks after installation. Always maintain minimum 8 litres/minute water flow on marble cutting operations, and never let the coolant run dry mid-cut. Granite is more tolerant but still requires adequate cooling for blade life — minimum 6 litres/minute."
+      },
+      {
+        "type": "heading",
+        "text": "Engraving and Profiling Differences"
+      },
+      {
+        "type": "paragraph",
+        "text": "For CNC engraving, granite requires more spindle torque and slower feed rates due to its hardness. Use polycrystalline diamond (PCD) or sintered diamond bits at 18,000–22,000 RPM. Marble can be engraved faster (up to 24,000 RPM) but requires sharp tooling changed more frequently — dull tools on marble cause surface burnishing and heat discolouration that is extremely difficult to polish out."
+      },
+      {
+        "type": "highlight",
+        "text": "Quick Reference: Granite = hard bond blade + lower speed + higher torque. Marble = soft bond blade + higher speed + maximum coolant + frequent tool inspection."
+      }
+    ]
+  },
+  {
+    "slug": "pillar-column-cnc-processing",
+    "title": "CNC Column and Pillar Processing: A Complete Workshop Guide",
+    "excerpt": "Stone columns and pillars require specialist CNC equipment and technique. This guide covers machine selection, tooling, and production workflow.",
+    "category": "Technical Guide",
+    "date": "February 5, 2026",
+    "readTime": "7 min read",
+    "image": "/catalogue-pillar-carving.png",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Stone columns and pillars represent some of the highest-value work in architectural stonework. A single turned granite column can command 10–20x the price per tonne of a standard countertop slab. But producing them demands specialist equipment — specifically, CNC machines with rotary axes — and a workflow quite different from flat slab processing."
+      },
+      {
+        "type": "heading",
+        "text": "Machine Types for Column Processing"
+      },
+      {
+        "type": "paragraph",
+        "text": "There are two main approaches to CNC column processing. The first is a pillar carving CNC with dual rotary axes — the stone blank rotates on a horizontal axis while the spindle carves the profile. This suits smaller diameter columns (up to 600mm) and allows complex spiral, fluted, and 3D relief carving. The second approach is a 4-axis or 7-axis robotic arm system for very large or irregular column shapes that cannot be centre-turned."
+      },
+      {
+        "type": "heading",
+        "text": "The Pillar Carving CNC Workflow"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Mount the stone blank between the dual rotary chuck and tailstock — ensure centres are exactly aligned",
+          "Run a roughing pass at high feed rate to remove bulk material and achieve approximate cylinder",
+          "Switch to profiling toolpath for the decorative feature (flutes, scrolls, entasis taper)",
+          "Finish pass with fine diamond tooling at reduced feed and full coolant flow",
+          "Polish in-situ using abrasive pads on the spindle — saves re-mounting for manual polishing"
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Tooling for Rotary Stone Work"
+      },
+      {
+        "type": "paragraph",
+        "text": "Standard flat-machining diamond tools do not perform well on rotating stone work. Use profile grinding wheels for bulk material removal on the lathe axis, and small-diameter sintered diamond ball-nose bits (3–12mm diameter) for engraving and relief work. The Pillar Carving CNC Machine from Ansiom Technologies ships with a 10HP JST spindle capable of driving all standard rotary stone tooling, with the NK G4/A18 controller providing full 4-axis interpolation for complex spiral toolpaths."
+      },
+      {
+        "type": "heading",
+        "text": "Quality Control on Column Work"
+      },
+      {
+        "type": "paragraph",
+        "text": "Column geometry must be checked at multiple stages — after roughing (to verify concentricity), after profiling (to check taper and diameter consistency), and after finishing (to confirm surface quality). Use a digital caliper for diameter checks every 200mm along the column length. Any runout above 0.3mm on a fine column should be corrected before the finishing pass, as polishing cannot hide geometric errors."
+      },
+      {
+        "type": "highlight",
+        "text": "Market Insight: Demand for hand-carved-look CNC stone columns in luxury hospitality and residential projects has grown 35% over the past 3 years, with lead times from skilled manual carvers stretching to 6–8 months — a major opportunity for CNC-equipped fabricators."
+      }
+    ]
+  }
+]

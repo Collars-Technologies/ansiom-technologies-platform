@@ -1,0 +1,338 @@
+[
+ {
+  "path": "/at-cnc-5axis-stone-center.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 824110,
+  "checksum": "08b0b96e9eb9e19a592227b2ec9c1dcb"
+ },
+ {
+  "path": "/at-cnc-logo.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 28006,
+  "checksum": "3acaba63324eb26fab1add6c640a6e59"
+ },
+ {
+  "path": "/blog-5axis-future.png",
+  "width": 2816,
+  "height": 1536,
+  "bytes": 8540710,
+  "checksum": "04658ce26cdafd152e85b9f352684824"
+ },
+ {
+  "path": "/blog-fiber-laser-maintenance.png",
+  "width": 2816,
+  "height": 1536,
+  "bytes": 8540710,
+  "checksum": "04658ce26cdafd152e85b9f352684824"
+ },
+ {
+  "path": "/catalogue-3axis-stone-engraving.png",
+  "width": 741,
+  "height": 1024,
+  "bytes": 159962,
+  "checksum": "baa4d7be73c87d8e71d6124fe61a9526"
+ },
+ {
+  "path": "/catalogue-pillar-carving.png",
+  "width": 691,
+  "height": 1024,
+  "bytes": 139529,
+  "checksum": "c49d3307673bc01cfb17fed9a39e0fa3"
+ },
+ {
+  "path": "/catalogues/ansiom-atl-fiber-laser-catalogue.pdf",
+  "width": null,
+  "height": null,
+  "bytes": 13210154,
+  "checksum": "6dff8edd3687b815ffa364f667af13ed"
+ },
+ {
+  "path": "/machines/at-cnc-3axis-bridge-saw.png",
+  "width": 2816,
+  "height": 1536,
+  "bytes": 5784020,
+  "checksum": "1602e5aa86bb185a9cdf7364adfb2c69"
+ },
+ {
+  "path": "/machines/at-cnc-5axis-machining-center.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 512205,
+  "checksum": "e063c71404ef4e4afac1528da11fcc19"
+ },
+ {
+  "path": "/machines/diamond-wire-saw-cnc.jpg",
+  "width": 2816,
+  "height": 1536,
+  "bytes": 6193979,
+  "checksum": "97cfcb3b5a1530e83f2296c349e662aa"
+ },
+ {
+  "path": "/machines/dual-75kw-fixed-saw-blade-cnc.png",
+  "width": 1536,
+  "height": 1024,
+  "bytes": 786858,
+  "checksum": "3895f7bc56d38a4f6fdccd8cc3846d75"
+ },
+ {
+  "path": "/machines/dual-75kw-rotating-saw-blade-cnc.png",
+  "width": 1536,
+  "height": 1024,
+  "bytes": 786858,
+  "checksum": "3895f7bc56d38a4f6fdccd8cc3846d75"
+ },
+ {
+  "path": "/machines/laser/laser-1.jpg",
+  "width": 1536,
+  "height": 1024,
+  "bytes": 100426,
+  "checksum": "4b3b87c04e53b50a9c1d74d76e348def"
+ },
+ {
+  "path": "/machines/laser/laser-2.jpg",
+  "width": 1448,
+  "height": 1086,
+  "bytes": 182542,
+  "checksum": "ee367c64e90df6c3c843ebc0430b5027"
+ },
+ {
+  "path": "/machines/laser/laser-3.jpg",
+  "width": 1254,
+  "height": 1254,
+  "bytes": 73975,
+  "checksum": "54a7a356d9f6d83a62af2d57a0a511c4"
+ },
+ {
+  "path": "/machines/laser/laser-4.jpg",
+  "width": 1254,
+  "height": 1254,
+  "bytes": 67449,
+  "checksum": "ab055d5b228df4523a901add2142c562"
+ },
+ {
+  "path": "/machines/robotic-arm-7-axis-coming-soon.png",
+  "width": 4830,
+  "height": 6250,
+  "bytes": 11112851,
+  "checksum": "c374942a8317290ed0f94da918615780"
+ },
+ {
+  "path": "/machines/semi-spindle-and-lathe-cnc.png",
+  "width": 1536,
+  "height": 1024,
+  "bytes": 844040,
+  "checksum": "5c2abff876833b0a3acacf6b549bf24d"
+ },
+ {
+  "path": "/machines/stone-4axis-multipurpose-double-head.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 842159,
+  "checksum": "4d70a247977c8abfc10756a5b85350d5"
+ },
+ {
+  "path": "/machines/stone-4axis-multipurpose-single-head.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 1144589,
+  "checksum": "c41bf1e7edb6e04d781f528e3cf20b9a"
+ },
+ {
+  "path": "/machines/stone-bridge-saw-5axis-jusan.jpg",
+  "width": 750,
+  "height": 750,
+  "bytes": 37121,
+  "checksum": "8f8e56e160e6995dc9eb0f0baf1f428d"
+ },
+ {
+  "path": "/machines/stone-carving-lathe-single-head-3-axis.png",
+  "width": 2816,
+  "height": 1536,
+  "bytes": 5992164,
+  "checksum": "68650ad9616bc26fb8491d749e82195c"
+ },
+ {
+  "path": "/machines/stone-carving-triple-head.png",
+  "width": 755,
+  "height": 1024,
+  "bytes": 175685,
+  "checksum": "2498588ec15b4380d20f4d6e503c8c5e"
+ },
+ {
+  "path": "/machines/stone-engraving-2445-without-bed.png",
+  "width": 847,
+  "height": 1024,
+  "bytes": 275469,
+  "checksum": "730b31140880ec66d127205eb7657b9a"
+ },
+ {
+  "path": "/machines/stone-engraving-double-head.png",
+  "width": 1122,
+  "height": 1402,
+  "bytes": 2384894,
+  "checksum": "c4bd63b196995cde75b94b7a542e151e"
+ },
+ {
+  "path": "/machines/stone-engraving-single-heavy-duty.png",
+  "width": 1254,
+  "height": 1254,
+  "bytes": 1788926,
+  "checksum": "52b58579cd00c70168d85ebc0de4a2dc"
+ },
+ {
+  "path": "/machines/stone-lathe-dual-pillar-basic.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 568375,
+  "checksum": "aaa3a6573601be281bfaaf73bb840c7e"
+ },
+ {
+  "path": "/machines/stone-lathe-dual-pillar-dual-function.jpg",
+  "width": 1500,
+  "height": 1174,
+  "bytes": 108149,
+  "checksum": "31bebb04ece4875de1b51d6e94d4fee0"
+ },
+ {
+  "path": "/machines/stone-lathe-quad-pillar-high-efficiency.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 1791967,
+  "checksum": "a0c929d3e65c7c43c81bc4fcbaffe8a7"
+ },
+ {
+  "path": "/machines/stone-lathe-single-pillar-multi-function.png",
+  "width": 1000,
+  "height": 1000,
+  "bytes": 276775,
+  "checksum": "4105a310296212c6e74d7198ce0dbc07"
+ },
+ {
+  "path": "/machines/stone-multifunction-tilting-rotary-blade.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 842159,
+  "checksum": "4d70a247977c8abfc10756a5b85350d5"
+ },
+ {
+  "path": "/machines/stone-profiling-double-head.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 1675272,
+  "checksum": "72329f43d1e8740a650196460a5c7aaa"
+ },
+ {
+  "path": "/machines/stone-profiling-single-head.png",
+  "width": 1536,
+  "height": 1024,
+  "bytes": 698360,
+  "checksum": "03829a75736c75517613c7ff76caa089"
+ },
+ {
+  "path": "/machines/stone-sculpture-carving-5-6-7-axis.png",
+  "width": 2816,
+  "height": 1536,
+  "bytes": 6983577,
+  "checksum": "0cb6406a8ef56ae2ad2a82be776d3dea"
+ },
+ {
+  "path": "/machines/stone-sculpture-carving-5-6-axis.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 620670,
+  "checksum": "d276eab09cd002bc9d25d2e282e81f7e"
+ },
+ {
+  "path": "/machines/stone-sculpture-making-4-axis.png",
+  "width": 698,
+  "height": 1024,
+  "bytes": 154241,
+  "checksum": "8ad586f6f81b8cf96cbd21ee0121af22"
+ },
+ {
+  "path": "/machines/stone-sculpture-making-5-axis.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 512205,
+  "checksum": "e063c71404ef4e4afac1528da11fcc19"
+ },
+ {
+  "path": "/machines/stone-statue-double-head-making.jpeg",
+  "width": 568,
+  "height": 456,
+  "bytes": 126695,
+  "checksum": "9c97a615280b1a837c4698ed681abff4"
+ },
+ {
+  "path": "/machines/stone-tilting-spindle-4axis-double-head.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 538521,
+  "checksum": "941770680f87d1f4c0589979993b2e84"
+ },
+ {
+  "path": "/pdf-7axis-robot-2.png",
+  "width": 717,
+  "height": 717,
+  "bytes": 63686,
+  "checksum": "7b51a7ca14265af6a2e01836d67b9214"
+ },
+ {
+  "path": "/usecases/laser/cut-metal-05.jpg",
+  "width": 504,
+  "height": 400,
+  "bytes": 27334,
+  "checksum": "f9d33f8609828329d16834cc2740ef12"
+ },
+ {
+  "path": "/usecases/laser/cut-metal-06.jpg",
+  "width": 516,
+  "height": 346,
+  "bytes": 31711,
+  "checksum": "5f935aa9b819a202247c5fc71c2b1c7b"
+ },
+ {
+  "path": "/usecases/laser/cut-metal-08.jpg",
+  "width": 438,
+  "height": 292,
+  "bytes": 16134,
+  "checksum": "3198b5f08a95b382bee841fe861e92cc"
+ },
+ {
+  "path": "/usecases/laser/cut-metal-12.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 41949,
+  "checksum": "9c9adfc42ce82cf9c73fa379f1c86ff4"
+ },
+ {
+  "path": "/usecases/laser/cut-metal-15.jpg",
+  "width": 592,
+  "height": 396,
+  "bytes": 34176,
+  "checksum": "fa8b288e2034f29e774b57a29548d452"
+ },
+ {
+  "path": "/usecases/laser/cut-metal-16.jpg",
+  "width": 550,
+  "height": 366,
+  "bytes": 33369,
+  "checksum": "95a7f6441ad1adace34e1ecedbb54d62"
+ },
+ {
+  "path": "/usecases/laser/metal-cut-action-1.jpg",
+  "width": 1600,
+  "height": 1016,
+  "bytes": 263845,
+  "checksum": "c462e60a58ee29c9b912fdb6eb971f4c"
+ },
+ {
+  "path": "/usecases/laser/metal-cut-action-2.jpg",
+  "width": 1600,
+  "height": 2400,
+  "bytes": 365976,
+  "checksum": "6c5264c45cd600a57796e469b4d3233d"
+ }
+]

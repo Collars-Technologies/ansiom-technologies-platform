@@ -1,0 +1,52 @@
+# A throwaway copy of the backend for the admin panel tests. Everything is removed
+# afterwards, so the tests never touch the data of the normal local setup. The full tests
+# (playwright.full.config.ts) start it a second time, with other ports.
+name: ansiom-test
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ansiom
+      POSTGRES_USER: ansiom
+      POSTGRES_PASSWORD: ${TEST_SECRET}
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ansiom"]
+      interval: 1s
+      retries: 60
+
+  api:
+    build: ../../../backend
+    image: ansiom-api
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/ansiom
+      DB_USER: ansiom
+      DB_PASSWORD: ${TEST_SECRET}
+      JWT_SECRET: ${TEST_JWT}
+      ADMIN_EMAIL: super@example.com
+      ADMIN_PASSWORD: ${TEST_SECRET}
+      SECURE_COOKIES: "false"
+      SMTP_HOST: mail
+      SITE_URL: ${TEST_ORIGIN:-http://localhost:3010}
+      ALLOWED_ORIGINS: ${TEST_ORIGIN:-http://localhost:3010}
+      REVALIDATE_URL: ${TEST_REVALIDATE_URL:-}
+      REVALIDATE_SECRET: ${TEST_SECRET}
+      MEDIA_PUBLIC_URL: ${TEST_MEDIA_URL:-http://localhost:8080/media}
+      APP_RATELIMITS_LOGIN_REQUESTS: 10000
+      APP_RATELIMITS_PASSWORD_REQUESTS: 10000
+      APP_RATELIMITS_ENQUIRY_REQUESTS: 10000
+      APP_RATELIMITS_ENQUIRYDAILY_REQUESTS: 10000
+    ports: ["127.0.0.1:${TEST_API_PORT:-8081}:8080"]
+    volumes: ["media:/data/media"]
+    # The old website and outside services do not exist for the tests.
+    extra_hosts: ["ansiomtech.com:127.0.0.1", "www.ansiomtech.com:127.0.0.1", "api.ansiomtech.com:127.0.0.1", "res.cloudinary.com:127.0.0.1", "api.cloudinary.com:127.0.0.1", "api.resend.com:127.0.0.1"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  mail:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:${TEST_MAIL_PORT:-8026}:8025"]
+
+volumes:
+  db:
+  media:

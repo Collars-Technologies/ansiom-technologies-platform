@@ -1,0 +1,40 @@
+# Local development: database, API and a mail catcher. Nothing here is reachable from other computers.
+name: ansiom
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ansiom
+      POSTGRES_USER: ansiom
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env first}
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ansiom"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/ansiom
+      DB_USER: ansiom
+    ports: ["127.0.0.1:8080:8080"]
+    # Photos and catalogues uploaded in the admin panel
+    volumes: ["media:/data/media"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  # Catches every email so nothing reaches real people. Read them at http://localhost:8025
+  mail:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    # Port 1025 stays inside Docker: Windows sometimes reserves it, and then nothing would start.
+    ports: ["127.0.0.1:8025:8025"]
+
+volumes:
+  db:
+  media:

@@ -1,0 +1,99 @@
+spring:
+  application.name: ansiom-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/ansiom}
+    username: ${DB_USER:ansiom}
+    password: ${DB_PASSWORD}
+    hikari:
+      # Small, because free databases allow few connections. Virtual threads wait for a free one.
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+      minimum-idle: 0
+      idle-timeout: 60000
+      # No "are you there" queries: they would keep a sleeping database awake.
+      keepalive-time: 0
+      # A sleeping database needs a moment to wake up.
+      connection-timeout: 20000
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+    properties:
+      hibernate.default_batch_fetch_size: 50
+      hibernate.jdbc.time_zone: UTC
+  data.web.pageable:
+    default-page-size: 20
+    max-page-size: 100
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:false}
+      mail.smtp.starttls.required: ${SMTP_STARTTLS:false}
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 15000
+      mail.smtp.writetimeout: 15000
+  servlet.multipart.enabled: false
+  threads.virtual.enabled: true
+
+server:
+  port: ${PORT:8080}
+  # Reads the visitor's address from the reverse proxy. Tomcat only trusts private-network proxies.
+  forward-headers-strategy: native
+  # Behind Cloudflare (also on Render) set CLIENT_IP_HEADER=CF-Connecting-IP. Otherwise all visitors
+  # share the address of the proxy, and with it the limit on form messages.
+  tomcat.remoteip.remote-ip-header: ${CLIENT_IP_HEADER:X-Forwarded-For}
+  shutdown: graceful
+
+management:
+  endpoints.web.exposure.include: health
+  endpoint.health.show-details: never
+  # A mail outage must not make the API look down.
+  health.mail.enabled: false
+
+springdoc:
+  api-docs.enabled: ${SWAGGER_ENABLED:false}
+  swagger-ui.enabled: ${SWAGGER_ENABLED:false}
+
+app:
+  site-url: ${SITE_URL:http://localhost:3010}
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:3010}
+  jwt-secret: ${JWT_SECRET}
+  access-token-minutes: 15
+  refresh-token-days: 7
+  secure-cookies: ${SECURE_COOKIES:true}
+  email:
+    # local (mail catcher), smtp or resend. SMTP_* above is used for the first two.
+    provider: ${EMAIL_PROVIDER:local}
+    from: ${EMAIL_FROM:${MAIL_FROM:contact@ansiomtech.com}}
+    enquiry-inbox: ${ENQUIRY_NOTIFICATION_EMAIL:}
+    # Only the tests change this address.
+    resend-url: ${RESEND_API_URL:https://api.resend.com}
+    resend-api-key: ${RESEND_API_KEY:}
+  bootstrap-admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  revalidate:
+    url: ${REVALIDATE_URL:}
+    secret: ${REVALIDATE_SECRET:}
+  turnstile-secret: ${TURNSTILE_SECRET:}
+  media:
+    # local (a folder) or s3 (Cloudflare R2 and others)
+    storage: ${MEDIA_STORAGE:local}
+    local-path: ${MEDIA_LOCAL_PATH:media}
+    public-url: ${MEDIA_PUBLIC_URL:http://localhost:8080/media}
+    seed-path: ${MEDIA_SEED_PATH:media-seed}
+    s3:
+      endpoint: ${S3_ENDPOINT:}
+      bucket: ${S3_BUCKET:}
+      access-key: ${S3_ACCESS_KEY:}
+      secret-key: ${S3_SECRET_KEY:}
+      region: ${S3_REGION:auto}
+  # Requests allowed per visitor address within the period.
+  rate-limits:
+    enquiry: { requests: 5, period: 10m }
+    enquiry-daily: { requests: 20, period: 24h }
+    login: { requests: 10, period: 5m }
+    password: { requests: 5, period: 1h }
+    newsletter: { requests: 5, period: 1h }

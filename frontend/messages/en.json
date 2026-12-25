@@ -1,0 +1,395 @@
+{
+  "meta": {
+    "siteName": "AT CNC",
+    "homeTitle": "Stone CNC, Wood & Laser Machines in India | AT CNC",
+    "homeDescription": "Stone CNC machines, wood CNC routers and fiber laser cutters from Ansiom Technologies, Jodhpur. Call, WhatsApp or ask for a quote.",
+    "quoteTitle": "Request a CNC Machine Quote | AT CNC",
+    "quoteDescription": "Tell us your material and machine. Only your name and phone number are needed. We reply by call or WhatsApp.",
+    "notFoundTitle": "Page not found | AT CNC",
+    "machinesTitle": "CNC and Laser Machines: Full Range | AT CNC",
+    "machinesDescription": "All stone CNC, saw, lathe, sculpture and fiber laser machines from AT CNC. Filter by type and compare the main specs.",
+    "industriesTitle": "Industries We Supply CNC Machines To | AT CNC",
+    "industriesDescription": "CNC and laser machines for stone and marble, interiors, handicrafts and metal fabrication. See which machines fit your work.",
+    "servicesTitle": "CNC Installation, Training & Service | AT CNC",
+    "servicesDescription": "From choosing a machine to spare parts: custom configuration, delivery, installation, commissioning, operator training and service.",
+    "aboutTitle": "About Ansiom Technologies, Jodhpur | AT CNC",
+    "aboutDescription": "Ansiom Technologies in Basni, Jodhpur supplies stone CNC machines, wood CNC routers and fiber laser cutters across India.",
+    "contactTitle": "Contact AT CNC, Jodhpur: Call or WhatsApp",
+    "contactDescription": "Call, WhatsApp or visit Ansiom Technologies in Basni 2nd Phase, Jodhpur. Open Monday to Saturday, 9:00 to 18:00.",
+    "distributorTitle": "Become an AT CNC Distributor | AT CNC",
+    "distributorDescription": "Sell and support CNC and laser machines in your region. Tell us about your business and the area you cover.",
+    "locationsTitle": "Where We Supply CNC Machines in India | AT CNC",
+    "locationsDescription": "CNC machines for Jodhpur, Jaipur, Ahmedabad, Delhi NCR, Mumbai and Bengaluru, supplied from our base in Jodhpur.",
+    "blogTitle": "CNC Guides for Stone and Metal Workshops | AT CNC",
+    "blogDescription": "Practical guides on choosing, running and maintaining stone CNC and fiber laser machines.",
+    "privacyTitle": "Privacy Policy | Ansiom Technologies",
+    "privacyDescription": "What data this website collects, why, and how to have it corrected or deleted.",
+    "termsTitle": "Terms of Use | Ansiom Technologies",
+    "termsDescription": "The terms for using this website and the machine information on it.",
+    "newsletterTitle": "Newsletter | AT CNC",
+    "inIndia": "{name} in India | AT CNC",
+    "industry": "CNC Machines for {name} | AT CNC",
+    "topic": "{name} Articles | AT CNC"
+  },
+  "common": {
+    "quote": "Get a quote",
+    "call": "Call",
+    "callNow": "Call now",
+    "whatsapp": "WhatsApp",
+    "chatWhatsapp": "Chat on WhatsApp",
+    "whatsappGreeting": "Hello AT CNC, I would like to know more about your machines.",
+    "skip": "Skip to content",
+    "home": "Home",
+    "learnMore": "Read more",
+    "pause": "Pause movement",
+    "play": "Start movement",
+    "englishOnly": "This text is not available in Hindi yet, so you see it in English.",
+    "breadcrumb": "You are here",
+    "illustration": "Illustration, not a real model"
+  },
+  "nav": {
+    "label": "Main menu",
+    "machines": "Machines",
+    "industries": "Industries",
+    "services": "Services",
+    "about": "About",
+    "blog": "Blog",
+    "contact": "Contact",
+    "allMachines": "See all machines",
+    "count": "{count, plural, =0 {Enquire for availability} one {# machine} other {# machines}}",
+    "helpTitle": "Not sure which machine fits?",
+    "helpText": "Tell us your material and the sizes you work with.",
+    "open": "Open menu",
+    "close": "Close menu",
+    "language": "हिन्दी",
+    "languageLabel": "हिन्दी में पढ़ें"
+  },
+  "bar": {
+    "label": "Quick contact"
+  },
+  "footer": {
+    "about": "Manufacturer and supplier of stone CNC machines, wood CNC routers and fiber laser cutters.",
+    "machines": "Machines",
+    "company": "Company",
+    "contact": "Contact",
+    "hours": "Monday to Saturday, 9:00 to 18:00",
+    "locations": "Locations",
+    "distributor": "Become a distributor",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "rights": "© {year} {company}",
+    "guides": "Buying guides"
+  },
+  "form": {
+    "name": "Your name",
+    "phone": "Phone number",
+    "phoneHint": "We call or WhatsApp you on this number.",
+    "machine": "Machine",
+    "machineAny": "Not sure yet",
+    "city": "City",
+    "more": "Add details (optional)",
+    "material": "Material you work with",
+    "materialHint": "For example granite, marble, sandstone, steel",
+    "email": "Email",
+    "message": "Message",
+    "messageHint": "Sizes, quantity, power supply or anything else",
+    "consent": "Ansiom Technologies may contact me about this enquiry.",
+    "optional": "optional",
+    "submit": "Send enquiry",
+    "sending": "Sending…",
+    "slow": "This is taking longer than usual. Please keep this page open.",
+    "nameMissing": "Enter your name",
+    "phoneMissing": "Enter your phone number",
+    "phoneWrong": "Enter a valid phone number, for example 98765 43210",
+    "emailWrong": "Check the email address",
+    "consentMissing": "Tick this box so we may contact you",
+    "fieldWrong": "Check this field",
+    "tooMany": "Too many enquiries came from your connection. Please call us or use WhatsApp.",
+    "failed": "We could not send this. What you typed is still here. Try again, or send it on WhatsApp.",
+    "sendWhatsapp": "Send on WhatsApp instead",
+    "doneTitle": "Enquiry received",
+    "doneText": "Our sales team will call or WhatsApp you. Your reference is:",
+    "again": "Send another enquiry",
+    "noScript": "This form needs JavaScript. Please call or use WhatsApp."
+  },
+  "home": {
+    "title": "Stone, wood and laser machines, made for Indian workshops",
+    "intro": "Ansiom Technologies (AT CNC) supplies stone CNC machines, wood CNC routers and fiber laser cutters from Jodhpur, with installation and operator training.",
+    "divisions": "Choose your material",
+    "quoteTitle": "Ask for a quote",
+    "quoteText": "Only your name and phone number are needed.",
+    "heroLabel": "AT CNC, Jodhpur",
+    "materials": "Materials our machines cut",
+    "granite": "Granite",
+    "marble": "Marble",
+    "sandstone": "Sandstone",
+    "wood": "Wood",
+    "steel": "Steel",
+    "aluminium": "Aluminium",
+    "copper": "Copper",
+    "storyTitle": "How a stone CNC is built",
+    "storyIntro": "Four parts decide how well a machine carves. This is our double head engraving CNC.",
+    "frameTitle": "Frame and table",
+    "frameText": "Stone is heavy, and carving it shakes the machine. A heavy body keeps the tool steady.",
+    "motionTitle": "Rails and drives",
+    "motionText": "Square rails guide the gantry. Servo motors move it through a helical rack.",
+    "spindlesTitle": "Two spindles",
+    "spindlesText": "Each spindle carves its own piece. Water keeps them cool through long jobs.",
+    "controlTitle": "Controller",
+    "controlText": "Your design goes in by USB. The controller moves all axes along the toolpath.",
+    "storyLink": "See this machine",
+    "featured": "Machines to start with",
+    "numbers": "The range in numbers",
+    "numberMachines": "machines in the catalogue",
+    "numberSpindle": "rpm top spindle speed",
+    "numberBlock": "ton block on the wire saw",
+    "numberLaser": "kW fiber laser, as an option",
+    "industries": "Made for your trade",
+    "testimonials": "What customers say",
+    "blog": "Guides from the workshop",
+    "solutions": "Looking for something specific?",
+    "finalTitle": "Tell us what you want to make"
+  },
+  "quote": {
+    "title": "Request a machine quote",
+    "intro": "Tell us what you want to make. Only your name and phone number are needed.",
+    "talkTitle": "Prefer to talk?"
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "text": "The address may be old or mistyped. These links can help:"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "text": "Please try again. You can also call us or use WhatsApp.",
+    "retry": "Try again"
+  },
+  "analytics": {
+    "text": "May we count visits with Google Analytics? It helps us improve this site.",
+    "accept": "Allow",
+    "decline": "No thanks",
+    "label": "Visit statistics"
+  },
+  "catalogue": {
+    "title": "All machines",
+    "intro": "Choose a type or search by name, material or spec.",
+    "search": "Search machines",
+    "filters": "Machine type",
+    "all": "All",
+    "results": "{count, plural, =0 {No machines found} one {# machine} other {# machines}}",
+    "noneText": "Try another word, or ask us. We may be able to build it for you.",
+    "clear": "Clear filters",
+    "noPhoto": "Photo on request",
+    "illustrative": "Illustrative image",
+    "comingSoon": "Coming soon",
+    "types": "Types",
+    "emptyTitle": "Ask about this range",
+    "emptyText": "No machine is listed here yet. Send us your sheet size and the work you do."
+  },
+  "machine": {
+    "askPrice": "Price on request",
+    "priceFrom": "From {price}",
+    "quote": "Request quote for this machine",
+    "whatsapp": "Hello AT CNC, I would like to know more about: {name}",
+    "specs": "Specifications",
+    "specsNote": "We confirm the final specification in your quote.",
+    "features": "Why choose this machine",
+    "applications": "What it makes",
+    "industries": "Used in",
+    "related": "Similar machines",
+    "faqs": "Questions buyers ask",
+    "photo": "Show photo {number}",
+    "brochure": "Download brochure (PDF)",
+    "video": "Video",
+    "formTitle": "Get a quote for this machine"
+  },
+  "industries": {
+    "title": "Machines for your trade",
+    "intro": "Find the machines that fit the work you do.",
+    "machines": "Machines for this work",
+    "seeAll": "See all {count} in the catalogue"
+  },
+  "services": {
+    "title": "From your first call to spare parts",
+    "intro": "A machine only earns when it runs. These are the steps we take with you.",
+    "configTitle": "Custom configuration",
+    "configText": "You tell us your material, sizes and power supply. We suggest the bed size, heads and axes, and put them in a written quote.",
+    "deliveryTitle": "Delivery",
+    "deliveryText": "The machine travels from Jodhpur to your site. We agree on transport and unloading before it leaves.",
+    "installTitle": "Installation",
+    "installText": "We place and level the machine, then connect power, water and the controller.",
+    "commissionTitle": "Commissioning",
+    "commissionText": "We test every axis and run a first job on your material.",
+    "trainingTitle": "Operator training",
+    "trainingText": "Your operator learns to load files, set tools, run jobs safely and do daily care.",
+    "partsTitle": "Spare parts",
+    "partsText": "Ask us for tools, blades, nozzles, rails and electrical parts. Keep your model name ready.",
+    "supportTitle": "After-sales service",
+    "supportText": "Send a photo or video of the problem on WhatsApp. We guide you on a call, or plan a visit.",
+    "siteTitle": "Get your site ready",
+    "site1": "A level floor that can carry the machine",
+    "site2": "Three-phase power near the machine",
+    "site3": "Water and drainage for stone machines",
+    "site4": "A crane or forklift for unloading",
+    "site5": "A wide door and free access for the lorry"
+  },
+  "about": {
+    "title": "CNC machines from Jodhpur",
+    "intro": "Ansiom Technologies makes and supplies CNC and laser machines under the AT CNC name. We work from Basni, the industrial area of Jodhpur.",
+    "whyTitle": "Why stone comes first",
+    "whyText": "Jodhpur is a stone city. Most of our range is built for granite, marble and sandstone: engraving, cutting, pillars and sculpture.",
+    "divisionsTitle": "Three divisions",
+    "workTitle": "How we work",
+    "work1Title": "Your job first",
+    "work1Text": "We ask about your stone or metal, sizes and quantity before we suggest a machine.",
+    "work2Title": "Specs in writing",
+    "work2Text": "Size, spindles, controller and accessories are listed in your quote.",
+    "work3Title": "Help after delivery",
+    "work3Text": "Installation, training, spare parts and service come from the same team."
+  },
+  "contact": {
+    "title": "Talk to us",
+    "intro": "Call or WhatsApp for the quickest answer. Photos of your work help.",
+    "address": "Address",
+    "map": "Open in Google Maps",
+    "hours": "Opening hours",
+    "sunday": "Closed on Sunday",
+    "email": "Email",
+    "phone": "Phone and WhatsApp",
+    "formTitle": "Send an enquiry"
+  },
+  "distributor": {
+    "title": "Sell AT CNC machines in your region",
+    "intro": "We are looking for partners who know local workshops and can support machines after the sale.",
+    "fitTitle": "A good fit if you",
+    "fit1": "Already sell to stone, furniture or metal workshops",
+    "fit2": "Have, or can hire, a service technician",
+    "fit3": "Can visit customers in your region",
+    "formTitle": "Tell us about your business",
+    "topic": "Distributor enquiry"
+  },
+  "locations": {
+    "title": "Where we supply",
+    "intro": "Our base is in Jodhpur. We deliver across India, and these pages cover the cities we are asked about.",
+    "elsewhere": "Your city is not listed? Ask us. We quote for delivery anywhere in India.",
+    "machines": "Machines for this region"
+  },
+  "solutions": {
+    "machines": "Machines to compare"
+  },
+  "blog": {
+    "title": "Guides for your workshop",
+    "intro": "Short, practical articles on choosing, running and looking after CNC machines.",
+    "categories": "Topics",
+    "all": "All articles",
+    "minutes": "{count} min read",
+    "toc": "On this page",
+    "related": "Read next",
+    "machines": "Machines in this article",
+    "by": "By {name}",
+    "empty": "No articles in this topic yet."
+  },
+  "newsletter": {
+    "title": "New guides by email",
+    "text": "We write when there is a new guide. You can stop at any time.",
+    "email": "Your email",
+    "submit": "Subscribe",
+    "done": "Check your inbox and open the link to confirm.",
+    "failed": "That did not work. Please try again later.",
+    "confirmTitle": "Confirm your subscription",
+    "confirm": "Yes, send me new guides",
+    "confirmed": "Done. You will hear from us when there is a new guide.",
+    "unsubscribeTitle": "Stop the newsletter",
+    "unsubscribe": "Stop these emails",
+    "unsubscribed": "Done. You will get no more newsletters.",
+    "badLink": "This link has expired or is incomplete."
+  },
+  "legal": {
+    "updated": "Last updated: {date}"
+  },
+  "viewer": {
+    "title": "See it in 3D",
+    "intro": "Turn the machine, tap a number to learn about a part, or pull the parts apart.",
+    "introPlain": "Turn the machine, zoom in, or pull the parts apart.",
+    "label": "3D view of {name}",
+    "illustrative": "Illustrative model",
+    "note": "Simplified drawing. Your machine can look different.",
+    "start": "View in 3D",
+    "loading": "Loading the 3D model",
+    "failed": "The 3D view does not work on this device. The picture shows the machine.",
+    "camera": "Camera",
+    "left": "Turn left",
+    "right": "Turn right",
+    "closer": "Move closer",
+    "farther": "Move away",
+    "reset": "Reset the view",
+    "pause": "Stop turning",
+    "turn": "Keep turning",
+    "explode": "Pull the parts apart",
+    "light": "Light",
+    "studio": "Studio",
+    "workshop": "Workshop",
+    "stage": "Dark stage",
+    "close": "Close",
+    "quote": "Request quote for this machine",
+    "ar": "View in your workshop",
+    "arPreparing": "Preparing the camera view",
+    "arOpen": "Open the camera",
+    "arFailed": "The camera view does not work on this phone.",
+    "double-head-router": {
+      "SPINDLE": {
+        "title": "Two spindles",
+        "text": "Each spindle carves its own piece, so one run gives two."
+      },
+      "BED": {
+        "title": "Table",
+        "text": "The slab lies flat and clamped here while the tool moves over it."
+      },
+      "GANTRY": {
+        "title": "Gantry and rails",
+        "text": "The bridge carries both heads along the table and across it."
+      },
+      "CONTROLLER": {
+        "title": "Controller",
+        "text": "Load the design here, set the zero point and start the job."
+      }
+    },
+    "bridge-saw": {
+      "SPINDLE": {
+        "title": "Saw head",
+        "text": "The blade turns and tilts, for straight cuts, curves and mitred edges."
+      },
+      "BED": {
+        "title": "Cutting table",
+        "text": "The slab rests here. Plan the cuts so that little stone is wasted."
+      },
+      "GANTRY": {
+        "title": "Bridge",
+        "text": "The beam moves on two side walls and keeps the blade steady."
+      },
+      "CONTROLLER": {
+        "title": "Controller",
+        "text": "Draw or load the cuts here, then place them on the slab."
+      }
+    },
+    "fiber-laser": {
+      "SPINDLE": {
+        "title": "Cutting head",
+        "text": "It focuses the laser on the sheet and keeps the right distance."
+      },
+      "BED": {
+        "title": "Support table",
+        "text": "The sheet lies on toothed slats. Worn slats can be replaced."
+      },
+      "GANTRY": {
+        "title": "Gantry and rails",
+        "text": "It moves the cutting head quickly across the sheet."
+      },
+      "CONTROLLER": {
+        "title": "Controller",
+        "text": "Arrange the parts on the sheet here and start the cut."
+      }
+    },
+    "parts": "Parts of the machine"
+  }
+}

@@ -1,0 +1,70 @@
+# 2. Bugs found
+
+P0 = loss of data or a security hole. P1 = an important function fails. P2 = a clear fault with a way around it, or a problem on the planned hosting. P3 = small.
+
+| Priority | Found | Fixed | Open |
+|---|---|---|---|
+| P0 | 0 | 0 | 0 |
+| P1 | 3 | 3 | 0 |
+| P2 | 13 | 13 | 0 |
+| P3 | 14 | 13 | 1 |
+
+B-20 to B-30 were found on 25 December, and all but B-30 were fixed, while photos, storage and email were rebuilt.
+
+## P1
+
+**B-01. Blog articles could not be saved in the admin panel.** Every new or edited article was refused with "Bad Request".
+Cause: the server insisted on a field (reading time) that the panel never sends, because the server works it out itself. The API tests sent the field and so missed the fault.
+
+**B-02. The quote form gave up after 20 seconds.** On a free server that sleeps, waking up takes longer. The visitor saw an error although nothing was wrong.
+Cause: the time limit was made for a server that is always awake.
+
+**B-20. Photos could not be uploaded.** The storage key had no permission, and 48 files still came from the old website.
+Cause: file storage depended on two outside services. The project now has its own storage.
+
+## P2
+
+| Nr. | What happened | Cause |
+|---|---|---|
+| B-03 | After a machine got a new web address, the old address answered 404 for up to an hour | The website was not told that the list of forwarded addresses had changed |
+| B-04 | After an edit, a visitor could get an error page while the API was asleep | Changed pages were cleared and only rebuilt on the next visit |
+| B-05 | On slow phones, text typed into the machine search early was shown but did not filter | The script did not read what was typed before it was ready |
+| B-06 | From 101 machines or articles on, the rest would have been missing on the website | Only the first 100 were read |
+| B-07 | Behind Cloudflare all visitors would have shared one limit of 5 enquiries in 10 minutes | The address of the proxy was counted, not that of the visitor |
+| B-08 | The API needed 5 minutes to wake up at Render Free size | Java loaded and checked every class anew |
+| B-18 | After two quick edits, visitors could keep the older page for up to an hour. In a test made for this, 9 of 60 times | A page that was being drawn during the second edit was stored as if it were new. The new rebuilding (B-04) made this more likely |
+| B-09 | The container would have been reported as broken on Render | The health check used a fixed port |
+| B-21 | A replaced main photo moved to second place on the machine page | The list of photos was sorted by number, not by "main photo first" |
+| B-22 | Letters typed in the first moments could be shown in the machine search without filtering. In a test made for this, 4 times in the first 15 tries | React takes over a page in steps and can miss a letter in between. The first fix (B-05) did not cover this. Now the browser itself reports each letter: 0 of 100 |
+| B-23 | A changed photo description did not reach the website | That edit did not tell the website to refresh |
+| B-24 | A seventh machine marked for the home page was silently left out | The home page read only six. Now it is twelve, and the panel says so |
+| B-28 | Signing in could fail with "Someone else changed this record" when the same person signed in twice at the same moment after a wrong password | Both sign-ins wrote the same record. A new test failed before the fix (3 of 4 refused) and passes now |
+
+## P3
+
+| Nr. | What happened | State |
+|---|---|---|
+| B-10 | Machine list scrolled the whole page sideways at 768 to 1024 px, and its buttons were stacked | Fixed |
+| B-11 | Files page was wider than the screen up to 390 px | Fixed |
+| B-12 | "Photos and files" of a machine was 4 px too wide at 320 px | Fixed |
+| B-13 | The field "Short line under the name" is not shown under the name. Only the search uses it | Label corrected |
+| B-14 | After an answer "not signed in", the panel kept a connection open until the time limit | Fixed |
+| B-15 | Changes to staff accounts made the website refresh for nothing | Fixed |
+| B-16 | Two protective headers were missing, and a public build accepted addresses without https | Fixed |
+| B-19 | The numbers on the 3D model lay on top of each other in one corner until the first picture was drawn | Fixed |
+| B-17 | Choice lists in the panel, such as machines for an article, showed at most 100 entries | Fixed. Tested with more than 100 machines and files |
+| B-25 | A refused upload only said "The server answered 400" | Fixed. The reason is shown |
+| B-26 | Building the website could fail while the API was waking up | Fixed. The build waits longer |
+| B-29 | "Photos and files" of a machine was 39 px too wide at 320 px when a file had a long name | Fixed |
+| B-27 | The sharing script could show another project's website, because it asked for "localhost" | Fixed |
+| B-30 | Reloading an admin page within a fraction of a second after another reload can ask for a new sign-in. Nothing saved is lost | **Open, on purpose.** Each renewal key works only once. Allowing it twice would help a thief too |
+| B-31 | The website shared port 3000 with another project on this PC, which then showed up instead | Fixed. This project has its own port, 3010 |
+| B-32 | After a PC restart nothing started, because Windows had reserved port 1025 of the local mail catcher | Fixed. That port is no longer needed |
+| B-33 | A machine could be archived but never deleted, although the plan says the main administrator may | Fixed. "Delete for ever" on archived machines |
+| B-34 | The panel asked for an "SEO title", but the field is called "Title for Google". It also did not say what the summary is for | Fixed |
+
+## Looked at and not a bug
+
+- "Menu loses the focus in Safari." Safari's Tab key jumps over links by default.
+- "View in your workshop" is missing on the imitated iPhone, because it is not a real one.
+- Bars that cover text while scrolling in the admin panel are meant to stay on top.
