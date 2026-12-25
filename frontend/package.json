@@ -7,7 +7,7 @@
     "build": "node -e \"fs.rmSync('.next/cache/fetch-cache',{recursive:true,force:true})\" && next build",
     "start": "next start -p 3010",
     "lint": "eslint --max-warnings 0",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:admin": "playwright test -c playwright.admin.config.ts",
