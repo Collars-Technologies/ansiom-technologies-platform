@@ -62,6 +62,9 @@ Cause: file storage depended on two outside services. The project now has its ow
 | B-32 | After a PC restart nothing started, because Windows had reserved port 1025 of the local mail catcher | Fixed. That port is no longer needed |
 | B-33 | A machine could be archived but never deleted, although the plan says the main administrator may | Fixed. "Delete for ever" on archived machines |
 | B-34 | The panel asked for an "SEO title", but the field is called "Title for Google". It also did not say what the summary is for | Fixed |
+| B-35 | The file library asked the database twice per photo. With Neon far away one page took 7 to 8 seconds | Fixed. Two questions per page, 1 second |
+| B-36 | A JPG that was cut off in the middle was accepted and would have shown half grey | Fixed. It is refused with a clear message |
+| B-37 | The health check asked the database every 15 seconds, so Neon could never sleep and its free hours would run out | Fixed. The health check only asks whether the program runs |
 
 ## Looked at and not a bug
 

@@ -2,7 +2,7 @@
 
 The API can keep files in a folder (`local`, as on this PC) or in S3 storage (`s3`, such as R2). The database stores only a key, for example `images/seed/diamond-wire-saw.webp`. So nothing in the database changes when the storage changes.
 
-**Tested on this PC** with SeaweedFS, a free S3 server, from the same program that will run online. **Not tested:** the real R2.
+**Tested on this PC** with SeaweedFS, a free S3 server, from the same program that will run online. **Tested with the real R2** on 26 December 2026: [report](cloud-migration-report.md).
 
 ## Prepare R2
 

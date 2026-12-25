@@ -51,6 +51,9 @@ management:
   endpoint.health.show-details: never
   # A mail outage must not make the API look down.
   health.mail.enabled: false
+  # Hosts ask for the health every few seconds. Asking the database each time would keep Neon awake
+  # around the clock and use up its free hours. Without a database the API does not even start.
+  health.db.enabled: false
 
 springdoc:
   api-docs.enabled: ${SWAGGER_ENABLED:false}

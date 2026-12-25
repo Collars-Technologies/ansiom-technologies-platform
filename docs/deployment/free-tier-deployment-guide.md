@@ -6,7 +6,7 @@ Nothing has been deployed and no account was opened. Limits were read on the pro
 
 | Part | Service | Cost per month | What to know |
 |---|---|---|---|
-| Website | Netlify, plan **Free** | 0 | One pool of credits covers builds, computing time and traffic ([prices](https://www.netlify.com/pricing/)). Read how many are included before you sign up |
+| Website | Netlify, plan **Free** | 0 | 300 credits a month, commercial use allowed. **At the limit the website pauses until the next month** ([Netlify](https://www.netlify.com/pricing/)). See "Netlify credits" below |
 | API | Render, free web service | 0 | **Render itself says not to use free services for production** ([Render](https://render.com/docs/free)). It sleeps after 15 minutes |
 | Database | Neon, free plan | 0 | 1 GB, sleeps after 5 minutes, short history |
 | Photos and PDFs | Cloudflare R2 | 0 up to 10 GB | Needs a pay-as-you-go subscription with a card on file |
@@ -24,6 +24,14 @@ Nothing has been deployed and no account was opened. Limits were read on the pro
 | [R2](https://developers.cloudflare.com/r2/pricing/) | 10 GB, 1 million writes, 10 million reads, no transfer fee | 184 files, about 20 MB |
 | [Resend free](https://resend.com/docs/knowledge-base/account-quotas-and-limits) | 3,000 emails, 100 a day | Two emails per enquiry, so up to 50 enquiries a day |
 
+### Netlify credits
+
+One new version of the website costs 15 credits, 1 GB of traffic 20, and 10,000 requests 2 ([Netlify](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/)). Computing time comes on top. So 300 credits are, for example, 5 new versions, 8 GB and 100,000 requests, with a little left.
+
+- Edits in the admin panel are not new versions. They cost only computing time.
+- Photos and PDFs come from R2 and do not count.
+- Every push to `main` makes a new version, unless automatic publishing is switched off at Netlify. Switch it off.
+
 ## The choice of the website host
 
 Netlify is the chosen host. The settings for Amplify stay in the project as a second way.
@@ -40,8 +48,10 @@ Netlify is the chosen host. The settings for Amplify stay in the project as a se
 
 Do them in this order. Use a test address first, for example `staging.ansiomtech.com` and `api-staging.ansiomtech.com`. Website and API must share the domain, or the admin login does not work.
 
+These test addresses need two new DNS records (CNAME) at Hostinger and touch neither the website nor the mail. Do not loosen the cookie rules instead: that would weaken every admin login. Netlify could also pass `/api/v1` on to Render, so that both share one address. But Netlify gives up after 26 seconds ([Netlify](https://docs.netlify.com/manage/routing/redirects/rewrites-proxies/)), and Render needs longer to wake up. All visitors would also share one limit for messages.
+
 1. **New secrets.** Follow the first part of the [launch checklist](production-launch-checklist.md). Never reuse values from this PC.
-2. **Code storage.** Put the code in a private repository. Check that `.env` is not in it. Give Netlify and Render access to this one repository only.
+2. **Code storage.** The code is on GitHub. **It is public at the moment.** It holds no secrets or customer data, but anybody can read it, the open points and the security notes. Private is the better choice. Check that `.env` is not in it. Give Netlify and Render access to this one repository only.
 3. **Database.** [Neon guide](neon-migration-guide.md).
 4. **Files.** [R2 guide](r2-migration-guide.md).
 5. **Email.** [Email guide](email-setup-guide.md).

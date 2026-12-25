@@ -1,6 +1,6 @@
 # Moving the database to Neon
 
-**Tested on this PC** with PostgreSQL 18: backup, restore, all migrations, lost connections, recovery, and the encrypted connection below (a false certificate is refused, a trusted one works). **Not tested:** a real Neon account.
+**Tested on this PC** with PostgreSQL 18: backup, restore, all migrations, lost connections, recovery, and the encrypted connection below (a false certificate is refused, a trusted one works). **Tested with the real Neon** on 26 December 2026, with a cleaned copy in the database `ansiom_staging`: [report](cloud-migration-report.md).
 
 ## Prepare
 
@@ -22,7 +22,7 @@ DB_PASSWORD=
 |---|---|---|
 | Connections | 0 to 5 (`DB_POOL_SIZE`) | Idle ones close after a minute, so Neon can sleep |
 | Waiting time | 20 seconds | A sleeping database needs a moment |
-| Regular questions | none | The email queue looks only when an email is due |
+| Regular questions | none | The email queue looks only when an email is due, and the health check leaves the database alone |
 | Table changes | Flyway, at start | Each file runs once. A failed one is undone and the API does not start |
 
 ## Move the data

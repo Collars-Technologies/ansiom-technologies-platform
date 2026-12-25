@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
 import javax.imageio.IIOImage;
 import javax.imageio.ImageIO;
 import javax.imageio.ImageReadParam;
@@ -94,7 +95,18 @@ final class Pictures {
           int step = Math.ceilDiv(Math.max(width, height), READ_SIDE);
           how.setSourceSubsampling(step, step, 0, 0);
         }
-        return reader.read(0, how);
+        // For a JPEG that ends too early the reader only gives a warning and paints the rest grey.
+        AtomicBoolean cutOff = new AtomicBoolean();
+        reader.addIIOReadWarningListener((from, warning) -> {
+          if (warning.contains("premature end of data")) {
+            cutOff.set(true);
+          }
+        });
+        BufferedImage picture = reader.read(0, how);
+        if (cutOff.get()) {
+          throw new BadPicture("This picture is damaged: a part of the file is missing");
+        }
+        return picture;
       } catch (IOException | RuntimeException e) {
         // Broken files make the readers fail in many different ways.
         throw new BadPicture("This picture is damaged or uses an unusual colour format");

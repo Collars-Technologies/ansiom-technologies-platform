@@ -9,11 +9,15 @@ import jakarta.validation.constraints.Size;
 import java.io.InputStream;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Supplier;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -68,7 +72,14 @@ public class MediaService {
     Pageable newest =
         PageRequest.of(page.getPageNumber(), page.getPageSize(), Sort.by("id").descending());
     String text = "%" + q.strip().toLowerCase(Locale.ROOT) + "%";
-    return PageResponse.of(media.search(kind, text, newest), this::toView);
+    Page<MediaAsset> found = media.search(kind, text, newest);
+    // Asked once for the whole page: a distant database makes every single question expensive.
+    List<Long> ids = found.map(MediaAsset::getId).getContent();
+    Map<Long, List<String>> usedIn = usages(ids);
+    Map<Long, Long> duplicates = duplicates(ids);
+    return PageResponse.of(
+        found,
+        m -> toView(m, usedIn.getOrDefault(m.getId(), List.of()), duplicates.get(m.getId())));
   }
 
   @Transactional(readOnly = true)
@@ -165,16 +176,47 @@ public class MediaService {
   }
 
   private List<String> usages(long id) {
-    return jdbc.sql(
-            """
-            select 'machine ' || m.slug from machine_media x join machines m on m.id = x.machine_id
-             where x.media_id = :id
-            union select 'blog post ' || slug from blog_posts where cover_media_id = :id
-            union select 'banner ' || title_en from banners where media_id = :id\
-            """)
-        .param("id", id)
-        .query(String.class)
-        .list();
+    return usages(List.of(id)).getOrDefault(id, List.of());
+  }
+
+  /** Where each file is used. Files that are not used are left out. */
+  private Map<Long, List<String>> usages(List<Long> ids) {
+    Map<Long, List<String>> found = new HashMap<>();
+    if (!ids.isEmpty()) {
+      jdbc.sql(
+              """
+              select x.media_id, 'machine ' || m.slug as place
+                from machine_media x join machines m on m.id = x.machine_id
+               where x.media_id in (:ids)
+              union select cover_media_id, 'blog post ' || slug from blog_posts
+               where cover_media_id in (:ids)
+              union select media_id, 'banner ' || title_en from banners where media_id in (:ids)
+              order by 1, 2\
+              """)
+          .param("ids", ids)
+          .query(row -> {
+            found.computeIfAbsent(row.getLong(1), id -> new ArrayList<>()).add(row.getString(2));
+          });
+    }
+    return found;
+  }
+
+  /** For each file with identical twins, the id of the oldest one. */
+  private Map<Long, Long> duplicates(List<Long> ids) {
+    Map<Long, Long> found = new HashMap<>();
+    if (!ids.isEmpty()) {
+      jdbc.sql(
+              """
+              select a.id, min(b.id) from media_assets a
+                join media_assets b on b.checksum = a.checksum and b.id <> a.id
+               where a.id in (:ids) group by a.id\
+              """)
+          .param("ids", ids)
+          .query(row -> {
+            found.put(row.getLong(1), row.getLong(2));
+          });
+    }
+    return found;
   }
 
   private MediaAsset find(long id) {
@@ -182,13 +224,11 @@ public class MediaService {
   }
 
   private MediaAdminView toView(MediaAsset m) {
-    Long duplicate =
-        m.getChecksum() == null
-            ? null
-            : media
-                .findFirstByChecksumAndIdNot(m.getChecksum(), m.getId())
-                .map(MediaAsset::getId)
-                .orElse(null);
+    List<Long> id = List.of(m.getId());
+    return toView(m, usages(m.getId()), duplicates(id).get(m.getId()));
+  }
+
+  private static MediaAdminView toView(MediaAsset m, List<String> usedIn, Long duplicate) {
     return new MediaAdminView(
         m.getId(),
         m.getKind(),
@@ -200,7 +240,7 @@ public class MediaService {
         m.getAltHi(),
         m.isRightsConfirmed(),
         m.isIllustrative(),
-        usages(m.getId()),
+        usedIn,
         duplicate,
         m.getCreatedAt(),
         m.getVersion());

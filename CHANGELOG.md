@@ -1,5 +1,13 @@
 # Changelog
 
+## Tested with the real Neon and R2 (2026-12-26)
+
+### Fixed
+- B-35 to B-37 in the [bug list](docs/qa/02-bug-report.md): slow file library, cut-off photos, and a health check that kept the database awake.
+
+### Added
+- [Report](docs/deployment/cloud-migration-report.md) of the move of a cleaned copy to Neon and R2. Nothing is online yet.
+
 ## Ready for the code storage (2026-12-25)
 
 ### Added

@@ -115,6 +115,21 @@ class MediaTest extends IntegrationTest {
     assertThat(count()).isEqualTo(before);
   }
 
+  /** The upload itself arrives complete, but the file on the phone or stick was already cut off. */
+  @Test
+  void photosThatEndTooEarlyAreRefused() throws Exception {
+    byte[] jpeg = Samples.sidewaysJpeg(1600, 1200, 0x118833);
+    byte[] png = Samples.png(1600, 1200, 5);
+    String url = upload("IMAGE", "whole.png", png).read("$.url");
+    byte[] webp = file(url.substring(BASE.length())).getContentAsByteArray();
+    long before = count();
+    for (byte[] whole : List.of(jpeg, png, webp)) {
+      assertRefused(Arrays.copyOf(whole, whole.length / 2), "damaged");
+      assertRefused(Arrays.copyOf(whole, whole.length * 9 / 10), "damaged");
+    }
+    assertThat(count()).isEqualTo(before);
+  }
+
   private void assertRefused(byte[] photo, String reason) {
     Reply reply = upload("IMAGE", "a.png", photo);
     assertThat(reply.status()).isEqualTo(400);

@@ -6,11 +6,15 @@ import com.ansiom.api.IntegrationTest;
 import com.ansiom.api.user.Role;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
 import org.springframework.http.HttpMethod;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
 /** Checks every admin area against every role. */
 class AccessTest extends IntegrationTest {
+  @Autowired private ApplicationContext beans;
+
   private static final List<String> SALES_AREAS =
       List.of(
           "/admin/enquiries",
@@ -73,6 +77,8 @@ class AccessTest extends IntegrationTest {
     assertThat(get("/admin/something-new", signIn(Role.SUPER_ADMIN)).status()).isEqualTo(403);
     assertThat(send(MockMvcRequestBuilders.get("/actuator/env")).status()).isEqualTo(401);
     assertThat(send(MockMvcRequestBuilders.get("/actuator/health")).status()).isEqualTo(200);
+    // Hosts ask every few seconds. A question to the database would never let it sleep.
+    assertThat(beans.containsBean("dbHealthContributor")).isFalse();
   }
 
   @Test
