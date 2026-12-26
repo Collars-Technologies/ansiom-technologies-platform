@@ -48,3 +48,6 @@ next-env.d.ts
 
 # Hosting build
 .amplify/
+/dist/
+.vinext/
+.cloudflare/
