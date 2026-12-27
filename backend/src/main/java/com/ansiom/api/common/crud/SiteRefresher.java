@@ -40,12 +40,19 @@ public class SiteRefresher {
   private static final List<Duration> RETRIES =
       List.of(Duration.ofSeconds(1), Duration.ofSeconds(5), Duration.ofSeconds(30));
 
+  /**
+   * Cloudflare empties the stored pages one after the other: 5 to 15 seconds when an edit shows on
+   * all of them. Giving up earlier breaks that off, and the next try starts from the beginning.
+   */
+  private static final Duration CLEARING = Duration.ofSeconds(60);
+
   private static final Pattern ADDRESS = Pattern.compile("<loc>([^<]+)</loc>");
 
   private final AppProperties.Revalidate settings;
   private final String site;
   private final TaskScheduler timer;
   private final RestClient http = HttpClients.create();
+  private final RestClient patient = HttpClients.create(CLEARING);
 
   private Batch next = new Batch();
   private Batch settling = new Batch();
@@ -66,6 +73,7 @@ public class SiteRefresher {
     if (settings.url().isBlank() || change.tags().equals(Set.of("user"))) {
       return;
     }
+    round.incrementAndGet();
     synchronized (this) {
       if (next.isEmpty()) {
         timer.schedule(this::sendCollected, Instant.now().plus(COLLECT));
@@ -106,14 +114,16 @@ public class SiteRefresher {
     int size = mine.parts.size();
     timer.schedule(
         () -> {
+          int started;
           synchronized (this) {
             if (settling != mine || mine.parts.size() != size) {
               return;
             }
             settling = new Batch();
+            started = round.incrementAndGet();
           }
           ContentChanged all = mine.whole();
-          send(all, 0, () -> draw(all));
+          send(all, 0, () -> draw(all, started));
         },
         Instant.now().plus(SETTLE));
   }
@@ -134,7 +144,8 @@ public class SiteRefresher {
   }
 
   private void clear(Set<String> old) {
-    http.post()
+    patient
+        .post()
         .uri(settings.url())
         .header("X-Revalidate-Secret", settings.secret())
         .body(Map.of("tags", old))
@@ -146,8 +157,7 @@ public class SiteRefresher {
    * Asks for the changed pages now, while this server and the database are awake. A visitor who
    * comes later would have to wait for both. Pages that did not change are answered from the cache.
    */
-  private void draw(ContentChanged change) {
-    int mine = round.incrementAndGet();
+  private void draw(ContentChanged change, int mine) {
     Set<String> paths = new LinkedHashSet<>();
     for (String path : change.pages()) {
       paths.add(path);

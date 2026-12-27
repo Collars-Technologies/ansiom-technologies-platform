@@ -80,6 +80,7 @@ Cause: file storage depended on two outside services. The project now has its ow
 | B-50 | Fault in Cloudflare's page store 1.2.1: a page still being written could overwrite the mark "cleared". Later clearings then skipped it, so it stayed old for up to an hour | Fixed in `page-store-fixes.ts`: every mark has its own content. The build stops if an update of the library changes that place |
 | B-51 | On a slow phone, a tap on the menu, a filter or a photo in the first seconds did nothing | Fixed. The page remembers the tap. Each part (menu, filters, photos, 3D view) does its own tap as soon as it has started |
 | B-52 | A button that had just become ready was pale for a moment, with too little contrast | Fixed. Its opacity changes at once |
+| B-53 | Found live: emptying the stored pages took more than 10 seconds, so the API gave up and started again, up to four times | Fixed. The API waits up to 60 seconds, and stops drawing pages when a newer edit arrives |
 
 ## Looked at and not a bug
 

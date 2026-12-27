@@ -22,6 +22,12 @@ public final class FakeWebsite {
   /** How many of the next refresh calls are answered with an error. */
   public final AtomicInteger failures = new AtomicInteger();
 
+  /** How long the next answer takes, in milliseconds. */
+  public final AtomicInteger nextTakes = new AtomicInteger();
+
+  /** How long every drawn page takes, in milliseconds. */
+  public final AtomicInteger drawingTakes = new AtomicInteger();
+
   FakeWebsite() {
     try {
       server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
@@ -33,10 +39,12 @@ public final class FakeWebsite {
         exchange -> {
           String body =
               new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+          pause(nextTakes.getAndSet(0));
           int status = 200;
           String answer = "";
           if (!exchange.getRequestMethod().equals("POST")) {
             drawn.add(exchange.getRequestURI().getPath());
+            pause(drawingTakes.get());
             answer = "<url><loc>https://a.test/from-the-map</loc></url>";
           } else if (!SECRET.equals(exchange.getRequestHeaders().getFirst("X-Revalidate-Secret"))) {
             status = 401;
@@ -61,5 +69,15 @@ public final class FakeWebsite {
     refreshed.clear();
     drawn.clear();
     failures.set(0);
+    nextTakes.set(0);
+    drawingTakes.set(0);
+  }
+
+  private static void pause(int millis) {
+    try {
+      Thread.sleep(millis);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+    }
   }
 }

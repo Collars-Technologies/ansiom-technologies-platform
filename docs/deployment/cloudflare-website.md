@@ -10,7 +10,9 @@ Order: first the API, then the website. The new website asks for answers that an
 2. API: start the new version by hand at Render, and wait for `/actuator/health`.
 3. Website, in the folder `frontend`, with the real addresses as environment variables: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_URL`, and later `LEGAL_NAME` and `SITE_INDEXABLE=true`. They are built in, so a wrong one needs a new build.
    - Try first: `npx vinext-cloudflare deploy --dry-run`
-   - Then: `npm run deploy:vinext -- --no-promote`. This uploads the version, but visitors do not get it yet. Check that `REVALIDATE_SECRET` is in its list of bindings, and make it live at Cloudflare under Deployments.
+   - Then: `npm run deploy:vinext -- --no-promote`. This builds the website and compares the settings with those at Cloudflare. It stops with a list of differences.
+   - The only difference may be `script_name: "ansiom-website"`. It means the same on both sides, but the tool always reports it. Anything else in the list: stop and look first.
+   - Make it live: `npx cf deploy --prebuilt --mode production --force`. Check afterwards that `REVALIDATE_SECRET` is among the bindings (`npx cf workers versions get <id> --worker ansiom-website`).
 
 `REVALIDATE_SECRET` is stored at Cloudflare. `cloudflare.config.ts` contains only its name.
 

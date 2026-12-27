@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -87,6 +88,29 @@ class WebsiteRefreshTest extends IntegrationTest {
     specs(get("/admin/machines/" + id, token).number("$.version"));
     until(() -> !WEBSITE.refreshed.isEmpty());
     assertThat(WEBSITE.refreshed.getFirst()).contains("\"category-engraving\"");
+  }
+
+  /**
+   * Emptying many pages takes Cloudflare more than ten seconds. Giving up starts all of it again.
+   */
+  @Test
+  void aSlowRefreshIsWaitedFor() throws InterruptedException {
+    WEBSITE.nextTakes.set(11_000);
+    refresher.collect(new ContentChanged(Set.of("machine"), List.of("/one"), false));
+    Thread.sleep(11_000);
+    until(() -> WEBSITE.drawn.contains("/hi/one"));
+    assertThat(WEBSITE.refreshed).hasSize(2);
+  }
+
+  @Test
+  void aNewEditStopsTheDrawingOfPagesThatItMakesOldAgain() throws InterruptedException {
+    WEBSITE.drawingTakes.set(200);
+    List<String> many = IntStream.range(0, 40).mapToObj(n -> "/old-" + n).toList();
+    refresher.collect(new ContentChanged(Set.of("category-one"), many, false));
+    until(() -> WEBSITE.drawn.contains("/old-1"));
+    refresher.collect(new ContentChanged(Set.of("category-two"), List.of("/new"), false));
+    until(() -> WEBSITE.drawn.contains("/hi/new"));
+    assertThat(WEBSITE.drawn).hasSizeLessThan(8);
   }
 
   @Test
