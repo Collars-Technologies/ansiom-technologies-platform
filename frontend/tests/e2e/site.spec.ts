@@ -161,6 +161,25 @@ test("the menu works with keyboard or finger", async ({ page, browserName }) => 
   await expect(machines).toBeHidden();
 });
 
+test("a tap before the page has started is not lost", async ({ page }) => {
+  test.skip(!isPhone(), "The menu button is on phones");
+  let arrive = () => {};
+  const code = new Promise<void>((done) => (arrive = done));
+  // A slow phone: the page is visible, its code arrives later.
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    await code;
+    await route.continue();
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  await page.getByRole("button", { name: en.nav.open }).click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  arrive();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  // Once only: closing it keeps it closed.
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
+
 test("the language switch keeps the page", async ({ page }) => {
   await page.goto("/quote");
   await page.getByRole("link", { name: en.nav.languageLabel }).click();

@@ -4,6 +4,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import type { Viewport } from "next";
 import { ViewTransition } from "react";
 import { fontVariables } from "../fonts";
+import { DoEarlyTap, RememberEarlyTaps } from "@/components/ui/early-taps";
 import { Analytics } from "@/components/layout/analytics";
 import { ActionBar } from "@/components/layout/action-bar";
 import { Footer } from "@/components/layout/footer";
@@ -38,6 +39,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
   return (
     <html lang={locale} className={fontVariables}>
       <body>
+        <RememberEarlyTaps />
         <a
           href="#main"
           className="sr-only z-50 rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -53,6 +55,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
           <ActionBar settings={settings} />
           <VisitMemory />
           <PointerEffects />
+          <DoEarlyTap />
           {GA_ID && <Analytics id={GA_ID} />}
         </NextIntlClientProvider>
         <JsonLd nodes={[company(settings), website(locale)]} />
