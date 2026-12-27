@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { revalidateTag } from "next/cache";
 
 const TAG = /^[a-z0-9-]{1,130}$/;
-const MAX_TAGS = 50;
+const MAX_TAGS = 500;
 const digest = (text: string) => createHash("sha256").update(text).digest();
 
 /** The API calls this after an edit in the admin panel. It also draws the pages again. */

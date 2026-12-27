@@ -10,11 +10,6 @@ public final class HttpClients {
   private HttpClients() {}
 
   public static RestClient create() {
-    return create(Duration.ofSeconds(10));
-  }
-
-  /** For work that nobody waits for and that may take the other side longer. */
-  public static RestClient create(Duration patience) {
     // The default offers HTTP/2 in an "Upgrade" header. Our website (Node) then drops the
     // connection.
     HttpClient client =
@@ -23,7 +18,7 @@ public final class HttpClients {
             .connectTimeout(Duration.ofSeconds(5))
             .build();
     var factory = new JdkClientHttpRequestFactory(client);
-    factory.setReadTimeout(patience);
+    factory.setReadTimeout(Duration.ofSeconds(10));
     return RestClient.builder().requestFactory(factory).build();
   }
 }

@@ -247,7 +247,7 @@ export const getDivisions = (locale: Locale) => read<DivisionView[]>(`/divisions
 
 export const getMachineNames = (locale: Locale) => read<MachineName[]>(`/machine-names?locale=${locale}`, CATALOGUE);
 
-/** For answers with cards of any machine. */
+/** For lists of machines. A guide or an article is named by the API itself when it shows a changed machine. */
 async function cardTags(): Promise<Tag[]> {
   const slugs = (await getMachineNames("en")).map((machine) => machine.category.slug);
   return [...CATALOGUE, ...[...new Set(slugs)].map((slug): Tag => `category-${slug}`)];
@@ -269,12 +269,12 @@ export const getIndustries = (locale: Locale) => read<IndustryView[]>(`/industri
 export const getPages = (locale: Locale) => read<PageSummary[]>(`/pages?locale=${locale}`, ["page"]);
 
 export const getPage = async (slug: string, locale: Locale) =>
-  find<PageDetail>(`/pages/${part(slug)}?locale=${locale}`, ["page", `page-${slug}`, ...(await cardTags())]);
+  find<PageDetail>(`/pages/${part(slug)}?locale=${locale}`, ["page", `page-${slug}`, ...CATALOGUE]);
 
 export const getPosts = (locale: Locale) => readAll<PostSummary>(`/blog/posts?locale=${locale}`, ARTICLES);
 
 export const getPost = async (slug: string, locale: Locale) =>
-  find<PostDetail>(`/blog/posts/${part(slug)}?locale=${locale}`, [...ARTICLES, `post-${slug}`, ...(await cardTags())]);
+  find<PostDetail>(`/blog/posts/${part(slug)}?locale=${locale}`, [...ARTICLES, `post-${slug}`, ...CATALOGUE]);
 
 export const getBlogCategories = (locale: Locale) =>
   read<{ slug: string; name: string }[]>(`/blog/categories?locale=${locale}`, ["blog-category"]);

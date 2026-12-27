@@ -28,23 +28,19 @@ import org.springframework.web.client.RestClientResponseException;
  * closely share one call, and a failed call is tried again. Pages also refresh every hour, so even
  * a website that cannot be reached catches up.
  *
- * <p>Everything is cleared twice. A page that the website began to draw just before the first call
- * is stored just after it, with the old content. The second call, once the edits have stopped for
- * some seconds, removes such pages. The free plan of Cloudflare allows few of these calls in a row.
+ * <p>One call is enough: the website does not keep a page that it began to draw before the call.
  */
 @Slf4j
 @Component
 public class SiteRefresher {
   private static final Duration COLLECT = Duration.ofMillis(300);
-  private static final Duration SETTLE = Duration.ofSeconds(4);
   private static final List<Duration> RETRIES =
-      List.of(Duration.ofSeconds(1), Duration.ofSeconds(5), Duration.ofSeconds(30));
-
-  /**
-   * Cloudflare empties the stored pages one after the other: 5 to 15 seconds when an edit shows on
-   * all of them. Giving up earlier breaks that off, and the next try starts from the beginning.
-   */
-  private static final Duration CLEARING = Duration.ofSeconds(60);
+      List.of(
+          Duration.ofSeconds(1),
+          Duration.ofSeconds(5),
+          Duration.ofSeconds(30),
+          Duration.ofMinutes(2),
+          Duration.ofMinutes(10));
 
   private static final Pattern ADDRESS = Pattern.compile("<loc>([^<]+)</loc>");
 
@@ -52,10 +48,8 @@ public class SiteRefresher {
   private final String site;
   private final TaskScheduler timer;
   private final RestClient http = HttpClients.create();
-  private final RestClient patient = HttpClients.create(CLEARING);
 
   private Batch next = new Batch();
-  private Batch settling = new Batch();
 
   /** Goes up with every change, so that an older round of drawing stops. */
   private final AtomicInteger round = new AtomicInteger();
@@ -73,8 +67,8 @@ public class SiteRefresher {
     if (settings.url().isBlank() || change.tags().equals(Set.of("user"))) {
       return;
     }
-    round.incrementAndGet();
     synchronized (this) {
+      round.incrementAndGet();
       if (next.isEmpty()) {
         timer.schedule(this::sendCollected, Instant.now().plus(COLLECT));
       }
@@ -88,7 +82,8 @@ public class SiteRefresher {
       if (!settings.url().isBlank()) {
         ContentChanged change = new ContentChanged(type);
         clear(change.tags());
-        settle(change);
+        int mine = round.incrementAndGet();
+        timer.schedule(() -> draw(change, mine), Instant.now());
         return;
       }
     } catch (RestClientException e) {
@@ -100,52 +95,32 @@ public class SiteRefresher {
 
   private void sendCollected() {
     ContentChanged all;
+    int mine;
     synchronized (this) {
       all = next.whole();
       next = new Batch();
+      mine = round.get();
     }
-    send(all, 0, () -> settle(all));
+    send(all, 0, mine);
   }
 
-  /** Clears once more when no other edit follows, and then draws the pages. */
-  private synchronized void settle(ContentChanged change) {
-    settling.add(change);
-    Batch mine = settling;
-    int size = mine.parts.size();
-    timer.schedule(
-        () -> {
-          int started;
-          synchronized (this) {
-            if (settling != mine || mine.parts.size() != size) {
-              return;
-            }
-            settling = new Batch();
-            started = round.incrementAndGet();
-          }
-          ContentChanged all = mine.whole();
-          send(all, 0, () -> draw(all, started));
-        },
-        Instant.now().plus(SETTLE));
-  }
-
-  private void send(ContentChanged change, int attempt, Runnable afterwards) {
+  private void send(ContentChanged change, int attempt, int mine) {
     try {
       clear(change.tags());
     } catch (RestClientException e) {
       log.warn("Website refresh {} failed for {}: {}", attempt + 1, change.tags(), reason(e));
       if (attempt < RETRIES.size()) {
         Instant again = Instant.now().plus(RETRIES.get(attempt));
-        timer.schedule(() -> send(change, attempt + 1, afterwards), again);
+        timer.schedule(() -> send(change, attempt + 1, mine), again);
       }
       return;
     }
     log.info("Website refreshed: {}", change.tags());
-    afterwards.run();
+    draw(change, mine);
   }
 
   private void clear(Set<String> old) {
-    patient
-        .post()
+    http.post()
         .uri(settings.url())
         .header("X-Revalidate-Secret", settings.secret())
         .body(Map.of("tags", old))
@@ -155,7 +130,8 @@ public class SiteRefresher {
 
   /**
    * Asks for the changed pages now, while this server and the database are awake. A visitor who
-   * comes later would have to wait for both. Pages that did not change are answered from the cache.
+   * comes later would have to wait for both. Pages that did not change are answered from the
+   * website's store. A newer edit stops this, because it comes first.
    */
   private void draw(ContentChanged change, int mine) {
     Set<String> paths = new LinkedHashSet<>();

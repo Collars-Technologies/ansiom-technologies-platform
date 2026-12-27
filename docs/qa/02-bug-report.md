@@ -76,11 +76,12 @@ Cause: file storage depended on two outside services. The project now has its ow
 | B-46 | The 3D drawing was tied to the web address, so a new address lost it | Fixed. It is stored with the machine (V9) |
 | B-47 | A published machine without a main photo showed none on cards, although it had others | Fixed. The first of the others stands in |
 | B-48 | On a phone, the machine editor became wider than the screen as soon as something was typed, and the save bar slid out of view | Fixed. The hidden mark for unsaved changes stays inside the row of tabs. A test measures the width |
-| B-49 | A page or an API answer that began before an edit and finished after both clearings was kept, with the old content, for up to an hour | Fixed in `page-store-fixes.ts`: both carry their start time, and the store refuses late ones. `node tests/late-page.mjs` proves it |
-| B-50 | Fault in Cloudflare's page store 1.2.1: a page still being written could overwrite the mark "cleared". Later clearings then skipped it, so it stayed old for up to an hour | Fixed in `page-store-fixes.ts`: every mark has its own content. The build stops if an update of the library changes that place |
+| B-49 | A page or an API answer that began before an edit and finished after both clearings was kept, with the old content, for up to an hour | Fixed. Since B-54 the website's own page store does it (`frontend/page-cache/store.ts`). `node tests/page-cache.mjs` proves it |
+| B-50 | Fault in Cloudflare's page store 1.2.1: a page still being written could overwrite the mark "cleared". Later clearings then skipped it, so it stayed old for up to an hour | Fixed. Since B-54 this store is no longer used |
 | B-51 | On a slow phone, a tap on the menu, a filter or a photo in the first seconds did nothing | Fixed. The page remembers the tap. Each part (menu, filters, photos, 3D view) does its own tap as soon as it has started |
 | B-52 | A button that had just become ready was pale for a moment, with too little contrast | Fixed. Its opacity changes at once |
-| B-53 | Found live: emptying the stored pages took more than 10 seconds, so the API gave up and started again, up to four times | Fixed. The API waits up to 60 seconds, and stops drawing pages when a newer edit arrives |
+| B-53 | Found live: emptying the stored pages took more than 10 seconds, so the API gave up and started again, up to four times | Fixed. Since B-54 clearing is one small write. The API stops drawing pages when a newer edit arrives |
+| B-54 | Found live: after some edits on one day, English pages stayed old, Hindi pages were drawn at every visit, and the panel said "Website sync delayed". Cloudflare's page store had used up the 100,000 database rows a day of the free plan, and then refused every call | Fixed. An own page store in R2 needs one small file for an edit, and no database. An edit draws only the pages that show it. If the storage fails, pages are drawn afresh |
 
 ## Looked at and not a bug
 

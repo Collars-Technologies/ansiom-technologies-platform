@@ -18,6 +18,18 @@ public interface MachineRepository extends JpaRepository<Machine, Long> {
       nativeQuery = true)
   boolean isOnLandingPage(long id);
 
+  /**
+   * The website's names for the guides, city pages and articles that show a card of the machine.
+   */
+  @Query(
+      value =
+          "select 'page-' || p.slug from landing_page_machines l"
+              + " join landing_pages p on p.id = l.page_id where l.machine_id = :id"
+              + " union select 'post-' || p.slug from blog_post_machines b"
+              + " join blog_posts p on p.id = b.post_id where b.machine_id = :id",
+      nativeQuery = true)
+  List<String> tagsOfTexts(long id);
+
   Optional<Machine> findBySlugAndStatusAndCategoryDivisionStatus(
       String slug, Status status, Status divisionStatus);
 

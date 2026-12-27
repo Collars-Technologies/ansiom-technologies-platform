@@ -22,9 +22,6 @@ public final class FakeWebsite {
   /** How many of the next refresh calls are answered with an error. */
   public final AtomicInteger failures = new AtomicInteger();
 
-  /** How long the next answer takes, in milliseconds. */
-  public final AtomicInteger nextTakes = new AtomicInteger();
-
   /** How long every drawn page takes, in milliseconds. */
   public final AtomicInteger drawingTakes = new AtomicInteger();
 
@@ -39,7 +36,6 @@ public final class FakeWebsite {
         exchange -> {
           String body =
               new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
-          pause(nextTakes.getAndSet(0));
           int status = 200;
           String answer = "";
           if (!exchange.getRequestMethod().equals("POST")) {
@@ -69,7 +65,6 @@ public final class FakeWebsite {
     refreshed.clear();
     drawn.clear();
     failures.set(0);
-    nextTakes.set(0);
     drawingTakes.set(0);
   }
 

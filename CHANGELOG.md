@@ -1,5 +1,14 @@
 # Changelog
 
+## Edits reach both languages at once (2026-12-27)
+
+### Changed
+- The website keeps its pages in its own store in R2. One small file tells which pages are old, for every language and place at once.
+- An edit in a machine makes only those guides and articles old that show this machine, not all of them.
+
+### Fixed
+- B-54 in the [bug list](docs/qa/02-bug-report.md): English pages stayed old after many edits on one day.
+
 ## Stable editing and refreshing on Cloudflare (2026-12-27)
 
 ### Added

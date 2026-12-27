@@ -1,6 +1,8 @@
 import { bindings, defineConfig, defineWorker } from "cf/config";
 import { createWorkersResponseStoreSelfContainedConfig } from "@vinext/cloudflare/cache/config";
 
+// The page store (page-cache/store.ts) uses only the bucket, CACHE_BODIES. The rest belongs to the
+// earlier store: see page-cache/old-store.ts.
 const cache = await createWorkersResponseStoreSelfContainedConfig({
   worker: "ansiom-website",
   bucket: "ansiom-website-response-store-cache-bodies",
@@ -8,7 +10,8 @@ const cache = await createWorkersResponseStoreSelfContainedConfig({
 
 export default defineConfig({
   worker: defineWorker({
-    ...cache,
+    cache: { enabled: false },
+    exports: { CacheMetadata: cache.exports.CacheMetadata },
     name: "ansiom-website",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-26",

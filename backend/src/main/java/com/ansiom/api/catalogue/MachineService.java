@@ -195,11 +195,12 @@ public class MachineService
     changed("ERASE", id, Map.of("slug", machine.getSlug()));
   }
 
-  /** Cards of a machine stand on many lists, and on the pages of its category as "similar". */
+  /** Its cards stand on lists, on pages of its category as "similar", and in some texts. */
   @Override
   protected ContentChanged ownChange(Machine m) {
-    return new ContentChanged(
-        Set.of("category-" + m.getCategory().getSlug()), List.of(m.path(), "/", "/machines"), true);
+    Set<String> tags = new HashSet<>(machines.tagsOfTexts(m.getId()));
+    tags.add("category-" + m.getCategory().getSlug());
+    return new ContentChanged(tags, List.of(m.path(), "/", "/machines"), true);
   }
 
   @Override

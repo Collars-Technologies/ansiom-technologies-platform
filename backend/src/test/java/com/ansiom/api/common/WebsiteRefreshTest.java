@@ -6,6 +6,7 @@ import com.ansiom.api.IntegrationTest;
 import com.ansiom.api.common.crud.ContentChanged;
 import com.ansiom.api.common.crud.SiteRefresher;
 import com.ansiom.api.user.Role;
+import com.jayway.jsonpath.JsonPath;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
@@ -28,24 +29,33 @@ class WebsiteRefreshTest extends IntegrationTest {
   void quiet() throws InterruptedException {
     token = signIn(Role.CONTENT);
     id = jdbc.sql("select id from machines where slug = ?").param(SLUG).query(Long.class).single();
-    // Lets the messages of earlier tests pass, the second ones too.
-    Thread.sleep(5000);
+    // Lets the messages of earlier tests pass.
+    Thread.sleep(1500);
     WEBSITE.forget();
   }
 
   @Test
-  void anEditSendsOneSmallRefreshAndASecondOneRemovesPagesDrawnMeanwhile()
-      throws InterruptedException {
+  void anEditSendsOneRefreshThatNamesOnlyWhatShowsTheMachine() throws InterruptedException {
     specs(get("/admin/machines/" + id, token).number("$.version"));
-    until(() -> !WEBSITE.refreshed.isEmpty());
-    // Drawing before the second call would be work for nothing.
-    assertThat(WEBSITE.drawn).isEmpty();
-    until(() -> WEBSITE.drawn.contains("/from-the-map"));
-    assertThat(WEBSITE.refreshed)
-        .containsExactly(
-            "{\"tags\":[\"category-engraving\"]}", "{\"tags\":[\"category-engraving\"]}");
     String path = get("/machines/" + SLUG).read("$.card.path");
-    assertThat(WEBSITE.drawn).contains(path, "/hi" + path, "/machines", "/hi");
+    until(() -> WEBSITE.drawn.contains("/from-the-map"));
+    Thread.sleep(1500);
+    assertThat(WEBSITE.drawn).startsWith(path, "/hi" + path, "/", "/hi", "/machines");
+    List<String> texts =
+        jdbc.sql(
+                "select 'page-' || slug from landing_pages p where exists (select 1 from"
+                    + " landing_page_machines where page_id = p.id and machine_id = :id) union all"
+                    + " select 'post-' || slug from blog_posts p where exists (select 1 from"
+                    + " blog_post_machines where post_id = p.id and machine_id = :id)")
+            .param("id", id)
+            .query(String.class)
+            .list();
+    assertThat(texts).isNotEmpty();
+    assertThat(WEBSITE.refreshed).hasSize(1);
+    assertThat(JsonPath.<List<String>>read(WEBSITE.refreshed.getFirst(), "$.tags"))
+        .contains("category-engraving")
+        .containsAll(texts)
+        .hasSize(texts.size() + 1);
   }
 
   /** Sent directly, because two saves on a busy computer can be further apart than 0.3 seconds. */
@@ -56,8 +66,8 @@ class WebsiteRefreshTest extends IntegrationTest {
     until(() -> WEBSITE.drawn.contains("/hi/two"));
     assertThat(WEBSITE.drawn).containsExactly("/one", "/hi/one", "/two", "/hi/two");
     assertThat(WEBSITE.refreshed)
-        .hasSize(2)
-        .allSatisfy(sent -> assertThat(sent).contains("\"category-one\"", "\"category-two\""));
+        .singleElement()
+        .satisfies(sent -> assertThat(sent).contains("\"category-one\"", "\"category-two\""));
   }
 
   @Test
@@ -88,18 +98,6 @@ class WebsiteRefreshTest extends IntegrationTest {
     specs(get("/admin/machines/" + id, token).number("$.version"));
     until(() -> !WEBSITE.refreshed.isEmpty());
     assertThat(WEBSITE.refreshed.getFirst()).contains("\"category-engraving\"");
-  }
-
-  /**
-   * Emptying many pages takes Cloudflare more than ten seconds. Giving up starts all of it again.
-   */
-  @Test
-  void aSlowRefreshIsWaitedFor() throws InterruptedException {
-    WEBSITE.nextTakes.set(11_000);
-    refresher.collect(new ContentChanged(Set.of("machine"), List.of("/one"), false));
-    Thread.sleep(11_000);
-    until(() -> WEBSITE.drawn.contains("/hi/one"));
-    assertThat(WEBSITE.refreshed).hasSize(2);
   }
 
   @Test

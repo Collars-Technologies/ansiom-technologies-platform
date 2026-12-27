@@ -7,8 +7,8 @@ Design, texts and functions were kept. Each fix is the smallest one that removes
 | B-01 | The reading time may be left out | `content/PostText.java` | `ContentTest.readingTimeSentByTheEditorIsIgnored`, article tests in `admin/work.spec.ts` and `full/content.spec.ts` |
 | B-02 | Waits up to 150 s, wakes the server at the first tap, says after 6 s that it is still working | `lib/enquiry.ts`, `forms/enquiry-form.tsx`, `admin/client.ts`, both message files | `full/enquiry.spec.ts`: 45 seconds to wake up |
 | B-03 | A moved or published page also refreshes the forwarding list | `crud/CrudService.java`, `crud/PublishService.java` | `full/content.spec.ts`: new address |
-| B-04 | After an edit the website rebuilds all its pages at once, two at a time | `SiteRefresher.java`, `api/revalidate/route.ts` | `full/outage.spec.ts`, `WebsiteRefreshTest` |
-| B-18 | The change is cleared a second time after 4 seconds, when half-drawn pages are finished. Afterwards 0 of 120 | `SiteRefresher.java` | `full/quick-edits.spec.ts`, `WebsiteRefreshTest` |
+| B-04 | After an edit the changed pages are drawn at once | `SiteRefresher.java`, `api/revalidate/route.ts` | `full/outage.spec.ts`, `WebsiteRefreshTest` |
+| B-18 | A page that began before the edit is not kept | `frontend/page-cache/store.ts` | `unit/page-store.test.ts`, `full/quick-edits.spec.ts`, `WebsiteRefreshTest` |
 | B-05 | Early text is picked up | `machines/catalogue.tsx` | `e2e/site.spec.ts`: text typed before the scripts |
 | B-06 | All pages of a list are read | `lib/api.ts` | `unit/api.test.ts` |
 | B-07 | New setting `CLIENT_IP_HEADER` | `application.yml`, `.env.example` | Measured in a container, see report 5. No automatic test |

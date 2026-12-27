@@ -6,8 +6,7 @@ import java.util.Set;
 /**
  * Published after an admin edit so the website can refresh the affected pages.
  *
- * @param tags what the website has to read again. Every tag costs one of the few clearing requests
- *     Cloudflare allows per minute, so an edit names as few as possible.
+ * @param tags what the website has to read again. Only pages that show one of them are drawn again.
  * @param pages public addresses to draw again first
  * @param widely whether other pages can show it too, so that all have to be looked at
  */
