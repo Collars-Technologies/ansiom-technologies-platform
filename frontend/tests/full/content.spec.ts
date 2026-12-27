@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { API, open, signedIn, sql } from "../admin/backend";
-import { save, saved } from "../admin/helpers";
+import { more, save, saved } from "../admin/helpers";
 import { answers, restartApi, shows, slugFor, visit } from "./helpers";
 
 type Made = { id: number; version: number };
@@ -61,11 +61,11 @@ test("machine: created in the panel, published, edited, kept after a restart, ta
   await saved(page);
   await shows("/machines", "Changed after the restart.");
 
-  await page.getByRole("button", { name: "Back to draft" }).click();
+  await more(page, "Back to draft");
   await saved(page, "Now a draft");
   await answers(path, 404);
   await shows("/machines", slug, false);
-  await page.getByRole("button", { name: "Archive" }).click();
+  await more(page, "Archive");
   await page.getByRole("dialog").getByRole("button", { name: "Archive" }).click();
   await expect.poll(() => sql(`select status from machines where id = ${id}`)).toBe("ARCHIVED");
 });
@@ -75,18 +75,14 @@ test("machine: a new address forwards the old one, the same address twice is ref
   const list = await content<{ items: (Made & { slug: string })[] }>("/admin/machines?size=100");
   const source = list.items.find((m) => m.slug === "5-axis-stone-bridge-saw")!;
   const { id } = await content<Made>(`/admin/machines/${source.id}/duplicate`, "POST");
-  const copy = await content<Made & Record<string, unknown>>(`/admin/machines/${id}`);
+  const copy = await content<Made>(`/admin/machines/${id}`);
   const slug = slugFor("moved");
-  const body = (more: object) => {
-    const { categoryId, availability, priceFrom, pricePublic, translations, industryIds, modelCode } = copy;
-    return { categoryId, availability, priceFrom, pricePublic, translations, industryIds, modelCode, featured: false, ...more };
-  };
-  await expect(content(`/admin/machines/${id}`, "PUT", body({ slug: source.slug, version: copy.version }))).rejects.toThrow(/409/);
-  let last = await content<Made>(`/admin/machines/${id}`, "PUT", body({ slug, version: copy.version }));
-  await content(`/admin/machines/${id}/publish`, "POST");
+  const address = (to: string, version: number) => content<Made>(`/admin/machines/${id}/address`, "PUT", { version, slug: to });
+  await expect(address(source.slug, copy.version)).rejects.toThrow(/409/);
+  await address(slug, copy.version);
+  const live = await content<Made>(`/admin/machines/${id}/publish`, "POST");
   await answers(`/machines/stone-cnc/${slug}`, 200);
-  last = await content<Made>(`/admin/machines/${id}`);
-  await content(`/admin/machines/${id}`, "PUT", body({ slug: `${slug}-new`, version: last.version }));
+  await address(`${slug}-new`, live.version);
   await answers(`/machines/stone-cnc/${slug}-new`, 200);
   await expect.poll(async () => (await visit(`/machines/stone-cnc/${slug}`)).to ?? "").toContain(`${slug}-new`);
   await content(`/admin/machines/${id}`, "DELETE");

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import en from "../../messages/en.json";
+import en from "../../messages/en.json" with { type: "json" };
 import { API, compose, open, signedIn, sql } from "../admin/backend";
 import { fillEnquiry, restartApi } from "./helpers";
 
@@ -77,6 +77,20 @@ test("a double click, a slow network and a lost answer never store the enquiry t
   await page.getByRole("button", { name: en.form.submit }).click();
   await expect(page.getByRole("heading", { name: en.form.doneTitle })).toBeVisible();
   expect(stored("Lost Answer")).toBe(1);
+});
+
+test("a tap before the page has started sends nothing and puts nothing into the address bar", async ({ page }) => {
+  // A slow phone: the page is visible, its code has not arrived.
+  for (const [path, field] of [["/quote", "name"], ["/admin/login", "email"]] as const) {
+    await page.route("**/_next/static/**/*.js", (route) => route.abort());
+    await page.goto(path);
+    await page.locator(`form [name="${field}"]`).fill("early@example.com");
+    await expect(page.locator(`form:has([name="${field}"]) button[type="submit"]`)).toBeDisabled();
+    await page.locator(`form [name="${field}"]`).press("Enter");
+    await page.waitForTimeout(500);
+    expect(page.url()).toMatch(new RegExp(`${path}$`));
+    await page.unrouteAll();
+  }
 });
 
 test("while the server is away the form keeps the text, and sends it once the server is back", async ({ page }) => {

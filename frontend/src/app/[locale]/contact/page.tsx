@@ -5,7 +5,7 @@ import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { ContactButtons } from "@/components/ui/contact-buttons";
 import { PageIntro } from "@/components/ui/page-intro";
 import { readLocale } from "@/i18n/locale";
-import { getAllMachines, getSettings } from "@/lib/api";
+import { getMachineNames, getSettings } from "@/lib/api";
 import { displayPhone } from "@/lib/phone";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,18 +13,18 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await readLocale(params);
-  const t = await getTranslations("meta");
+  const t = await getTranslations({ locale, namespace: "meta" });
   return pageMetadata({ locale, path: "/contact", title: t("contactTitle"), description: t("contactDescription") });
 }
 
 export default async function ContactPage({ params }: Props) {
   const locale = await readLocale(params);
   const [t, common, nav, footer, machines, settings] = await Promise.all([
-    getTranslations("contact"),
-    getTranslations("common"),
-    getTranslations("nav"),
-    getTranslations("footer"),
-    getAllMachines(locale),
+    getTranslations({ locale, namespace: "contact" }),
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "footer" }),
+    getMachineNames(locale),
     getSettings(),
   ]);
   const trail = [

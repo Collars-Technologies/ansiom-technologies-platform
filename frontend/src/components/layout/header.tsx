@@ -53,7 +53,10 @@ export function Header({ divisions, settings }: { divisions: DivisionView[]; set
   );
 }
 
-/** Content of the wide machine menu. It is in the page from the start, so Google can follow it. */
+/**
+ * Content of the wide machine menu. It is in the page from the start, so Google can follow it.
+ * Links in menus are not loaded ahead: opening one would fetch forty pages at once and block a phone.
+ */
 function MachineLinks({ divisions }: { divisions: DivisionView[] }) {
   const t = useTranslations("nav");
   const common = useTranslations("common");
@@ -61,14 +64,14 @@ function MachineLinks({ divisions }: { divisions: DivisionView[] }) {
     <div className="grid grid-cols-[repeat(3,1fr)_17rem] gap-8">
       {divisions.map((d) => (
         <div key={d.slug}>
-          <Link href={`/machines/${d.slug}`} className="block rounded-lg font-display text-lg font-bold text-ink hover:text-blue-700">
+          <Link prefetch={false} href={`/machines/${d.slug}`} className="block rounded-lg font-display text-lg font-bold text-ink hover:text-blue-700">
             {d.name}
           </Link>
           <p className="text-sm text-soft">{t("count", { count: d.machineCount })}</p>
           <ul className="mt-3 border-l-2 border-gold-500 pl-3">
             {d.categories.map((c) => (
               <li key={c.slug}>
-                <Link href={categoryHref(c)} className="flex min-h-10 items-center rounded-lg px-2 hover:bg-surface hover:text-blue-700">
+                <Link prefetch={false} href={categoryHref(c)} className="flex min-h-10 items-center rounded-lg px-2 hover:bg-surface hover:text-blue-700">
                   {c.name}
                 </Link>
               </li>
@@ -79,10 +82,10 @@ function MachineLinks({ divisions }: { divisions: DivisionView[] }) {
       <div className="flex flex-col items-start rounded-2xl bg-surface p-6">
         <p className="font-display text-lg leading-snug font-bold text-ink">{t("helpTitle")}</p>
         <p className="mt-2 mb-5">{t("helpText")}</p>
-        <Link href="/quote" className={buttonClass("primary", "mt-auto")}>
+        <Link prefetch={false} href="/quote" className={buttonClass("primary", "mt-auto")}>
           {common("quote")}
         </Link>
-        <Link href="/machines" className="mt-3 flex min-h-10 items-center gap-2 font-semibold text-blue-700 hover:underline">
+        <Link prefetch={false} href="/machines" className="mt-3 flex min-h-10 items-center gap-2 font-semibold text-blue-700 hover:underline">
           {t("allMachines")}
           <ArrowIcon />
         </Link>
@@ -98,7 +101,7 @@ function MobileLinks({ divisions }: { divisions: DivisionView[] }) {
       <ul className="border-b border-line pb-3">
         {divisions.map((d) => (
           <li key={d.slug} className="py-1">
-            <Link href={`/machines/${d.slug}`} className="flex min-h-12 items-center justify-between gap-3 font-display text-xl font-bold text-ink">
+            <Link prefetch={false} href={`/machines/${d.slug}`} className="flex min-h-12 items-center justify-between gap-3 font-display text-xl font-bold text-ink">
               {d.name}
               <span className="font-sans text-sm font-normal text-soft">{t("count", { count: d.machineCount })}</span>
             </Link>
@@ -106,7 +109,7 @@ function MobileLinks({ divisions }: { divisions: DivisionView[] }) {
               <ul className="ml-1 border-l-2 border-gold-500 pl-4">
                 {d.categories.map((c) => (
                   <li key={c.slug}>
-                    <Link href={categoryHref(c)} className="flex min-h-12 items-center">
+                    <Link prefetch={false} href={categoryHref(c)} className="flex min-h-12 items-center">
                       {c.name}
                     </Link>
                   </li>
@@ -119,7 +122,7 @@ function MobileLinks({ divisions }: { divisions: DivisionView[] }) {
       <ul className="py-3">
         {MAIN_LINKS.map(({ key, href }) => (
           <li key={key}>
-            <Link href={href} className="flex min-h-12 items-center text-lg font-semibold text-ink">
+            <Link prefetch={false} href={href} className="flex min-h-12 items-center text-lg font-semibold text-ink">
               {t(key)}
             </Link>
           </li>

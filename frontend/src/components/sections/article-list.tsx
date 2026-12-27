@@ -11,10 +11,10 @@ import { getBlogCategories, getPosts } from "@/lib/api";
 /** The blog, either complete or for one topic. */
 export async function ArticleList({ locale, topic }: { locale: Locale; topic?: { slug: string; name: string } }) {
   const [t, common, nav, newsletter, posts, categories] = await Promise.all([
-    getTranslations("blog"),
-    getTranslations("common"),
-    getTranslations("nav"),
-    getTranslations("newsletter"),
+    getTranslations({ locale, namespace: "blog" }),
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "newsletter" }),
     getPosts(locale),
     getBlogCategories(locale),
   ]);

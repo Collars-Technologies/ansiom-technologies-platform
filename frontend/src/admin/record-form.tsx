@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { type FormEvent, type ReactNode, useId, useMemo, useState } from "react";
+import { type FormEvent, type ReactNode, type Ref, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { ApiError, messageOf } from "./client";
 import { useFeedback } from "./feedback";
 import { type Field, read, type Source, toIso, toLocal, toRequest, type Values, write } from "./form-values";
@@ -26,27 +26,44 @@ export const useChoices = (source: Source | null) => {
   return useMemo(() => (data ?? []).map((row) => ({ value: row.id, label: nameOf(row) })), [data]);
 };
 
+/** One part of a page that is saved with the button of the page. */
+export interface PartHandle {
+  /** Rejects when the part could not be saved. The part shows the reason itself. */
+  save: () => Promise<void>;
+  /** Puts the cursor on the first thing to correct. */
+  show: () => void;
+}
+
 interface FormProps {
   fields: Field[];
   initial: Values;
   isNew: boolean;
   version?: number;
-  onSave: (request: Values) => Promise<unknown>;
+  /** `release` must be awaited before moving to another page. */
+  onSave: (request: Values, release: () => Promise<void>) => Promise<unknown>;
   onCancel?: () => void;
   onDirty?: (dirty: boolean) => void;
+  /** Given by a page with its own save button. The form then has none. */
+  ref?: Ref<PartHandle>;
+  /** Enter in a field, while the page has the save button. */
+  onSubmit?: () => void;
   /** Extra content above the save button. */
   children?: ReactNode;
 }
 
 /** One form for every kind of record. It is drawn from the list of fields. */
-export function RecordForm({ fields, initial, isNew, version, onSave, onCancel, onDirty, children }: FormProps) {
+export function RecordForm({ fields, initial, isNew, version, onSave, onCancel, onDirty, ref, onSubmit, children }: FormProps) {
   const feedback = useFeedback();
   const [values, setValues] = useState(initial);
   const [touched, setTouched] = useState<Set<string>>(new Set());
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
-  const leave = useUnsaved(touched.size > 0 && !busy, onDirty);
+  const form = useRef<HTMLFormElement>(null);
+  const [saved, setSaved] = useState(initial);
+  const dirty = values !== saved;
+  const { ask, release } = useUnsaved(!onDirty && dirty);
+  useEffect(() => onDirty?.(dirty), [dirty, onDirty]);
 
   const change = (field: Field, value: unknown) => {
     setValues((old) => {
@@ -59,22 +76,38 @@ export function RecordForm({ fields, initial, isNew, version, onSave, onCancel, 
     setTouched((old) => new Set(old).add(field.name));
   };
 
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    // The server is asked once per click, even after a double click.
-    if (busy) return;
-    setBusy(true);
+  async function store() {
+    if (!form.current!.checkValidity()) throw new Error("Please fill in the marked field");
     setProblem("");
     setErrors({});
-    const form = e.currentTarget;
     try {
-      await onSave(toRequest(fields, values, version));
-      setTouched(new Set());
-      feedback.done("Saved");
+      await onSave(toRequest(fields, values, version), release);
+      // Something typed during the save makes new values, which are still to be saved.
+      setSaved(values);
     } catch (error) {
       setProblem(messageOf(error));
       if (error instanceof ApiError) setErrors(error.fields);
-      requestAnimationFrame(() => (form.querySelector<HTMLElement>("[aria-invalid=true]") ?? form.querySelector<HTMLElement>("[role=alert]"))?.focus());
+      throw error;
+    }
+  }
+
+  const show = () => {
+    if (!form.current?.reportValidity()) return;
+    (form.current.querySelector<HTMLElement>("[aria-invalid=true]") ?? form.current.querySelector<HTMLElement>("[role=alert]"))?.focus();
+  };
+  useImperativeHandle(ref, () => ({ save: store, show }));
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    if (onSubmit) return onSubmit();
+    // The server is asked once per click, even after a double click.
+    if (busy) return;
+    setBusy(true);
+    try {
+      await store();
+      feedback.done("Saved");
+    } catch {
+      requestAnimationFrame(show);
     } finally {
       setBusy(false);
     }
@@ -87,7 +120,7 @@ export function RecordForm({ fields, initial, isNew, version, onSave, onCancel, 
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5">
+    <form method="post" ref={form} onSubmit={submit} className="grid gap-5">
       {sections.map((section, i) => (
         <Card key={i} title={section.title}>
           <div className="grid gap-5 md:grid-cols-2">
@@ -103,12 +136,14 @@ export function RecordForm({ fields, initial, isNew, version, onSave, onCancel, 
           {problem}
         </p>
       )}
-      <div className="sticky bottom-0 -mx-4 flex gap-3 border-t border-line bg-surface px-4 py-3 sm:mx-0 sm:px-0">
-        <Button type="submit" look="main" disabled={busy}>
-          {busy ? "Saving…" : "Save"}
-        </Button>
-        {onCancel && <Button onClick={async () => (await leave()) && onCancel()}>Cancel</Button>}
-      </div>
+      {!onSubmit && (
+        <div className="sticky bottom-0 -mx-4 flex gap-3 border-t border-line bg-surface px-4 py-3 sm:mx-0 sm:px-0">
+          <Button type="submit" look="main" disabled={busy}>
+            {busy ? "Saving…" : "Save"}
+          </Button>
+          {onCancel && <Button onClick={async () => (await ask()) && onCancel()}>Cancel</Button>}
+        </div>
+      )}
     </form>
   );
 }

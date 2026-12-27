@@ -5,7 +5,7 @@ import { LinkCard } from "@/components/ui/link-card";
 import { PageIntro } from "@/components/ui/page-intro";
 import { QuoteSection } from "@/components/ui/quote-section";
 import { readLocale } from "@/i18n/locale";
-import { getAllMachines, getDivisions, getSettings } from "@/lib/api";
+import { getMachines, getDivisions, getSettings } from "@/lib/api";
 import { redirectOrNotFound } from "@/lib/missing";
 import { clip, pageMetadata } from "@/lib/seo";
 
@@ -23,7 +23,7 @@ async function load(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, path, division } = await load(params);
-  const t = await getTranslations("meta");
+  const t = await getTranslations({ locale, namespace: "meta" });
   return pageMetadata({
     locale,
     path,
@@ -37,11 +37,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function DivisionPage({ params }: Props) {
   const { locale, path, division } = await load(params);
   const [t, common, nav, home, machines, settings] = await Promise.all([
-    getTranslations("catalogue"),
-    getTranslations("common"),
-    getTranslations("nav"),
-    getTranslations("home"),
-    getAllMachines(locale),
+    getTranslations({ locale, namespace: "catalogue" }),
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "home" }),
+    getMachines(locale),
     getSettings(),
   ]);
   const own = machines.filter((machine) => machine.division.slug === division.slug);

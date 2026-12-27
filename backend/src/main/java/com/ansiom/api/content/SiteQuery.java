@@ -50,6 +50,8 @@ public class SiteQuery {
       LandingPage.Kind kind, String slug, String path, String city, String h1, String intro) {}
 
   public record PageDetail(
+      long id,
+      long version,
       PageSummary page,
       Lang locale,
       String bodyHtml,
@@ -75,6 +77,8 @@ public class SiteQuery {
       Instant updatedAt) {}
 
   public record PostDetail(
+      long id,
+      long version,
       PostSummary post,
       Lang locale,
       String bodyHtml,
@@ -108,6 +112,8 @@ public class SiteQuery {
     Lang lang = p.shownLanguage(asked);
     PageText text = p.getTranslations().get(lang);
     return new PageDetail(
+        p.getId(),
+        p.getVersion(),
         pageSummary(p, asked),
         lang,
         text.bodyHtml(),
@@ -135,6 +141,8 @@ public class SiteQuery {
     List<BlogPost> related =
         posts.related(p.getCategory().getId(), p.getId(), PageRequest.ofSize(RELATED_POSTS));
     return new PostDetail(
+        p.getId(),
+        p.getVersion(),
         postSummary(p, asked),
         lang,
         text.bodyHtml(),

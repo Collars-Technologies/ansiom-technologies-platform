@@ -118,7 +118,7 @@ function FileCard({ file, onChange }: { file: MediaFile; onChange: () => void })
         {fileSize(file.bytes)}, {day(file.createdAt)}
       </p>
       <p className="mb-3 text-sm">{file.usedIn.length > 0 ? `Used in: ${file.usedIn.join(", ")}` : "Not used anywhere"}</p>
-      <form onSubmit={save} className="grid grid-cols-1 gap-3">
+      <form method="post" onSubmit={save} className="grid grid-cols-1 gap-3">
         <Labelled label="Description in English">
           <Input name="altEn" defaultValue={file.altEn ?? ""} maxLength={300} />
         </Labelled>

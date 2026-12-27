@@ -10,7 +10,8 @@ import com.ansiom.api.common.Lang;
 import com.ansiom.api.common.Patterns;
 import com.ansiom.api.common.RequiresEnglish;
 import com.ansiom.api.common.Status;
-import com.ansiom.api.common.Versioned;
+import com.ansiom.api.common.crud.Addressed;
+import com.ansiom.api.common.crud.ContentChanged;
 import com.ansiom.api.common.crud.CrudTools;
 import com.ansiom.api.common.crud.PublishService;
 import com.ansiom.api.common.error.ApiException;
@@ -69,7 +70,7 @@ public class MachineService
       @RequiresEnglish Map<Lang, @Valid MachineText> translations,
       @NotNull Set<@NotNull Long> industryIds,
       Long version)
-      implements Versioned {}
+      implements Addressed {}
 
   public record LinkedMedia(
       long mediaId, MediaRole role, MediaKind kind, String url, String altEn) {}
@@ -93,6 +94,7 @@ public class MachineService
       List<Hotspot> hotspots,
       List<LinkedMedia> media,
       Set<Long> industryIds,
+      String drawnModel,
       String publishBlocker,
       Instant publishedAt,
       Instant updatedAt,
@@ -166,7 +168,10 @@ public class MachineService
     copy.setModelCode(from.getModelCode());
     copy.setAvailability(from.getAvailability());
     copy.setSortOrder(from.getSortOrder());
-    copy.getTranslations().putAll(from.getTranslations());
+    from.getTranslations()
+        .forEach((lang, text) ->
+            copy.getTranslations().put(lang, text.renamed(text.name() + " (copy)")));
+    copy.setDrawnModel(from.getDrawnModel());
     copy.getSpecs().addAll(from.getSpecs());
     copy.getPoints().addAll(from.getPoints());
     copy.getHotspots().addAll(from.getHotspots());
@@ -188,6 +193,13 @@ public class MachineService
     machines.delete(machine);
     machines.flush();
     changed("ERASE", id, Map.of("slug", machine.getSlug()));
+  }
+
+  /** Cards of a machine stand on many lists, and on the pages of its category as "similar". */
+  @Override
+  protected ContentChanged ownChange(Machine m) {
+    return new ContentChanged(
+        Set.of("category-" + m.getCategory().getSlug()), List.of(m.path(), "/", "/machines"), true);
   }
 
   @Override
@@ -250,6 +262,7 @@ public class MachineService
         List.copyOf(m.getHotspots()),
         links,
         m.getIndustries().stream().map(Industry::getId).collect(Collectors.toSet()),
+        m.getDrawnModel(),
         m.publishBlocker(),
         m.getPublishedAt(),
         m.getUpdatedAt(),

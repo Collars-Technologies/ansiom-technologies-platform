@@ -6,7 +6,8 @@ import com.ansiom.api.common.Lang;
 import com.ansiom.api.common.Patterns;
 import com.ansiom.api.common.RequiresEnglish;
 import com.ansiom.api.common.Status;
-import com.ansiom.api.common.Versioned;
+import com.ansiom.api.common.crud.Addressed;
+import com.ansiom.api.common.crud.ContentChanged;
 import com.ansiom.api.common.crud.CrudTools;
 import com.ansiom.api.common.crud.PublishService;
 import com.ansiom.api.common.error.ApiException;
@@ -20,6 +21,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.time.Instant;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -43,7 +45,7 @@ public class BlogPostService
       @RequiresEnglish Map<Lang, @Valid PostText> translations,
       @NotNull Set<@NotNull Long> machineIds,
       Long version)
-      implements Versioned {}
+      implements Addressed {}
 
   public record PostAdminView(
       long id,
@@ -73,6 +75,11 @@ public class BlogPostService
     this.authors = authors;
     this.media = media;
     this.machines = machines;
+  }
+
+  @Override
+  protected ContentChanged ownChange(BlogPost p) {
+    return new ContentChanged(Set.of("post-" + p.getSlug()), List.of(p.path()), false);
   }
 
   @Override

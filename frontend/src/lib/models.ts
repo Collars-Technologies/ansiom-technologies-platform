@@ -11,16 +11,7 @@ export type PartName = (typeof PARTS)[number];
 const POSTERS = { "double-head-router": router, "bridge-saw": bridgeSaw, "fiber-laser": fiberLaser };
 export type DrawnModel = keyof typeof POSTERS;
 
-/**
- * Machines that a drawn model really resembles. The others get a 3D view once a real model is
- * uploaded: a router drawing on a lathe page would mislead buyers.
- */
-const DRAWN: Record<string, DrawnModel> = {
-  "double-head-stone-engraving-cnc": "double-head-router",
-  "double-head-stone-profiling-cnc": "double-head-router",
-  "5-axis-stone-bridge-saw": "bridge-saw",
-  "atl-3015-fiber-laser-cutting-machine": "fiber-laser",
-};
+const isDrawn = (name: string | null): name is DrawnModel => name !== null && Object.hasOwn(POSTERS, name);
 
 export interface ModelChoice {
   url: string;
@@ -29,12 +20,15 @@ export interface ModelChoice {
   poster: StaticImageData | string | null;
 }
 
-/** An uploaded .glb always wins over the drawing. */
+/**
+ * An uploaded .glb always wins over the drawing. The database names the drawing only for machines it
+ * really resembles: a router on the page of a lathe would mislead buyers.
+ */
 export function chooseModel(machine: MachineDetail): ModelChoice | null {
   const uploaded = machine.media.find((item) => item.role === "MODEL_3D");
   if (uploaded) return { url: uploaded.url, drawn: null, poster: machine.card.image?.url ?? null };
-  const drawn = DRAWN[machine.card.slug];
-  if (!drawn) return null;
+  const drawn = machine.card.drawnModel;
+  if (!isDrawn(drawn)) return null;
   return { url: `/models/${drawn}.glb`, drawn, poster: POSTERS[drawn] };
 }
 

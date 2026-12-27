@@ -5,8 +5,10 @@ import { type FormEvent, useState } from "react";
 import { buttonClass } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { postJson } from "@/lib/post";
+import { useReady } from "@/lib/use-ready";
 
 export function NewsletterForm() {
+  const ready = useReady();
   const t = useTranslations("newsletter");
   const form = useTranslations("form");
   const locale = useLocale();
@@ -24,7 +26,7 @@ export function NewsletterForm() {
   }
 
   return (
-    <form noValidate onSubmit={onSubmit}>
+    <form method="post" noValidate onSubmit={onSubmit}>
       <Field id="newsletter-email" label={t("email")} error={state === "wrong" ? form("emailWrong") : undefined}>
         <Input
           id="newsletter-email"
@@ -42,7 +44,7 @@ export function NewsletterForm() {
           Website <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <button type="submit" aria-disabled={state === "sending"} className={buttonClass("primary", "mt-4")}>
+      <button type="submit" disabled={!ready} aria-disabled={state === "sending"} className={buttonClass("primary", "mt-4")}>
         {t("submit")}
       </button>
       <p role="status" className="mt-3 font-semibold text-ink">

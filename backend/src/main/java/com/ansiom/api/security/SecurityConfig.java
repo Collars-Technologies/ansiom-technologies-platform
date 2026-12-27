@@ -69,7 +69,8 @@ class SecurityConfig {
     ADMIN + "/testimonials/**",
     ADMIN + "/faqs/**",
     ADMIN + "/banners/**",
-    ADMIN + "/redirects/**"
+    ADMIN + "/redirects/**",
+    ADMIN + "/website/**"
   };
   private static final String[] CUSTOMERS = {
     ADMIN + "/enquiries/**", ADMIN + "/dashboard/enquiries", ADMIN + "/newsletter/**"

@@ -4,26 +4,26 @@ import { LinkCard } from "@/components/ui/link-card";
 import { PageIntro } from "@/components/ui/page-intro";
 import { QuoteSection } from "@/components/ui/quote-section";
 import { readLocale } from "@/i18n/locale";
-import { getAllMachines, getPages, getSettings } from "@/lib/api";
+import { getMachineNames, getPages, getSettings } from "@/lib/api";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await readLocale(params);
-  const t = await getTranslations("meta");
+  const t = await getTranslations({ locale, namespace: "meta" });
   return pageMetadata({ locale, path: "/locations", title: t("locationsTitle"), description: t("locationsDescription") });
 }
 
 export default async function LocationsPage({ params }: Props) {
   const locale = await readLocale(params);
   const [t, common, footer, home, pages, machines, settings] = await Promise.all([
-    getTranslations("locations"),
-    getTranslations("common"),
-    getTranslations("footer"),
-    getTranslations("home"),
+    getTranslations({ locale, namespace: "locations" }),
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "footer" }),
+    getTranslations({ locale, namespace: "home" }),
     getPages(locale),
-    getAllMachines(locale),
+    getMachineNames(locale),
     getSettings(),
   ]);
   const trail = [

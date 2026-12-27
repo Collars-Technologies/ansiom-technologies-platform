@@ -6,7 +6,8 @@ import com.ansiom.api.common.Lang;
 import com.ansiom.api.common.Patterns;
 import com.ansiom.api.common.RequiresEnglish;
 import com.ansiom.api.common.Status;
-import com.ansiom.api.common.Versioned;
+import com.ansiom.api.common.crud.Addressed;
+import com.ansiom.api.common.crud.ContentChanged;
 import com.ansiom.api.common.crud.CrudTools;
 import com.ansiom.api.common.crud.PublishService;
 import com.ansiom.api.common.error.ApiException;
@@ -18,6 +19,7 @@ import jakarta.validation.constraints.Size;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -38,7 +40,7 @@ public class LandingPageService
       @RequiresEnglish Map<Lang, @Valid PageText> translations,
       @NotNull @Size(max = 30) List<@NotNull Long> machineIds,
       Long version)
-      implements Versioned {}
+      implements Addressed {}
 
   public record PageAdminView(
       long id,
@@ -57,6 +59,11 @@ public class LandingPageService
   LandingPageService(LandingPageRepository pages, MachineRepository machines, CrudTools tools) {
     super("page", pages, Sort.by("kind", "id"), tools);
     this.machines = machines;
+  }
+
+  @Override
+  protected ContentChanged ownChange(LandingPage p) {
+    return new ContentChanged(Set.of("page-" + p.getSlug()), List.of(p.path()), false);
   }
 
   @Override

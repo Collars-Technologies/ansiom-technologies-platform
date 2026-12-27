@@ -9,6 +9,7 @@ import { track } from "@/lib/analytics";
 import { checkEnquiry, type FieldErrors, type FieldName, sendEnquiry, wakeServer } from "@/lib/enquiry";
 import { whatsappLink } from "@/lib/phone";
 import { EnquiryDone } from "./enquiry-done";
+import { useReady } from "@/lib/use-ready";
 
 interface Props {
   machines: { slug: string; name: string; category: { name: string } }[];
@@ -25,6 +26,7 @@ type Problem = "tooMany" | "failed" | null;
 
 /** The fields stay plain browser fields, so typing stays quick on slow phones. */
 export function EnquiryForm({ machines, whatsapp, machine = "", topic }: Props) {
+  const ready = useReady();
   const t = useTranslations("form");
   const locale = useLocale();
   const form = useRef<HTMLFormElement>(null);
@@ -123,6 +125,7 @@ export function EnquiryForm({ machines, whatsapp, machine = "", topic }: Props) 
   return (
     <form
       ref={form}
+      method="post"
       noValidate
       onSubmit={onSubmit}
       onFocus={wakeServer}
@@ -200,7 +203,7 @@ export function EnquiryForm({ machines, whatsapp, machine = "", topic }: Props) 
       <p role="status" className="font-semibold text-ink empty:hidden">
         {slow && t("slow")}
       </p>
-      <button type="submit" aria-disabled={sending} className={buttonClass("primary", "w-full text-lg aria-disabled:opacity-70")}>
+      <button type="submit" disabled={!ready} aria-disabled={sending} className={buttonClass("primary", "w-full text-lg aria-disabled:opacity-70")}>
         {sending ? t("sending") : t("submit")}
       </button>
     </form>

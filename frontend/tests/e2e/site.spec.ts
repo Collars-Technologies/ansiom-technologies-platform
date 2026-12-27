@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import en from "../../messages/en.json";
-import hi from "../../messages/hi.json";
+import en from "../../messages/en.json" with { type: "json" };
+import hi from "../../messages/hi.json" with { type: "json" };
 
 const MACHINE = "/machines/stone-cnc/double-head-stone-engraving-cnc";
 const PAGES = [

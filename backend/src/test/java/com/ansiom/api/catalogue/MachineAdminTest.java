@@ -45,9 +45,7 @@ class MachineAdminTest extends IntegrationTest {
     String oldPath = published.read("$.path");
     long version = published.number("$.version");
     for (String next : List.of(slug + "-b", slug + "-c", slug)) {
-      Map<String, Object> body = machine(next, version, "Test lathe");
-      body.put("translations", Map.of("en", text("Test lathe", "Real text")));
-      Reply moved = put("/admin/machines/" + id, token, body);
+      Reply moved = address(id, version, next);
       assertThat(moved.status()).isEqualTo(200);
       version = moved.number("$.version");
     }
@@ -177,6 +175,111 @@ class MachineAdminTest extends IntegrationTest {
     assertThat(second.<String>read("$.slug")).isNotEqualTo(first.read("$.slug"));
     assertThat(first.<String>read("$.status")).isEqualTo("DRAFT");
     assertThat(first.<List<Object>>read("$.specs")).isEqualTo(original.read("$.specs"));
+    assertThat(first.<String>read("$.translations.en.name"))
+        .isEqualTo(original.read("$.translations.en.name") + " (copy)");
+    assertThat(get("/admin/machines/" + id, token).body()).isEqualTo(original.body());
+  }
+
+  /** The fault behind the unwanted copies: an edit must never touch the address or the record. */
+  @Test
+  void editingAPublishedMachineKeepsItsIdAddressAndStatus() {
+    String slug = "test-" + UUID.randomUUID();
+    Reply before = publishedMachine(slug);
+    long id = before.id();
+    long total = get("/admin/machines", token).number("$.totalItems");
+    // Read again: the database keeps the time a little less exactly.
+    before = get("/admin/machines/" + id, token);
+
+    Map<String, Object> body = machine(slug, before.number("$.version"), "Another name");
+    body.put("translations", Map.of("en", text("Another name", "Other text")));
+    body.put("priceFrom", 500_000);
+    Reply after = put("/admin/machines/" + id, token, body);
+    var specs = List.of(spec("Table", "3 m", false));
+    after = part(id, "specs", after.number("$.version"), specs);
+    after = part(id, "media", after.number("$.version"), List.of(photo(0, "HERO")));
+    after = part(id, "media", after.number("$.version"), List.of(photo(1, "HERO")));
+
+    assertThat(after.status()).isEqualTo(200);
+    assertThat(after.id()).isEqualTo(id);
+    assertThat(after.<String>read("$.slug")).isEqualTo(slug);
+    assertThat(after.<String>read("$.status")).isEqualTo("PUBLISHED");
+    assertThat(after.<String>read("$.publishedAt")).isEqualTo(before.read("$.publishedAt"));
+    assertThat(get("/admin/machines", token).number("$.totalItems")).isEqualTo(total);
+    Reply page = get("/machines/" + slug);
+    assertThat(page.<String>read("$.card.name")).isEqualTo("Another name");
+    assertThat(page.<String>read("$.specs[0].value")).isEqualTo("3 m");
+    assertThat(page.number("$.id")).isEqualTo(id);
+    assertThat(page.number("$.version")).isEqualTo(after.number("$.version"));
+    assertThat(page.<List<Object>>read("$.media")).hasSize(1);
+  }
+
+  @Test
+  void anOrdinarySaveCannotMoveAPageThatVisitorsKnow() {
+    String slug = "test-" + UUID.randomUUID();
+    Reply live = publishedMachine(slug);
+    long id = live.id();
+    Map<String, Object> body = machine(slug + "-x", live.number("$.version"), "Test lathe");
+    body.put("translations", Map.of("en", text("Test lathe", "Real text")));
+    Reply refused = put("/admin/machines/" + id, token, body);
+    assertThat(refused.status()).isEqualTo(400);
+    assertThat(refused.<List<String>>read("$.errors[*].field")).containsExactly("slug");
+
+    // Also after it went back to draft: the old address may still be printed or saved somewhere.
+    Reply draft = post("/admin/machines/" + id + "/unpublish", token, null);
+    body.put("version", draft.number("$.version"));
+    assertThat(put("/admin/machines/" + id, token, body).status()).isEqualTo(400);
+
+    assertThat(address(id, 9999L, slug + "-x").status()).isEqualTo(409);
+    assertThat(address(id, draft.number("$.version"), "Not OK").status()).isEqualTo(400);
+    Reply other = publishedMachine("test-" + UUID.randomUUID());
+    assertThat(address(id, draft.number("$.version"), other.read("$.slug")).status())
+        .isEqualTo(409);
+    assertThat(address(id, draft.number("$.version"), slug + "-x").status()).isEqualTo(200);
+    assertThat(
+            get("/redirects").<List<String>>read("$[?(@.from=='" + live.read("$.path") + "')].to"))
+        .containsExactly(live.read("$.path") + "-x");
+  }
+
+  @Test
+  void theFirstExtraPhotoStandsInForAMissingMainPhoto() {
+    String slug = "test-" + UUID.randomUUID();
+    Reply m = publishedMachine(slug);
+    var gallery = List.of(photo(0, "GALLERY"), photo(1, "GALLERY"));
+    m = part(m.id(), "media", m.number("$.version"), gallery);
+    assertThat(m.status()).isEqualTo(200);
+    Reply page = get("/machines/" + slug);
+    assertThat(page.<String>read("$.card.image.url")).isEqualTo(page.read("$.media[0].url"));
+
+    var both = List.of(photo(0, "GALLERY"), photo(1, "HERO"));
+    part(m.id(), "media", m.number("$.version"), both);
+    page = get("/machines/" + slug);
+    assertThat(page.<String>read("$.card.image.role")).isEqualTo("HERO");
+    assertThat(page.<String>read("$.media[0].url")).isEqualTo(page.read("$.card.image.url"));
+  }
+
+  @Test
+  void theDrawnModelStaysWithTheMachineAndItsCopies() {
+    String slug = "5-axis-stone-bridge-saw";
+    long id =
+        jdbc.sql("select id from machines where slug = ?").param(slug).query(Long.class).single();
+    assertThat(get("/machines/" + slug).<String>read("$.card.drawnModel")).isEqualTo("bridge-saw");
+    Reply copy = post("/admin/machines/" + id + "/duplicate", token, null);
+    assertThat(copy.<String>read("$.drawnModel")).isEqualTo("bridge-saw");
+    Reply moved = address(copy.id(), copy.number("$.version"), "test-" + UUID.randomUUID());
+    assertThat(moved.<String>read("$.drawnModel")).isEqualTo("bridge-saw");
+    Reply others = get("/machines?size=100");
+    assertThat(others.<List<String>>read("$.items[?(@.drawnModel=='bridge-saw')].slug"))
+        .containsExactly(slug);
+    Reply unrelated = publishedMachine("test-" + UUID.randomUUID());
+    assertThat(unrelated.<String>read("$.drawnModel")).isNull();
+  }
+
+  @Test
+  void theListOfNamesHoldsEveryPublishedMachine() {
+    Reply names = get("/machine-names?locale=hi");
+    assertThat(names.<List<String>>read("$[*].slug"))
+        .hasSize((int) get("/machines").number("$.totalItems"));
+    assertThat(names.<String>read("$[0].category.name")).isNotBlank();
   }
 
   @Test
@@ -218,6 +321,25 @@ class MachineAdminTest extends IntegrationTest {
     body.put("translations", Map.of("en", text("Test lathe", "Real text")));
     long id = post("/admin/machines", token, body).id();
     return post("/admin/machines/" + id + "/publish", token, null);
+  }
+
+  private Reply address(long id, Long version, String slug) {
+    var body = Map.of("version", version, "slug", slug);
+    return put("/admin/machines/" + id + "/address", token, body);
+  }
+
+  private Reply part(long id, String name, long version, List<?> items) {
+    var body = Map.of("version", version, "items", items);
+    return put("/admin/machines/" + id + "/" + name, token, body);
+  }
+
+  private Map<String, Object> photo(int index, String role) {
+    long id =
+        jdbc.sql("select id from media_assets where kind = 'IMAGE' order by id offset ? limit 1")
+            .param(index)
+            .query(Long.class)
+            .single();
+    return Map.of("mediaId", id, "role", role);
   }
 
   private Reply translation(long id, String locale, long version, Map<String, Object> text) {

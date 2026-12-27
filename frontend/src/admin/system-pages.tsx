@@ -186,7 +186,7 @@ export function ProfilePage() {
           onSave={async (request) => setUser(await api.put<Profile>("/auth/me", request))}
         />
         <Card title="Change password">
-          <form onSubmit={changePassword} className="grid gap-4">
+          <form method="post" onSubmit={changePassword} className="grid gap-4">
             {/* Lets password managers know which account this is. */}
             <input type="hidden" name="username" autoComplete="username" value={user.email} readOnly />
             <Labelled label="Current password">

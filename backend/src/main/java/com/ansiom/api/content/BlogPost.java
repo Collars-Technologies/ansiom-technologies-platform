@@ -58,6 +58,24 @@ public class BlogPost extends PublishableEntity {
     return "/blog/" + getSlug();
   }
 
+  @Override
+  protected String outline() {
+    return getStatus().name()
+        + path()
+        + category.getId()
+        + (author == null ? "" : author.getId())
+        + (coverMedia == null ? "" : "|" + coverMedia.getId())
+        + shownLanguage(Lang.hi)
+        + translations.entrySet().stream()
+            .map(e -> e.getKey() + "=" + e.getValue().title() + "|" + e.getValue().excerpt())
+            .toList();
+  }
+
+  @Override
+  public boolean everPublic() {
+    return publishedAt != null || super.everPublic();
+  }
+
   public Lang shownLanguage(Lang asked) {
     PostText text = translations.get(asked);
     return text != null && text.complete() ? asked : Lang.en;

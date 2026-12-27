@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 import { API, compose } from "../admin/backend";
 
-export const SITE = "http://localhost:3170";
+export const SITE = process.env.TEST_ORIGIN!;
 
 let count = 0;
 export const slugFor = (name: string) => `${name}-${Date.now().toString(36)}${count++}`;

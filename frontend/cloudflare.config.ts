@@ -20,6 +20,8 @@ export default defineConfig({
     env: {
       ...cache.env,
       ASSETS: bindings.assets(),
+      // Only the name. The value is stored at Cloudflare, and is the same as at the API.
+      REVALIDATE_SECRET: bindings.secret(),
     },
   }),
 });

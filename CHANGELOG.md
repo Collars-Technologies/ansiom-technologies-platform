@@ -1,5 +1,20 @@
 # Changelog
 
+## Stable editing and refreshing on Cloudflare (2026-12-27)
+
+### Added
+- New editor for machines, guides and articles: "Save changes" always visible, an honest status, "View live website", and "More actions".
+- "Change web address" as an action of its own. It leaves a permanent redirect.
+- [How the website runs on Cloudflare](docs/deployment/cloudflare-website.md).
+- Tests of the whole system now run on the Cloudflare version of the website.
+
+### Changed
+- An edit clears only the pages that show it.
+- An ordinary save can no longer change the address of anything that was ever public.
+
+### Fixed
+- B-38 to B-50 in the [bug list](docs/qa/02-bug-report.md).
+
 ## Tested with the real Neon and R2 (2026-12-26)
 
 ### Fixed

@@ -65,6 +65,19 @@ Cause: file storage depended on two outside services. The project now has its ow
 | B-35 | The file library asked the database twice per photo. With Neon far away one page took 7 to 8 seconds | Fixed. Two questions per page, 1 second |
 | B-36 | A JPG that was cut off in the middle was accepted and would have shown half grey | Fixed. It is refused with a clear message |
 | B-37 | The health check asked the database every 15 seconds, so Neon could never sleep and its free hours would run out | Fixed. The health check only asks whether the program runs |
+| B-38 | After a photo change on a published machine there was no visible way to save. "Copy" looked like one and made three public duplicates | Fixed. One "Save changes" button that is always visible. A duplicate needs a confirmation and starts as a draft |
+| B-39 | Texts typed in one tab of the editor were lost when another tab was opened | Fixed. All tabs stay loaded and are saved together |
+| B-40 | On Cloudflare no public page was stored. Every visit was drawn anew and asked the API | Fixed. The pages no longer read the request, so they can be stored |
+| B-41 | B-18 on Cloudflare: a page drawn during an edit was stored with the old content, for up to an hour | Fixed. The API clears twice |
+| B-42 | A failed refresh of the website was never repeated, and nobody was told | Fixed. Three more tries, and an honest status in the editor |
+| B-43 | A tap on "Send" before the page had started lost the enquiry and put name and phone into the address bar. The admin sign-in had the same fault | Fixed. The buttons wait until the page is ready |
+| B-44 | On Cloudflare every phone loaded the largest file of each photo | Fixed. Own picture component with the stored sizes |
+| B-45 | Opening the phone menu loaded about 40 pages ahead and could block the phone for 0.4 seconds | Fixed. Links in menus are not loaded ahead |
+| B-46 | The 3D drawing was tied to the web address, so a new address lost it | Fixed. It is stored with the machine (V9) |
+| B-47 | A published machine without a main photo showed none on cards, although it had others | Fixed. The first of the others stands in |
+| B-48 | On a phone, the machine editor became wider than the screen as soon as something was typed, and the save bar slid out of view | Fixed. The hidden mark for unsaved changes stays inside the row of tabs. A test measures the width |
+| B-49 | A page or an API answer that began before an edit and finished after both clearings was kept, with the old content, for up to an hour | Fixed in `page-store-fixes.ts`: both carry their start time, and the store refuses late ones. `node tests/late-page.mjs` proves it |
+| B-50 | Fault in Cloudflare's page store 1.2.1: a page still being written could overwrite the mark "cleared". Later clearings then skipped it, so it stayed old for up to an hour | Fixed in `page-store-fixes.ts`: every mark has its own content. The build stops if an update of the library changes that place |
 
 ## Looked at and not a bug
 

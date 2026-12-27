@@ -55,7 +55,7 @@ export function LoginForm() {
 
   return (
     <Box title="Sign in">
-      <form onSubmit={onSubmit} className="grid gap-5">
+      <form method="post" onSubmit={onSubmit} className="grid gap-5">
         <Labelled label="Email">
           <Input name="email" type="email" autoComplete="username" required />
         </Labelled>
@@ -97,7 +97,7 @@ export function ForgotForm() {
       {state === "sent" ? (
         <p role="status">If this address has an account, an email with a link is on its way.</p>
       ) : (
-        <form onSubmit={onSubmit} className="grid gap-5">
+        <form method="post" onSubmit={onSubmit} className="grid gap-5">
           <Labelled label="Email">
             <Input name="email" type="email" autoComplete="username" required />
           </Labelled>
@@ -146,7 +146,7 @@ export function ResetForm() {
       {state === "done" ? (
         <p role="status">Your password is saved. You can sign in now.</p>
       ) : (
-        <form onSubmit={onSubmit} className="grid gap-5">
+        <form method="post" onSubmit={onSubmit} className="grid gap-5">
           <Labelled label={`New password (at least ${MIN_PASSWORD} characters)`}>
             <Input name="password" type="password" autoComplete="new-password" minLength={MIN_PASSWORD} required />
           </Labelled>

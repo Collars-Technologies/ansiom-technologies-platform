@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Picture } from "@/components/ui/picture";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { Photo as PhotoData } from "@/lib/api";
@@ -36,7 +36,7 @@ export function Gallery({ photos, name }: { photos: PhotoData[]; name: string })
                 onClick={() => setIndex(i)}
                 className="relative block size-18 overflow-hidden rounded-2xl border-2 border-line bg-surface aria-pressed:border-blue-700"
               >
-                <Image src={small.url} alt="" fill sizes="72px" className="object-contain p-1 mix-blend-multiply" />
+                <Picture src={small.url} alt="" fill sizes="72px" className="object-contain p-1 mix-blend-multiply" />
               </button>
             </li>
           ))}

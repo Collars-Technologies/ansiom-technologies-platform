@@ -28,8 +28,8 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
     getSettings(),
     getDivisions(locale),
     getPages(locale),
-    getMessages(),
-    getTranslations("common"),
+    getMessages({ locale }),
+    getTranslations({ locale, namespace: "common" }),
   ]);
   // Only texts used by interactive parts are sent to the browser.
   const { common, form, nav, error, analytics, catalogue, machine, newsletter, viewer } = messages;
@@ -44,7 +44,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
         >
           {t("skip")}
         </a>
-        <NextIntlClientProvider messages={{ common, form, nav, error, analytics, catalogue, machine, newsletter, viewer }}>
+        <NextIntlClientProvider locale={locale} messages={{ common, form, nav, error, analytics, catalogue, machine, newsletter, viewer }}>
           <Header divisions={divisions} settings={settings} />
           <main id="main" tabIndex={-1} className="outline-none">
             <ViewTransition>{children}</ViewTransition>

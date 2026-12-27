@@ -10,7 +10,7 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await readLocale(params);
-  const t = await getTranslations("meta");
+  const t = await getTranslations({ locale, namespace: "meta" });
   return pageMetadata({
     locale,
     path: "/become-distributor",
@@ -20,11 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function DistributorPage({ params }: Props) {
-  await readLocale(params);
+  const locale = await readLocale(params);
   const [t, common, footer, settings] = await Promise.all([
-    getTranslations("distributor"),
-    getTranslations("common"),
-    getTranslations("footer"),
+    getTranslations({ locale, namespace: "distributor" }),
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "footer" }),
     getSettings(),
   ]);
   const trail = [

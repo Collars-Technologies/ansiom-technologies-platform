@@ -7,8 +7,8 @@ Design, texts and functions were kept. Each fix is the smallest one that removes
 | B-01 | The reading time may be left out | `content/PostText.java` | `ContentTest.readingTimeSentByTheEditorIsIgnored`, article tests in `admin/work.spec.ts` and `full/content.spec.ts` |
 | B-02 | Waits up to 150 s, wakes the server at the first tap, says after 6 s that it is still working | `lib/enquiry.ts`, `forms/enquiry-form.tsx`, `admin/client.ts`, both message files | `full/enquiry.spec.ts`: 45 seconds to wake up |
 | B-03 | A moved or published page also refreshes the forwarding list | `crud/CrudService.java`, `crud/PublishService.java` | `full/content.spec.ts`: new address |
-| B-04 | After an edit the website rebuilds all its pages at once, two at a time | `lib/rebuild.ts`, `api/revalidate/route.ts` | `full/outage.spec.ts`, `unit/rebuild.test.ts` |
-| B-18 | The change is cleared a second time after 3 seconds, when half-drawn pages are finished. Afterwards 0 of 120 | `lib/rebuild.ts`, `api/revalidate/route.ts` | `full/quick-edits.spec.ts`, `unit/rebuild.test.ts` |
+| B-04 | After an edit the website rebuilds all its pages at once, two at a time | `SiteRefresher.java`, `api/revalidate/route.ts` | `full/outage.spec.ts`, `WebsiteRefreshTest` |
+| B-18 | The change is cleared a second time after 4 seconds, when half-drawn pages are finished. Afterwards 0 of 120 | `SiteRefresher.java` | `full/quick-edits.spec.ts`, `WebsiteRefreshTest` |
 | B-05 | Early text is picked up | `machines/catalogue.tsx` | `e2e/site.spec.ts`: text typed before the scripts |
 | B-06 | All pages of a list are read | `lib/api.ts` | `unit/api.test.ts` |
 | B-07 | New setting `CLIENT_IP_HEADER` | `application.yml`, `.env.example` | Measured in a container, see report 5. No automatic test |
@@ -47,7 +47,7 @@ No test was removed and no real check was weakened. These tests were wrong:
 | Own file storage: folder or S3 | `backend/.../media/` (`LocalStorage`, `S3Storage`, `MediaFiles`, `MediaTransfer`), `V7__own_media_storage.sql`, `V8__fill_photo_frames.sql`, `backend/media-seed/` |
 | Email by Resend or mail server, with retries and "Send again" | `backend/.../mail/`, `EmailOutbox.java`, `frontend/src/admin/enquiry.tsx` |
 | Safe settings for a public start | `ProductionCheck.java` |
-| Photos: sizes, label, main photo first | `image-loader.ts`, `photo.tsx`, `machine-card.tsx`, `CatalogueQuery.java` |
+| Photos: sizes, label, main photo first | `picture.tsx`, `photo.tsx`, `machine-card.tsx`, `CatalogueQuery.java` |
 | Admin panel: replace photo, search, complete lists, clear messages | `upload.ts`, `media-picker.tsx`, `media-page.tsx`, `machine-tabs.tsx`, `use-data.ts`, `record-form.tsx` |
 | Machine search on slow phones | `catalogue.tsx` |
 | Sharing link with own photos | `scripts/share.mjs` |

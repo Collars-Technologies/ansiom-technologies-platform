@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import en from "../../messages/en.json";
-import hi from "../../messages/hi.json";
+import en from "../../messages/en.json" with { type: "json" };
+import hi from "../../messages/hi.json" with { type: "json" };
 import { article, company, postalAddress, product, serialise } from "@/lib/json-ld";
 import { stat } from "node:fs/promises";
 import { BoxGeometry, Mesh, Object3D, Vector3 } from "three";
@@ -140,21 +140,22 @@ describe("admin texts", () => {
 });
 
 describe("3D models", () => {
-  const machine = (slug: string, media: object[] = []) =>
-    ({ card: { slug, image: { url: "https://x.in/photo.png" } }, media, specs: [{ label: "Spindles", value: "2 × 7.5 kW" }] }) as unknown as MachineDetail;
+  const machine = (drawnModel: string | null, media: object[] = []) =>
+    ({ card: { slug: "any-address-at-all", drawnModel, image: { url: "https://x.in/photo.png" } }, media, specs: [{ label: "Spindles", value: "2 × 7.5 kW" }] }) as unknown as MachineDetail;
   const upload = { kind: "MODEL_3D", role: "MODEL_3D", url: "https://x.in/real.glb" };
 
   it("shows a drawing only where it resembles the machine", () => {
-    expect(chooseModel(machine("5-axis-stone-bridge-saw"))?.drawn).toBe("bridge-saw");
-    expect(chooseModel(machine("dual-pillar-basic-cnc-lathe"))).toBeNull();
+    expect(chooseModel(machine("bridge-saw"))?.drawn).toBe("bridge-saw");
+    expect(chooseModel(machine(null))).toBeNull();
+    expect(chooseModel(machine("no-such-drawing"))).toBeNull();
   });
   it("gives way to an uploaded model, with no label", () => {
-    expect(chooseModel(machine("5-axis-stone-bridge-saw", [upload]))).toMatchObject({ url: upload.url, drawn: null });
-    expect(chooseModel(machine("dual-pillar-basic-cnc-lathe", [upload]))?.url).toBe(upload.url);
+    expect(chooseModel(machine("bridge-saw", [upload]))).toMatchObject({ url: upload.url, drawn: null });
+    expect(chooseModel(machine(null, [upload]))?.url).toBe(upload.url);
   });
   it("finds the catalogue fact for a part", () => {
-    expect(partSpec("SPINDLE", machine("x"))).toBe("2 × 7.5 kW");
-    expect(partSpec("BED", machine("x"))).toBeUndefined();
+    expect(partSpec("SPINDLE", machine(null))).toBe("2 × 7.5 kW");
+    expect(partSpec("BED", machine(null))).toBeUndefined();
   });
   it("stays under the 5 MB limit", async () => {
     for (const name of ["double-head-router", "bridge-saw", "fiber-laser"]) {

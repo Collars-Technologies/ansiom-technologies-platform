@@ -62,6 +62,18 @@ public class LandingPage extends PublishableEntity {
     return (kind == Kind.CITY ? "/locations/" : "/solutions/") + getSlug();
   }
 
+  @Override
+  protected String outline() {
+    return getStatus().name()
+        + path()
+        + city
+        + indexable
+        + shownLanguage(Lang.hi)
+        + translations.entrySet().stream()
+            .map(e -> e.getKey() + "=" + e.getValue().h1() + "|" + e.getValue().intro())
+            .toList();
+  }
+
   public Lang shownLanguage(Lang asked) {
     PageText text = translations.get(asked);
     return text != null && text.complete() ? asked : Lang.en;

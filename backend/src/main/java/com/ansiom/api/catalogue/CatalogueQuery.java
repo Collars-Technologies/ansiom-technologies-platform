@@ -82,10 +82,19 @@ public class CatalogueQuery {
       Link division,
       Link category,
       List<SpecView> highlights,
-      MediaView image) {}
+      MediaView image,
+      String drawnModel) {}
 
-  /** {@code locale} is the language of the texts; it is "en" when Hindi is not ready. */
+  /** Just enough for a list to choose from. */
+  public record MachineName(String slug, String name, Link category) {}
+
+  /**
+   * {@code locale} is the language of the texts; it is "en" when Hindi is not ready. Id and version
+   * let the admin panel see whether the website already shows the last save.
+   */
   public record MachineDetail(
+      long id,
+      long version,
       MachineCard card,
       Lang locale,
       String description,
@@ -160,6 +169,17 @@ public class CatalogueQuery {
     return PageResponse.of(found, m -> card(m, lang, files));
   }
 
+  public List<MachineName> machineNames(Lang asked) {
+    return machines
+        .findByStatusAndCategoryDivisionStatusOrderBySortOrder(Status.PUBLISHED, Status.PUBLISHED)
+        .stream()
+        .map(m -> {
+          String name = m.getTranslations().get(m.shownLanguage(asked)).name();
+          return new MachineName(m.getSlug(), name, categoryLink(m, asked));
+        })
+        .toList();
+  }
+
   public MachineDetail machine(String slug, Lang asked) {
     Machine m =
         machines
@@ -172,6 +192,8 @@ public class CatalogueQuery {
     Lang lang = m.shownLanguage(asked);
     MachineText text = m.getTranslations().get(lang);
     return new MachineDetail(
+        m.getId(),
+        m.getVersion(),
         card(m, asked, files),
         lang,
         text.description(),
@@ -219,12 +241,12 @@ public class CatalogueQuery {
   private MachineCard card(Machine m, Lang asked, Map<Long, MediaAsset> files) {
     Lang lang = m.shownLanguage(asked);
     MachineText text = m.getTranslations().get(lang);
-    Category category = m.getCategory();
-    Division division = category.getDivision();
-    MediaView hero =
+    Division division = m.getCategory().getDivision();
+    // Without a main photo the first extra photo stands in, here and at the top of the page.
+    MediaView photo =
         m.getMedia().stream()
-            .filter(l -> l.role() == MediaRole.HERO)
-            .findFirst()
+            .filter(l -> l.role() == MediaRole.HERO || l.role() == MediaRole.GALLERY)
+            .min(Comparator.comparing(MediaLink::role))
             .map(l -> mediaView(l, files, text.name(), lang))
             .orElse(null);
     return new MachineCard(
@@ -237,9 +259,15 @@ public class CatalogueQuery {
         m.getAvailability(),
         m.isFeatured(),
         new Link(division.getSlug(), NamedText.pick(division.getTranslations(), asked).name()),
-        new Link(category.getSlug(), NamedText.pick(category.getTranslations(), asked).name()),
+        categoryLink(m, asked),
         specs(m, lang).stream().filter(SpecView::highlight).toList(),
-        hero);
+        photo,
+        m.getDrawnModel());
+  }
+
+  private static Link categoryLink(Machine m, Lang asked) {
+    Category category = m.getCategory();
+    return new Link(category.getSlug(), NamedText.pick(category.getTranslations(), asked).name());
   }
 
   private static List<SpecView> specs(Machine m, Lang lang) {

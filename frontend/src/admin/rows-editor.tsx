@@ -1,11 +1,10 @@
 "use client";
 
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, type Ref, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { ApiError, messageOf } from "./client";
-import { useFeedback } from "./feedback";
 import type { Values } from "./form-values";
+import type { PartHandle } from "./record-form";
 import { Button, Check, Input, Labelled, Select, Textarea } from "./ui";
-import { useUnsaved } from "./use-unsaved";
 
 export interface RowField {
   name: string;
@@ -25,24 +24,25 @@ interface Props {
   max?: number;
   onSave: (items: Values[]) => Promise<void>;
   onDirty: (dirty: boolean) => void;
+  /** The page has the save button. */
+  ref: Ref<PartHandle>;
   /** Extra content for one line, such as a button that sets several fields. */
   extra?: (row: Values, change: (values: Values) => void, index: number) => ReactNode;
 }
 
 /** Lines that can be typed over, moved, added and removed, and are saved together. */
-export function RowsEditor({ fields, items, blank, one, max = 200, onSave, onDirty, extra }: Props) {
-  const feedback = useFeedback();
+export function RowsEditor({ fields, items, blank, one, max = 200, onSave, onDirty, ref, extra }: Props) {
+  const list = useRef<HTMLDivElement>(null);
   const next = useRef(items.length);
   const [rows, setRows] = useState(() => items.map((item, key) => ({ key, item })));
-  const [dirty, setDirty] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(rows);
+  const dirty = rows !== saved;
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [problem, setProblem] = useState("");
-  useUnsaved(dirty && !busy, onDirty);
+  useEffect(() => onDirty(dirty), [dirty, onDirty]);
 
   const update = (changed: typeof rows) => {
     setRows(changed);
-    setDirty(true);
     // The messages belong to line numbers, which may now be different.
     setErrors({});
   };
@@ -55,20 +55,24 @@ export function RowsEditor({ fields, items, blank, one, max = 200, onSave, onDir
   };
 
   async function save() {
-    setBusy(true);
     setProblem("");
+    setErrors({});
     try {
       await onSave(rows.map(({ item }) => Object.fromEntries(Object.entries(item).map(([name, value]) => [name, value === "" ? null : value]))));
-      feedback.done("Saved");
+      // Something typed during the save makes a new list, which is still to be saved.
+      setSaved(rows);
     } catch (error) {
       setProblem(messageOf(error));
       if (error instanceof ApiError) setErrors(error.fields);
-      setBusy(false);
+      throw error;
     }
   }
 
+  const show = () => (list.current?.querySelector<HTMLElement>("[aria-invalid=true]") ?? list.current?.querySelector<HTMLElement>("[role=alert]"))?.focus();
+  useImperativeHandle(ref, () => ({ save, show }));
+
   return (
-    <div className="grid gap-4">
+    <div ref={list} className="grid gap-4">
       {rows.length === 0 && <p className="rounded-2xl border border-line bg-white p-6">Nothing here yet.</p>}
       <ol className="grid gap-3">
         {rows.map(({ key, item }, i) => (
@@ -102,14 +106,11 @@ export function RowsEditor({ fields, items, blank, one, max = 200, onSave, onDir
         ))}
       </ol>
       {problem && (
-        <p role="alert" className="rounded-2xl border border-danger bg-white p-4 font-semibold text-danger">
+        <p role="alert" tabIndex={-1} className="rounded-2xl border border-danger bg-white p-4 font-semibold text-danger">
           {problem}
         </p>
       )}
-      <div className="sticky bottom-0 flex gap-3 border-t border-line bg-surface py-3">
-        <Button look="main" disabled={busy || !dirty} onClick={save}>
-          {busy ? "Saving…" : "Save"}
-        </Button>
+      <div>
         <Button disabled={rows.length >= max} onClick={() => update([...rows, { key: next.current++, item: blank }])}>
           Add {one}
         </Button>

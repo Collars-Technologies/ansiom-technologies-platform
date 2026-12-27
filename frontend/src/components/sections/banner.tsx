@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Picture } from "@/components/ui/picture";
 import { Link } from "@/i18n/navigation";
 import type { BannerView } from "@/lib/api";
 
@@ -6,7 +6,7 @@ import type { BannerView } from "@/lib/api";
 export function Banner({ banner: { title, linkUrl, image } }: { banner: BannerView }) {
   const content = (
     <>
-      {image && <Image src={image.url} alt="" width={96} height={64} className="h-14 w-20 shrink-0 rounded-xl object-cover" />}
+      {image && <Picture src={image.url} alt="" width={96} height={64} className="h-14 w-20 shrink-0 rounded-xl object-cover" />}
       <span>{title}</span>
     </>
   );

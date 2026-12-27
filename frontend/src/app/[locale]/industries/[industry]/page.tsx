@@ -6,7 +6,7 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { QuoteSection } from "@/components/ui/quote-section";
 import { readLocale } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
-import { getAllMachines, getIndustries, getIndustryMachines, getSettings, isHindiReady } from "@/lib/api";
+import { getMachineNames, getIndustries, getIndustryMachines, getSettings, isHindiReady } from "@/lib/api";
 import { redirectOrNotFound } from "@/lib/missing";
 import { clip, pageMetadata } from "@/lib/seo";
 
@@ -26,7 +26,7 @@ async function load(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, path, industry } = await load(params);
-  const t = await getTranslations("meta");
+  const t = await getTranslations({ locale, namespace: "meta" });
   return pageMetadata({
     locale,
     path,
@@ -39,12 +39,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function IndustryPage({ params }: Props) {
   const { locale, path, industry } = await load(params);
   const [t, common, nav, home, own, machines, settings] = await Promise.all([
-    getTranslations("industries"),
-    getTranslations("common"),
-    getTranslations("nav"),
-    getTranslations("home"),
+    getTranslations({ locale, namespace: "industries" }),
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "home" }),
     getIndustryMachines(industry.slug, locale),
-    getAllMachines(locale),
+    getMachineNames(locale),
     getSettings(),
   ]);
   const trail = [

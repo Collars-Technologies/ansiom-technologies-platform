@@ -4,25 +4,25 @@ import { Catalogue } from "@/components/machines/catalogue";
 import { PageIntro } from "@/components/ui/page-intro";
 import { QuoteSection } from "@/components/ui/quote-section";
 import { readLocale } from "@/i18n/locale";
-import { getAllMachines, getDivisions, getSettings } from "@/lib/api";
+import { getMachines, getDivisions, getSettings } from "@/lib/api";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await readLocale(params);
-  const t = await getTranslations("meta");
+  const t = await getTranslations({ locale, namespace: "meta" });
   return pageMetadata({ locale, path: "/machines", title: t("machinesTitle"), description: t("machinesDescription") });
 }
 
 export default async function MachinesPage({ params }: Props) {
   const locale = await readLocale(params);
   const [t, common, nav, home, machines, divisions, settings] = await Promise.all([
-    getTranslations("catalogue"),
-    getTranslations("common"),
-    getTranslations("nav"),
-    getTranslations("home"),
-    getAllMachines(locale),
+    getTranslations({ locale, namespace: "catalogue" }),
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "home" }),
+    getMachines(locale),
     getDivisions(locale),
     getSettings(),
   ]);

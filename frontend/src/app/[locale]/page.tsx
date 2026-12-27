@@ -15,8 +15,9 @@ import { QuoteSection } from "@/components/ui/quote-section";
 import { Toolpath } from "@/components/ui/toolpath";
 import { readLocale } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
 import {
-  getAllMachines,
+  getMachines,
   getBanners,
   getDivisions,
   getIndustries,
@@ -31,7 +32,8 @@ import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
-const STORY_MACHINE = "double-head-stone-engraving-cnc";
+/** The story explains the drawn router, so it belongs to the first machine that this drawing resembles. */
+const STORY_MODEL = "double-head-router";
 /** Which catalogue specs prove each step of the story. A spec that is renamed or removed is left out. */
 const STORY = [
   { part: "frame", labels: ["Structure", "Table"] },
@@ -44,27 +46,28 @@ const MATERIALS = ["granite", "marble", "sandstone", "wood", "steel", "aluminium
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await readLocale(params);
-  const t = await getTranslations("meta");
+  const t = await getTranslations({ locale, namespace: "meta" });
   return pageMetadata({ locale, path: "/", title: t("homeTitle"), description: t("homeDescription") });
 }
 
 export default async function HomePage({ params }: Props) {
   const locale = await readLocale(params);
-  const [t, nav, common, divisions, machines, settings, industries, posts, pages, testimonials, storyMachine, [banner]] =
+  const [t, nav, common, divisions, machines, settings, industries, posts, pages, testimonials, [banner]] =
     await Promise.all([
-      getTranslations("home"),
-      getTranslations("nav"),
-      getTranslations("common"),
+      getTranslations({ locale, namespace: "home" }),
+      getTranslations({ locale, namespace: "nav" }),
+      getTranslations({ locale, namespace: "common" }),
       getDivisions(locale),
-      getAllMachines(locale),
+      getMachines(locale),
       getSettings(),
       getIndustries(locale),
       getPosts(locale),
       getPages(locale),
       getTestimonials(locale),
-      getMachine(STORY_MACHINE, locale),
       getBanners(locale),
     ]);
+  const story = machines.find((machine) => machine.drawnModel === STORY_MODEL);
+  const storyMachine = story && (await getMachine(story.slug, locale));
   const featured = machines.filter((machine) => machine.featured).slice(0, 12);
   const guides = pages.filter((page) => page.kind === "BUYER_INTENT");
   // From the catalogue: engraving spindles, diamond wire saw and the largest ATL 3015 laser source.
@@ -114,7 +117,7 @@ export default async function HomePage({ params }: Props) {
         </ul>
       </section>
 
-      {storyMachine && <Story machine={storyMachine} />}
+      {storyMachine && <Story machine={storyMachine} locale={locale} />}
 
       {featured.length > 0 && (
         <section className="page section">
@@ -212,9 +215,9 @@ export default async function HomePage({ params }: Props) {
 }
 
 /** On wide screens the drawing stays in place while the steps scroll past it. */
-async function Story({ machine }: { machine: MachineDetail }) {
-  const t = await getTranslations("home");
-  const common = await getTranslations("common");
+async function Story({ machine, locale }: { machine: MachineDetail; locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "home" });
+  const common = await getTranslations({ locale, namespace: "common" });
   const value = new Map(machine.specs.map((spec) => [spec.label, spec.value]));
   return (
     <section className="bg-surface">

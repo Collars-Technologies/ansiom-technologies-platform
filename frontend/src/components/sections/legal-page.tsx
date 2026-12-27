@@ -2,8 +2,10 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { EnglishNote } from "@/components/ui/english-note";
 import { PageIntro } from "@/components/ui/page-intro";
+import type { Locale } from "@/i18n/routing";
 
 interface Props {
+  locale: Locale;
   title: string;
   path: string;
   updated: string;
@@ -11,8 +13,12 @@ interface Props {
 }
 
 /** The legal texts exist in English only, until a lawyer has approved them. */
-export async function LegalPage({ title, path, updated, children }: Props) {
-  const [t, common, format] = await Promise.all([getTranslations("legal"), getTranslations("common"), getFormatter()]);
+export async function LegalPage({ locale, title, path, updated, children }: Props) {
+  const [t, common, format] = await Promise.all([
+    getTranslations({ locale, namespace: "legal" }),
+    getTranslations({ locale, namespace: "common" }),
+    getFormatter({ locale }),
+  ]);
   const date = format.dateTime(new Date(updated), { dateStyle: "long" });
   return (
     <>

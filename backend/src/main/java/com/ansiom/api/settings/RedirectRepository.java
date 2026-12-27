@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 public interface RedirectRepository extends JpaRepository<Redirect, Long> {
   @Modifying(flushAutomatically = true, clearAutomatically = false)
   @Query("delete from Redirect r where r.fromPath = :path")
-  void deleteByFromPath(String path);
+  int deleteByFromPath(String path);
 
   @Modifying
   @Query("update Redirect r set r.toPath = :newPath where r.toPath = :oldPath")

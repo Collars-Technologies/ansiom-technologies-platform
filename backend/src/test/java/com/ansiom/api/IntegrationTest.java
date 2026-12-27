@@ -45,6 +45,7 @@ public abstract class IntegrationTest {
   private static final PostgreSQLContainer DATABASE = new PostgreSQLContainer("postgres:18-alpine");
   protected static final GreenMail MAIL =
       new GreenMail(new ServerSetup(freePort(), "127.0.0.1", ServerSetup.PROTOCOL_SMTP));
+  protected static final FakeWebsite WEBSITE = new FakeWebsite();
   protected static final Path MEDIA = temporaryFolder();
   private static final AtomicInteger VISITOR = new AtomicInteger();
 
@@ -89,6 +90,9 @@ public abstract class IntegrationTest {
     registry.add("SMTP_PORT", () -> MAIL.getSmtp().getPort());
     registry.add("JWT_SECRET", () -> "dGVzdC1vbmx5LXNlY3JldC10ZXN0LW9ubHktc2VjcmV0LTEyMzQ=");
     registry.add("SWAGGER_ENABLED", () -> "true");
+    registry.add("SITE_URL", WEBSITE::address);
+    registry.add("REVALIDATE_URL", () -> WEBSITE.address() + "/api/revalidate");
+    registry.add("REVALIDATE_SECRET", () -> FakeWebsite.SECRET);
     registry.add("MEDIA_LOCAL_PATH", MEDIA::toString);
   }
 

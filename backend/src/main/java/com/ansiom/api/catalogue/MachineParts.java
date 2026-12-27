@@ -23,7 +23,14 @@ public final class MachineParts {
       @Size(max = 10_000) String description,
       @Size(max = 59) String seoTitle,
       @Size(max = 154) String seoDescription,
-      @Column(name = "is_complete") boolean complete) {}
+      @Column(name = "is_complete") boolean complete) {
+
+    MachineText renamed(String to) {
+      String fits = to.length() > 200 ? to.substring(to.length() - 200) : to;
+      return new MachineText(
+          fits, tagline, summary, description, seoTitle, seoDescription, complete);
+    }
+  }
 
   @Embeddable
   public record Spec(

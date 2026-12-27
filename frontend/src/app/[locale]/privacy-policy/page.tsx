@@ -11,7 +11,7 @@ const PATH = "/privacy-policy";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await readLocale(params);
-  const t = await getTranslations("meta");
+  const t = await getTranslations({ locale, namespace: "meta" });
   return pageMetadata({
     locale,
     path: PATH,
@@ -24,10 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** Describes what the software really does. Change it whenever the site collects or shares something new. */
 export default async function PrivacyPage({ params }: Props) {
-  await readLocale(params);
-  const [t, settings] = await Promise.all([getTranslations("footer"), getSettings()]);
+  const locale = await readLocale(params);
+  const [t, settings] = await Promise.all([getTranslations({ locale, namespace: "footer" }), getSettings()]);
   return (
-    <LegalPage title={t("privacy")} path={PATH} updated="2026-12-18">
+    <LegalPage locale={locale} title={t("privacy")} path={PATH} updated="2026-12-18">
       <p>
         This policy explains what {LEGAL_NAME} (“we”), {settings.address}, does with personal data collected through this website.
       </p>

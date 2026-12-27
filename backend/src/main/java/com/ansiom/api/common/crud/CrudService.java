@@ -107,8 +107,17 @@ public abstract class CrudService<E extends BaseEntity, Q extends Versioned, R> 
   protected R save(E entity, String action, Object changes) {
     entity.touch();
     E saved = repository.saveAndFlush(entity);
-    changed(action, saved.getId(), changes);
+    tools.audit().record(action, type, saved.getId(), changes);
+    ContentChanged change = visibleChange(saved);
+    if (change != null) {
+      tools.events().publishEvent(change);
+    }
     return toView(saved);
+  }
+
+  /** What the website must refresh after this save; null when visitors cannot see any of it. */
+  protected ContentChanged visibleChange(E saved) {
+    return new ContentChanged(type);
   }
 
   protected void changed(String action, Long id, Object changes) {

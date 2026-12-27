@@ -30,8 +30,8 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Service
 @RequiredArgsConstructor
 public class MediaService {
-  private static final ContentChanged CHANGED = new ContentChanged("media");
-  private static final Duration KEEP_REPLACED = Duration.ofMinutes(10);
+  /** Longer than any page is kept, so no page ever points to a file that is gone. */
+  private static final Duration KEEP_REPLACED = Duration.ofHours(2);
 
   private final MediaRepository media;
   private final MediaFiles files;
@@ -113,10 +113,8 @@ public class MediaService {
               oldKey[0] = asset.getStorageKey();
               asset.setRightsConfirmed(rightsConfirmed);
               asset.setIllustrative(false);
-              tools.events().publishEvent(CHANGED);
-              return save(asset, file, "UPDATE");
+              return refreshed(save(asset, file, "UPDATE"));
             });
-    // Pages that are open right now still show the old file.
     timer.schedule(() -> files.remove(oldKey[0]), Instant.now().plus(KEEP_REPLACED));
     return view;
   }
@@ -154,8 +152,15 @@ public class MediaService {
     asset.setIllustrative(request.illustrative());
     media.saveAndFlush(asset);
     tools.audit().record("UPDATE", "media", id, request);
-    tools.events().publishEvent(CHANGED);
-    return toView(asset);
+    return refreshed(toView(asset));
+  }
+
+  /** A file that is not used anywhere changes no page. */
+  private MediaAdminView refreshed(MediaAdminView file) {
+    if (!file.usedIn().isEmpty()) {
+      tools.events().publishEvent(new ContentChanged("media"));
+    }
+    return file;
   }
 
   /** The file goes only after the record is gone for good. */

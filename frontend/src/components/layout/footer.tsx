@@ -53,7 +53,7 @@ export function Footer({ divisions, guides, settings, locale }: Props) {
           <ul className="mt-2">
             {categories.map((c) => (
               <li key={c.slug}>
-                <Link href={categoryHref(c)} className={LINK}>
+                <Link prefetch={false} href={categoryHref(c)} className={LINK}>
                   {c.name}
                 </Link>
               </li>
@@ -67,7 +67,7 @@ export function Footer({ divisions, guides, settings, locale }: Props) {
           <ul className="mt-2">
             {guides.map((guide) => (
               <li key={guide.slug}>
-                <Link href={guide.path} lang="en" className={`${LINK} py-1.5 leading-snug`}>
+                <Link prefetch={false} href={guide.path} lang="en" className={`${LINK} py-1.5 leading-snug`}>
                   {guide.h1}
                 </Link>
               </li>
@@ -81,14 +81,14 @@ export function Footer({ divisions, guides, settings, locale }: Props) {
           <ul className="mt-2">
             {MAIN_LINKS.map(({ key, href }) => (
               <li key={key}>
-                <Link href={href} className={LINK}>
+                <Link prefetch={false} href={href} className={LINK}>
                   {nav(key)}
                 </Link>
               </li>
             ))}
             {FOOTER_LINKS.map(({ key, href }) => (
               <li key={key}>
-                <Link href={href} className={LINK}>
+                <Link prefetch={false} href={href} className={LINK}>
                   {t(key)}
                 </Link>
               </li>

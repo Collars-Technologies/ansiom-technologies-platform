@@ -5,6 +5,7 @@ import com.ansiom.api.catalogue.CatalogueQuery.DivisionView;
 import com.ansiom.api.catalogue.CatalogueQuery.IndustryView;
 import com.ansiom.api.catalogue.CatalogueQuery.MachineCard;
 import com.ansiom.api.catalogue.CatalogueQuery.MachineDetail;
+import com.ansiom.api.catalogue.CatalogueQuery.MachineName;
 import com.ansiom.api.common.Lang;
 import com.ansiom.api.common.PageResponse;
 import java.util.List;
@@ -58,6 +59,11 @@ class CatalogueController {
       @RequestParam(defaultValue = "en") Lang locale,
       @ParameterObject Pageable page) {
     return catalogue.machines(division, category, industry, featured, q, locale, page);
+  }
+
+  @GetMapping("/machine-names")
+  List<MachineName> machineNames(@RequestParam(defaultValue = "en") Lang locale) {
+    return catalogue.machineNames(locale);
   }
 
   @GetMapping("/machines/{slug}")

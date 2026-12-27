@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Picture } from "@/components/ui/picture";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { MachineGrid } from "@/components/machines/machine-card";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -9,7 +9,7 @@ import { EnglishNote } from "@/components/ui/english-note";
 import { Prose } from "@/components/ui/prose";
 import { QuoteSection } from "@/components/ui/quote-section";
 import { readLocale } from "@/i18n/locale";
-import { getAllMachines, getPost, getPosts, getSettings, isHindiReady } from "@/lib/api";
+import { getMachineNames, getPost, getPosts, getSettings, isHindiReady } from "@/lib/api";
 import { prepareHtml } from "@/lib/html";
 import { article, breadcrumbs } from "@/lib/json-ld";
 import { redirectOrNotFound } from "@/lib/missing";
@@ -45,12 +45,12 @@ export default async function ArticlePage({ params }: Props) {
   const { locale, path, detail } = await load(params);
   const { post, locale: language } = detail;
   const [t, common, nav, home, format, machines, settings] = await Promise.all([
-    getTranslations("blog"),
-    getTranslations("common"),
-    getTranslations("nav"),
-    getTranslations("home"),
-    getFormatter(),
-    getAllMachines(locale),
+    getTranslations({ locale, namespace: "blog" }),
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "home" }),
+    getFormatter({ locale }),
+    getMachineNames(locale),
     getSettings(),
   ]);
   const { html, toc } = prepareHtml(detail.bodyHtml, locale);
@@ -76,7 +76,7 @@ export default async function ArticlePage({ params }: Props) {
           }),
         ]}
       />
-      <div className="page pt-8 pb-12">
+      <div className="page pt-8 pb-12" data-revision={`blog-post-${detail.id}-${detail.version}`}>
         <Breadcrumbs items={trail} />
         <h1 lang={language} className="headline mt-8 max-w-4xl text-h1">
           {post.title}
@@ -107,7 +107,7 @@ export default async function ArticlePage({ params }: Props) {
         )}
         <article>
           {post.cover?.width && post.cover.height && (
-            <Image
+            <Picture
               src={post.cover.url}
               alt={post.cover.alt ?? ""}
               width={post.cover.width}

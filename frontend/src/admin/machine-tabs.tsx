@@ -1,10 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
-import { useFeedback } from "./feedback";
+import { type Ref, useState } from "react";
 import type { Values } from "./form-values";
 import { fileName, KIND_NAME, MediaDialog, Preview } from "./media-picker";
+import type { PartHandle } from "./record-form";
 import { RowsEditor } from "./rows-editor";
 import type { AdminMachine, MediaKind, MediaRole } from "./types";
 import { Button, Card } from "./ui";
@@ -15,9 +15,10 @@ interface TabProps {
   machine: AdminMachine;
   onSave: (items: Values[]) => Promise<void>;
   onDirty: (dirty: boolean) => void;
+  ref: Ref<PartHandle>;
 }
 
-export const SpecsTab = ({ machine, onSave, onDirty }: TabProps) => (
+export const SpecsTab = ({ machine, onSave, onDirty, ref }: TabProps) => (
   <RowsEditor
     one="spec"
     items={machine.specs}
@@ -33,10 +34,11 @@ export const SpecsTab = ({ machine, onSave, onDirty }: TabProps) => (
     ]}
     onSave={onSave}
     onDirty={onDirty}
+    ref={ref}
   />
 );
 
-export const PointsTab = ({ machine, onSave, onDirty }: TabProps) => (
+export const PointsTab = ({ machine, onSave, onDirty, ref }: TabProps) => (
   <RowsEditor
     one="line"
     items={machine.points}
@@ -56,10 +58,11 @@ export const PointsTab = ({ machine, onSave, onDirty }: TabProps) => (
     ]}
     onSave={onSave}
     onDirty={onDirty}
+    ref={ref}
   />
 );
 
-export function HotspotsTab({ machine, onSave, onDirty }: TabProps) {
+export function HotspotsTab({ machine, onSave, onDirty, ref }: TabProps) {
   const model = machine.media.find((file) => file.role === "MODEL_3D");
   const [placing, setPlacing] = useState<number | null>(null);
   return (
@@ -96,6 +99,7 @@ export function HotspotsTab({ machine, onSave, onDirty }: TabProps) {
         ]}
         onSave={onSave}
         onDirty={onDirty}
+        ref={ref}
         extra={(row, change, index) =>
           model && (
             <>
@@ -125,39 +129,29 @@ const SLOTS: { role: MediaRole; kind: MediaKind; title: string; text: string; ma
   { role: "BROCHURE", kind: "PDF", title: "Brochure", text: "A PDF up to 20 MB, offered as a download." },
 ];
 
-/** Files are linked at once, without a save button: one upload is all it takes. */
-export function MediaTab({ machine, onSave }: { machine: AdminMachine; onSave: (items: Values[]) => Promise<void> }) {
-  const feedback = useFeedback();
-  const [open, setOpen] = useState<(typeof SLOTS)[number] | null>(null);
-  const [busy, setBusy] = useState(false);
-  const files = machine.media;
+type Files = AdminMachine["media"];
+type Link = { mediaId: number; role: MediaRole };
 
-  async function save(next: { mediaId: number; role: MediaRole }[]) {
-    setBusy(true);
-    try {
-      await onSave(next.map(({ mediaId, role }) => ({ mediaId, role })));
-      feedback.done("Saved");
-    } catch (error) {
-      feedback.failed(error);
-    }
-    setBusy(false);
-  }
+/** Files are linked at once, without the save button: one upload is all it takes. */
+export function MediaTab({ files, busy, onSave }: { files: Files; busy: boolean; onSave: (items: Link[]) => void }) {
+  const [open, setOpen] = useState<(typeof SLOTS)[number] | null>(null);
+  const save = (next: Link[]) => onSave(next.map(({ mediaId, role }) => ({ mediaId, role })));
 
   const add = (slot: (typeof SLOTS)[number], mediaId: number) => {
     setOpen(null);
     const kept = files.filter((file) => file.role !== slot.role || (slot.many && file.mediaId !== mediaId));
-    void save([...kept, { mediaId, role: slot.role }]);
+    save([...kept, { mediaId, role: slot.role }]);
   };
 
   const move = (index: number, to: number) => {
     const next = [...files];
     [next[index], next[to]] = [next[to]!, next[index]!];
-    void save(next);
+    save(next);
   };
 
   /** The chosen photo and the present main photo change places. */
   const makeMain = (chosen: (typeof files)[number]) =>
-    void save(files.map((file) => ({ mediaId: file.mediaId, role: file === chosen ? "HERO" : file.role === "HERO" ? "GALLERY" : file.role })));
+    save(files.map((file) => ({ mediaId: file.mediaId, role: file === chosen ? "HERO" : file.role === "HERO" ? "GALLERY" : file.role })));
 
   return (
     <div className="grid grid-cols-1 gap-5">
@@ -166,6 +160,9 @@ export function MediaTab({ machine, onSave }: { machine: AdminMachine; onSave: (
         return (
           <Card key={slot.role} title={slot.title}>
             <p className="-mt-2 mb-4">{slot.text}</p>
+            {slot.role === "HERO" && own.length === 0 && files.some((file) => file.role === "GALLERY") && (
+              <p className="mb-4 font-semibold text-ink">No main photo is chosen. The website shows the first of “More photos” instead.</p>
+            )}
             <ul className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-4 empty:hidden">
               {own.map((file, i) => (
                 <li key={file.mediaId}>

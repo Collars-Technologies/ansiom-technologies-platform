@@ -1,14 +1,14 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
-import type { MachineCard, Settings } from "@/lib/api";
+import type { MachineName, Settings } from "@/lib/api";
 import { displayPhone } from "@/lib/phone";
 import { ContactButtons } from "./contact-buttons";
 
 interface Props {
   title: string;
   text?: string;
-  machines: MachineCard[];
+  machines: MachineName[];
   settings: Settings;
   machine?: string;
   topic?: string;

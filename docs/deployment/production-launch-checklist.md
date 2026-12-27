@@ -5,8 +5,8 @@
 - [ ] **Cloudinary**: delete the key that was sent in a chat. The website no longer uses Cloudinary, so no new key is needed
 - [ ] New admin password. The local one was shown in a chat
 - [ ] New `JWT_SECRET`, `REVALIDATE_SECRET` and database password, used only online
-- [ ] Set them in the settings pages of Render and Netlify, never in files or chats
-- [ ] Two-step sign-in for Netlify, Render, Neon, Cloudflare, Resend, Hostinger and the code storage
+- [ ] Set them in the settings pages of Render and Cloudflare, never in files or chats
+- [ ] Two-step sign-in for Render, Neon, Cloudflare, Resend, Hostinger and the code storage
 
 ## 2. Only you can supply
 

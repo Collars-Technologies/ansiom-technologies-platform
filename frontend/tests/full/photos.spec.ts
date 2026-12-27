@@ -1,6 +1,6 @@
 import { type Browser, expect, type Page, test } from "@playwright/test";
 import { API, compose, open, password, PEOPLE, signedIn, sql } from "../admin/backend";
-import { save, saved } from "../admin/helpers";
+import { more, openTab, save, saved, state } from "../admin/helpers";
 import { COLOURS, type Colour, colourOf, pdf, photo } from "../files";
 import { answers, apiIsUp, restartApi, shows, SITE, slugFor, visit } from "./helpers";
 import { restartWebsite } from "./website";
@@ -32,7 +32,7 @@ interface Subject {
 
 /**
  * Looks at the real pixels in every place that shows this machine. After several quick edits, a page
- * may lag behind for some seconds (see src/lib/rebuild.ts), so each place gets 20 seconds.
+ * may lag behind for some seconds, so each place gets 20 seconds.
  */
 async function seenEverywhere(page: Page, { name, path, category, neighbour }: Subject, colour: Colour, places = ["/", "/machines", category, neighbour, "/hi/machines"]) {
   for (const place of [...places, path]) {
@@ -146,7 +146,7 @@ test("a new machine with photos, specs and a PDF is made in the panel, changed, 
   await expect(page).toHaveURL(/\/admin\/machines\/\d+$/);
   const id = page.url().split("/").at(-1)!;
 
-  await page.getByRole("link", { name: "Add photos" }).click();
+  await page.getByRole("button", { name: "Add photos" }).click();
   await choose(page, "Main photo", "Add Photo", "Photo", photo("red"));
   await choose(page, "More photos", "Add Photo", "Photo", photo("green"));
   await choose(page, "More photos", "Add Photo", "Photo", photo("blue"));
@@ -158,7 +158,7 @@ test("a new machine with photos, specs and a PDF is made in the panel, changed, 
   await page.reload();
   await expect.poll(() => colourOf(section(page, "Main photo").locator("img"))).toBe("blue");
 
-  await page.getByRole("link", { name: "Specs", exact: true }).click();
+  await openTab(page, "Specs");
   await page.getByRole("button", { name: "Add spec" }).click();
   await page.getByLabel("Name in English").fill("Table size");
   await page.getByLabel("Value in English").fill("Test value 77");
@@ -198,13 +198,13 @@ test("a new machine with photos, specs and a PDF is made in the panel, changed, 
   await shows(path, name);
   // The enquiry form still offers it. The cards must not.
   await shows("/", `href="${path}"`, false);
-  await page.getByRole("link", { name: "Photos and files" }).click();
+  await openTab(page, "Photos and files");
   await choose(page, "Main photo", "Replace", "Photo", photo("orange"));
   await choose(page, "More photos", "Add Photo", "Photo", photo("purple"));
   await expect(section(page, "More photos").getByRole("listitem")).toHaveCount(3);
   await page.getByRole("button", { name: "Remove: More photos 1" }).click();
   await expect(section(page, "More photos").getByRole("listitem")).toHaveCount(2);
-  await page.getByRole("link", { name: "Specs", exact: true }).click();
+  await openTab(page, "Specs");
   await page.getByLabel("Value in English").fill("Changed value 88");
   await save(page);
   await shows(path, "Changed value 88");
@@ -213,7 +213,7 @@ test("a new machine with photos, specs and a PDF is made in the panel, changed, 
     await expect(visitor.getByRole("button", { name: /^Show photo/ })).toHaveCount(3);
   });
 
-  await page.getByRole("button", { name: "Back to draft" }).click();
+  await more(page, "Back to draft");
   await saved(page, "Now a draft");
   await answers(path, 404);
   await shows("/machines", slug, false);
@@ -247,7 +247,7 @@ test("a file replaced in the library, an article picture and a banner picture ch
   await dialog.getByLabel("Upload: Photo").setInputFiles(photo("green"));
   await expect(dialog).toHaveCount(0);
   await save(page);
-  await saved(page);
+  await expect(state(page)).toHaveText("All changes saved and synced to website");
   const file = sql(`select cover_media_id from blog_posts where id = ${post}`);
   await freshVisitor(browser, async (visitor) => {
     await visitor.goto(`/blog/${postSlug}`);

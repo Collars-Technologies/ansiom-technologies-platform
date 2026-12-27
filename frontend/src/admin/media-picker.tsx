@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Picture } from "@/components/ui/picture";
 import { useEffect, useRef, useState } from "react";
 import { messageOf } from "./client";
 import { fileSize } from "./format";
@@ -14,9 +14,16 @@ export const KIND_NAME: Record<MediaKind, string> = { IMAGE: "Photo", VIDEO: "Vi
 export const fileName = (url: string) => decodeURIComponent(url.split("/").at(-1) ?? url);
 
 export function Preview({ kind, url, alt = "" }: { kind: MediaKind; url: string; alt?: string | null }) {
+  const [broken, setBroken] = useState("");
   return (
     <div className="relative grid aspect-4/3 place-items-center overflow-hidden rounded-xl bg-surface p-2 text-center text-sm font-semibold text-soft">
-      {kind === "IMAGE" ? <Image src={url} alt={alt ?? ""} fill sizes="220px" className="object-contain" /> : KIND_NAME[kind]}
+      {kind !== "IMAGE" ? (
+        KIND_NAME[kind]
+      ) : broken === url ? (
+        "This picture does not load"
+      ) : (
+        <Picture src={url} alt={alt ?? ""} fill sizes="220px" onError={() => setBroken(url)} className="object-contain" />
+      )}
     </div>
   );
 }

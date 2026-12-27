@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Picture } from "@/components/ui/picture";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
@@ -108,6 +108,6 @@ function Frame({ children }: { children: ReactNode }) {
 
 export const Logo = () => (
   <Link href="/admin" aria-label="Admin home" className="inline-flex min-h-11 items-center">
-    <Image src="/logo.webp" alt="AT CNC" width={96} height={54} className="h-11 w-auto" />
+    <Picture src="/logo.webp" alt="AT CNC" width={96} height={54} className="h-11 w-auto" />
   </Link>
 );

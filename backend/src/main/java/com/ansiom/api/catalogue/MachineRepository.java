@@ -53,7 +53,7 @@ public interface MachineRepository extends JpaRepository<Machine, Long> {
       select m from Machine m
        where m.status = com.ansiom.api.common.Status.PUBLISHED
          and m.category.id = :categoryId and m.id <> :excludedId
-       order by m.sortOrder\
+       order by m.sortOrder, m.id\
       """)
   List<Machine> related(long categoryId, long excludedId, Pageable limit);
 

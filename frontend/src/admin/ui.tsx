@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ENQUIRY_STATUS, PAGE_STATUS } from "./format";
+import { useReady } from "@/lib/use-ready";
 
 const BASE = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 font-semibold leading-tight disabled:cursor-not-allowed disabled:opacity-60";
 const LOOKS = {
@@ -13,8 +14,9 @@ const LOOKS = {
 } as const;
 type Look = keyof typeof LOOKS;
 
-export function Button({ look = "plain", className = "", ...props }: ComponentProps<"button"> & { look?: Look }) {
-  return <button type="button" {...props} className={`${BASE} ${LOOKS[look]} ${className}`} />;
+export function Button({ look = "plain", className = "", disabled, ...props }: ComponentProps<"button"> & { look?: Look }) {
+  const ready = useReady();
+  return <button type="button" {...props} disabled={disabled || (props.type === "submit" && !ready)} className={`${BASE} ${LOOKS[look]} ${className}`} />;
 }
 
 export function LinkButton({ look = "plain", className = "", ...props }: ComponentProps<typeof Link> & { look?: Look }) {

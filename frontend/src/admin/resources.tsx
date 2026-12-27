@@ -31,7 +31,7 @@ const address: Column<Row> = { label: "Address", show: text("slug") };
 const status: Column<Row> = { label: "Status", show: (row) => <Badge value={String(row.status)} /> };
 const hindi: Column<Row> = { label: "Hindi", show: (row) => ((row.translations as Record<string, unknown>)?.hi ? "Yes" : "No") };
 
-const SLUG_HINT = "Part of the web address. Old addresses are forwarded by themselves.";
+const SLUG_HINT = "Part of the web address. Choose it with care: it should stay the same.";
 export const slug = (from: string): Field => ({ name: "slug", label: "Web address", required: true, max: 120, slugFrom: from, hint: SLUG_HINT });
 const published: Field = {
   name: "status",

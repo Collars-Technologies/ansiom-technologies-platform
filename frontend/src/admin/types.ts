@@ -105,6 +105,7 @@ export interface AdminMachine extends Row {
   slug: string;
   path: string;
   status: Status;
+  drawnModel: string | null;
   featured: boolean;
   categoryId: number;
   translations: Record<string, { name: string }>;

@@ -31,6 +31,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -57,6 +58,9 @@ public class Machine extends PublishableEntity implements Sortable {
   private BigDecimal priceFrom;
   private boolean pricePublic;
   private Instant publishedAt;
+
+  /** Name of the 3D drawing the website shows while no real model is uploaded. */
+  private String drawnModel;
 
   @ElementCollection
   @CollectionTable(name = "machine_translations", joinColumns = @JoinColumn(name = "machine_id"))
@@ -99,6 +103,21 @@ public class Machine extends PublishableEntity implements Sortable {
   @Override
   public String path() {
     return category.getDivision().path() + "/" + getSlug();
+  }
+
+  @Override
+  protected String outline() {
+    String names =
+        translations.entrySet().stream()
+            .map(e -> e.getKey() + "=" + e.getValue().name())
+            .collect(Collectors.joining("|"));
+    return String.join(
+        "|", getStatus().name(), path(), category.getSlug(), shownLanguage(Lang.hi).name(), names);
+  }
+
+  @Override
+  public boolean everPublic() {
+    return publishedAt != null || super.everPublic();
   }
 
   /** Hindi is shown only once an editor has marked it complete. */

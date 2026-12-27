@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ContactButtons } from "@/components/ui/contact-buttons";
 import { readLocale } from "@/i18n/locale";
-import { getAllMachines, getSettings } from "@/lib/api";
+import { getMachineNames, getSettings } from "@/lib/api";
 import { breadcrumbs } from "@/lib/json-ld";
 import { displayPhone } from "@/lib/phone";
 import { pageMetadata } from "@/lib/seo";
@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function QuotePage({ params }: Props) {
   const locale = await readLocale(params);
   const [t, common, machines, settings] = await Promise.all([
-    getTranslations("quote"),
-    getTranslations("common"),
-    getAllMachines(locale),
+    getTranslations({ locale, namespace: "quote" }),
+    getTranslations({ locale, namespace: "common" }),
+    getMachineNames(locale),
     getSettings(),
   ]);
   const trail = [

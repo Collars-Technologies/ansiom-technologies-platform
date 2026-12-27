@@ -2,14 +2,18 @@ import { randomBytes } from "node:crypto";
 import { defineConfig, devices } from "@playwright/test";
 import { OFFLINE } from "./tests/offline";
 
-// A complete second copy of everything: database, API, mail catcher, files and website.
+// A complete second copy of everything: database, API, mail catcher, files and website. Two checkouts
+// of the project can run at the same time when one of them sets TEST_SLOT=1.
+const slot = Number(process.env.TEST_SLOT ?? 0) * 20;
+const web = 3170 + slot;
+const api = 8172 + slot;
 Object.assign(process.env, {
-  COMPOSE_PROJECT_NAME: "ansiom-full",
-  TEST_API_PORT: "8172",
-  TEST_MAIL_PORT: "8127",
-  TEST_ORIGIN: "http://localhost:3170",
-  TEST_REVALIDATE_URL: "http://host.docker.internal:3170/api/revalidate",
-  TEST_MEDIA_URL: "http://localhost:8172/media",
+  COMPOSE_PROJECT_NAME: `ansiom-full${slot || ""}`,
+  TEST_API_PORT: String(api),
+  TEST_MAIL_PORT: String(8127 + slot),
+  TEST_ORIGIN: `http://localhost:${web}`,
+  TEST_REVALIDATE_URL: `http://host.docker.internal:${web}/api/revalidate`,
+  TEST_MEDIA_URL: `http://localhost:${api}/media`,
 });
 process.env.TEST_SECRET ??= randomBytes(18).toString("hex");
 process.env.TEST_JWT ??= randomBytes(48).toString("base64");
@@ -25,7 +29,7 @@ export default defineConfig({
   reporter: "list",
   use: {
     ...devices["Desktop Chrome"],
-    baseURL: "http://localhost:3170",
+    baseURL: process.env.TEST_ORIGIN,
     channel: "chrome",
     proxy: OFFLINE,
     trace: "retain-on-failure",

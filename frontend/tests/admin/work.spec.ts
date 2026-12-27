@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { API, enquiry, open, password, PEOPLE, signedIn, tokenFor } from "./backend";
-import { isPhone, openMenu, save, saved, unique } from "./helpers";
+import { isPhone, more, openMenu, openTab, save, saved, state, unique } from "./helpers";
 
 const SITE = process.env.TEST_ORIGIN ?? "http://localhost:3010";
 
@@ -166,7 +166,7 @@ test("machine: write, check, publish, specs, copy and archive", async ({ page })
   await saved(page, "Now on the website");
   expect((await fetch(`${API}/machines/${slug}`)).status).toBe(200);
 
-  await page.getByRole("link", { name: "Specs", exact: true }).click();
+  await openTab(page, "Specs");
   await page.getByRole("button", { name: "Add spec" }).click();
   const first = page.getByRole("listitem", { name: "spec 1" });
   const second = page.getByRole("listitem", { name: "spec 2" });
@@ -179,21 +179,32 @@ test("machine: write, check, publish, specs, copy and archive", async ({ page })
   await second.getByLabel("Value in English").fill("3 m");
   await page.getByRole("button", { name: "Move up: spec 2" }).click();
   await save(page);
-  await expect(page.getByRole("button", { name: "Save", exact: true })).toBeDisabled();
   await saved(page);
+  await expect(state(page)).toHaveText(/^(All changes saved|Saved)/);
   await page.reload();
   await expect(first.getByLabel("Name in English")).toHaveValue("Table");
 
-  await page.getByRole("button", { name: "Copy" }).click();
-  await expect(page.getByLabel("Web address")).toHaveValue(`${slug}-copy`);
-  await page.getByRole("button", { name: "Archive" }).click();
+  // A second machine is made only after a clear yes, and never by saving.
+  const original = new URL(page.url()).pathname;
+  await more(page, "Duplicate machine");
+  await page.getByRole("dialog").getByRole("button", { name: "Cancel" }).click();
+  await expect(page).toHaveURL(new RegExp(`${original}\\b`));
+  await more(page, "Duplicate machine");
+  await page.getByRole("dialog").getByRole("button", { name: "Duplicate" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: `${name} (copy)` })).toBeVisible();
+  await expect(page.locator("#admin-main").getByText("Draft", { exact: true })).toBeVisible();
+  await expect(page.getByText(`${slug}-copy`)).toBeVisible();
+  expect((await fetch(`${API}/machines/${slug}-copy`)).status).toBe(404);
+  await more(page, "Archive");
   await page.getByRole("dialog").getByRole("button", { name: "Archive" }).click();
   await expect(page.locator("#admin-main").getByText("Archived", { exact: true })).toBeVisible();
   // Only the main administrator may erase it.
-  await expect(page.getByRole("button", { name: "Delete for ever" })).toHaveCount(0);
+  await page.getByRole("button", { name: "More actions" }).click();
+  await expect(page.getByRole("menuitem", { name: "Back to draft" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Delete for ever" })).toHaveCount(0);
   const copy = new URL(page.url()).pathname;
   await open(page, copy, "SUPER_ADMIN");
-  await page.getByRole("button", { name: "Delete for ever" }).click();
+  await more(page, "Delete for ever");
   await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
   await expect(page).toHaveURL(/\/admin\/machines$/);
   await expect(page.getByRole("link", { name: "New machine" })).toBeVisible();
@@ -201,11 +212,17 @@ test("machine: write, check, publish, specs, copy and archive", async ({ page })
   await expect(page.getByText(/not found|does not exist|no longer/i).first()).toBeVisible();
 });
 
+/** Tests run side by side, and two copies at the same moment want the same address. The refused one asks again. */
+function duplicate(content: Awaited<ReturnType<typeof signedIn>>, source: number) {
+  const copy = () => content<{ id: number }>(`/admin/machines/${source}/duplicate`, "POST");
+  return copy().catch(copy).catch(copy);
+}
+
 test("machine: one .glb upload sets the 3D model, and hotspots are placed by a click", async ({ page }) => {
   const content = await signedIn("CONTENT");
   const machines = await content<{ items: { id: number; slug: string }[] }>("/admin/machines?size=100");
   const source = machines.items.find((machine) => machine.slug === "5-axis-stone-bridge-saw")!;
-  const { id } = await content<{ id: number }>(`/admin/machines/${source.id}/duplicate`, "POST");
+  const { id } = await duplicate(content, source.id);
   await open(page, `/admin/machines/${id}?tab=files`, "CONTENT");
   await page.getByRole("button", { name: "Add 3D model" }).click();
   const dialog = page.getByRole("dialog", { name: "Choose: 3D model" });
@@ -214,9 +231,12 @@ test("machine: one .glb upload sets the 3D model, and hotspots are placed by a c
   await saved(page);
   await expect(page.getByText("bridge-saw.glb")).toBeVisible();
 
-  await page.getByRole("link", { name: "3D hotspots" }).click();
+  await openTab(page, "3D hotspots");
   await page.getByRole("button", { name: "Add hotspot" }).click();
   await page.getByLabel("Title in English").fill("Blade");
+  // The mark for unsaved changes must not make the page wider than the phone.
+  const { width } = page.viewportSize()!;
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   await page.getByRole("button", { name: "Place on the model" }).click();
   const canvas = page.locator("[data-placer] canvas");
   await expect(canvas).toBeVisible({ timeout: 30_000 });
@@ -231,6 +251,127 @@ test("machine: one .glb upload sets the 3D model, and hotspots are placed by a c
   const stored = await content<Stored>(`/admin/machines/${id}`);
   expect(stored.media.filter((file) => file.role === "MODEL_3D")).toHaveLength(1);
   expect(stored.hotspots[0]!.posY).toBeGreaterThan(0);
+});
+
+test.describe("editing a published machine", () => {
+  type Stored = { id: number; version: number; slug: string; status: string; translations: { en: { name: string } }; specs: { valueEn: string }[] };
+
+  /** A published machine of its own for each test. */
+  async function published() {
+    const content = await signedIn("CONTENT");
+    const { items } = await content<{ items: (Stored & { path: string })[] }>("/admin/machines?size=100");
+    const source = items.find((machine) => machine.slug === "5-axis-stone-bridge-saw")!;
+    const { id } = await duplicate(content, source.id);
+    return { content, stored: () => content<Stored>(`/admin/machines/${id}`), machine: await content<Stored>(`/admin/machines/${id}/publish`, "POST") };
+  }
+
+  test("one button saves the typed changes of every tab, and nothing is lost between tabs", async ({ page }) => {
+    const { machine, stored } = await published();
+    await open(page, `/admin/machines/${machine.id}`, "CONTENT");
+    await expect(page.getByText(`Machine ID ${machine.id}`)).toBeVisible();
+    await expect(page.getByRole("link", { name: "View live website" })).toHaveAttribute("target", "_blank");
+    await expect(page.getByRole("button", { name: "Publish" })).toHaveCount(0);
+    await expect(page.getByLabel("Web address")).toHaveCount(0);
+    await expect(state(page)).toHaveText("All changes saved");
+    const name = page.locator("section").filter({ has: page.getByRole("heading", { name: "English" }) }).getByLabel(/^Name/);
+    const changed = `${machine.translations.en.name} new`;
+    await name.fill(changed);
+    await expect(state(page)).toHaveText("Unsaved changes");
+    await openTab(page, "Specs");
+    await page.getByLabel("Value in English").first().fill("Changed 99");
+    await openTab(page, "Texts");
+    await expect(name).toHaveValue(changed);
+    await save(page);
+    await saved(page);
+    const now = await stored();
+    expect(now).toMatchObject({ id: machine.id, slug: machine.slug, status: "PUBLISHED" });
+    expect(now.translations.en.name).toBe(changed);
+    expect(now.specs[0]!.valueEn).toBe("Changed 99");
+    // Saving again must not fail because of an old version number.
+    await name.fill(`${changed} twice`);
+    await page.keyboard.press("Control+s");
+    await expect.poll(async () => (await stored()).translations.en.name).toBe(`${changed} twice`);
+  });
+
+  test("a failed save says so, keeps the text and works again", async ({ page }) => {
+    const { machine, stored } = await published();
+    await open(page, `/admin/machines/${machine.id}?tab=specs`, "CONTENT");
+    await page.getByLabel("Value in English").first().fill("Changed 77");
+    await page.route("**/admin/machines/*/specs", (route) => route.abort());
+    await save(page);
+    await expect(state(page)).toHaveText("Save failed");
+    await expect(page.getByLabel("Value in English").first()).toHaveValue("Changed 77");
+    expect((await stored()).specs[0]!.valueEn).not.toBe("Changed 77");
+    await page.unroute("**/admin/machines/*/specs");
+    await page.getByRole("button", { name: "Retry" }).click();
+    await saved(page);
+    expect((await stored()).specs[0]!.valueEn).toBe("Changed 77");
+  });
+
+  test("a double click saves once, and an older version never overwrites a newer one", async ({ page }) => {
+    const { machine, stored, content } = await published();
+    await open(page, `/admin/machines/${machine.id}?tab=specs`, "CONTENT");
+    let sent = 0;
+    page.on("request", (request) => request.method() === "PUT" && sent++);
+    const value = page.getByLabel("Value in English").first();
+    await value.fill("Mine");
+    await page.getByRole("button", { name: "Save changes" }).dblclick();
+    await saved(page);
+    await expect(state(page)).not.toHaveText("Saving changes…");
+    expect(sent).toBe(1);
+
+    const now = await stored();
+    await content(`/admin/machines/${machine.id}/points`, "PUT", { version: now.version, items: [] });
+    await value.fill("Mine again");
+    await save(page);
+    await expect(state(page)).toHaveText(/somebody else/);
+    expect((await stored()).specs[0]!.valueEn).toBe("Mine");
+    await page.getByRole("button", { name: "Load newest" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Load" }).click();
+    await expect(value).toHaveValue("Mine");
+    await expect(state(page)).toHaveText(/^(All changes saved|Saved)/);
+  });
+
+  test("the Back button asks before unsaved text is lost", async ({ page }) => {
+    const { machine } = await published();
+    await open(page, "/admin/machines", "CONTENT");
+    await page.getByLabel("Search").fill(machine.slug);
+    await page.getByRole("link", { name: /^Edit: / }).last().click();
+    await openTab(page, "Specs");
+    const value = page.getByLabel("Value in English").first();
+    await value.fill("Not saved");
+    await page.goBack();
+    await page.getByRole("dialog").getByRole("button", { name: "Cancel" }).click();
+    await expect(value).toHaveValue("Not saved");
+    await page.goBack();
+    await page.getByRole("dialog").getByRole("button", { name: "Leave" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Machines" })).toBeVisible();
+  });
+
+  test("the address changes only through its own action", async ({ page }) => {
+    const { machine, stored } = await published();
+    await open(page, `/admin/machines/${machine.id}`, "CONTENT");
+    await more(page, "Change web address");
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByText(/place in Google/)).toBeVisible();
+    const input = dialog.getByRole("textbox");
+    await input.fill("5-axis-stone-bridge-saw");
+    await dialog.getByRole("button", { name: "Change address" }).click();
+    await expect(dialog.getByRole("alert")).not.toBeEmpty();
+    const slug = unique("moved").replaceAll(" ", "-");
+    await input.fill(slug);
+    await dialog.getByRole("button", { name: "Change address" }).click();
+    await saved(page, "Address changed");
+    expect((await stored()).slug).toBe(slug);
+    const redirects = (await (await fetch(`${API}/redirects`)).json()) as { from: string; to: string }[];
+    expect(redirects.find(({ from }) => from.endsWith(`/${machine.slug}`))?.to).toContain(slug);
+    // The next ordinary save must work with the new address.
+    await page.getByLabel("Model code").fill("M-1");
+    await save(page);
+    await expect.poll(async () => (await stored()) as object).toMatchObject({ slug, modelCode: "M-1" });
+    // Nothing on the page may stick out sideways on a phone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
 });
 
 test("article: the editor formats text, links safely and warns before leaving", async ({ page }) => {

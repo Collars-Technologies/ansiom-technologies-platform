@@ -1,6 +1,8 @@
 # Going online with free plans
 
-Nothing has been deployed and no account was opened. Limits were read on the providers' own pages in December 2026. Read them again before you sign up, because they change.
+> **Now online:** the website runs on Cloudflare Workers, not on Netlify. See [the website on Cloudflare](cloudflare-website.md). The parts about Netlify below are kept only as a second way. API, database, files and email are as described here.
+
+Limits were read on the providers' own pages in December 2026. Read them again before you sign up, because they change.
 
 ## The setup
 

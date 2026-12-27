@@ -1,15 +1,16 @@
-import Image from "next/image";
+import { Picture } from "@/components/ui/picture";
 import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
 import type { MachineDetail } from "@/lib/api";
 import { chooseModel, partSpec, PARTS } from "@/lib/models";
 import { MachineViewer } from "./machine-viewer";
 import type { Hotspot } from "./types";
 
 /** The 3D section of a machine page. Machines without a fitting model have none. */
-export async function ViewerSection({ machine }: { machine: MachineDetail }) {
+export async function ViewerSection({ machine, locale }: { machine: MachineDetail; locale: Locale }) {
   const model = chooseModel(machine);
   if (!model) return null;
-  const t = await getTranslations("viewer");
+  const t = await getTranslations({ locale, namespace: "viewer" });
   const { drawn } = model;
   const hotspots: Hotspot[] = drawn
     ? PARTS.map((part) => ({
@@ -25,7 +26,7 @@ export async function ViewerSection({ machine }: { machine: MachineDetail }) {
       <p className="mt-3 mb-8 max-w-2xl text-lg">{t(hotspots.length > 0 ? "intro" : "introPlain")}</p>
       <MachineViewer url={model.url} name={machine.card.name} illustrative={drawn !== null} hotspots={hotspots}>
         {model.poster && (
-          <Image src={model.poster} alt="" fill sizes="(min-width: 1280px) 1240px, 100vw" className="object-contain" />
+          <Picture src={model.poster} alt="" fill sizes="(min-width: 1280px) 1240px, 100vw" className="object-contain" />
         )}
       </MachineViewer>
     </section>

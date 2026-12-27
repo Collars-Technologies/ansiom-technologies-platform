@@ -11,7 +11,7 @@ const PATH = "/terms";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await readLocale(params);
-  const t = await getTranslations("meta");
+  const t = await getTranslations({ locale, namespace: "meta" });
   return pageMetadata({
     locale,
     path: PATH,
@@ -23,10 +23,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function TermsPage({ params }: Props) {
-  await readLocale(params);
-  const [t, settings] = await Promise.all([getTranslations("footer"), getSettings()]);
+  const locale = await readLocale(params);
+  const [t, settings] = await Promise.all([getTranslations({ locale, namespace: "footer" }), getSettings()]);
   return (
-    <LegalPage title={t("terms")} path={PATH} updated="2026-12-18">
+    <LegalPage locale={locale} title={t("terms")} path={PATH} updated="2026-12-18">
       <p>
         This website is run by {LEGAL_NAME}, {settings.address}. By using it you accept these terms.
       </p>

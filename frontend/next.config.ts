@@ -30,13 +30,6 @@ const nextConfig: NextConfig = {
   // Longer than one waiting time for the API, see src/lib/api.ts.
   staticPageGenerationTimeout: 180,
   experimental: { globalNotFound: true },
-  images: {
-    // Photos are stored in three sizes. The website itself never resizes anything.
-    loader: "custom",
-    loaderFile: "./src/lib/image-loader.ts",
-    deviceSizes: [480, 960, 2000],
-    imageSizes: [],
-  },
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },

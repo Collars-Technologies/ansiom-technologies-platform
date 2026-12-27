@@ -91,7 +91,7 @@ export function Enquiry({ id }: { id: string }) {
                 {data.message && <p className="mt-5 rounded-xl bg-surface p-4 whitespace-pre-wrap text-ink">{data.message}</p>}
               </Card>
               <Card title="Notes">
-                <form onSubmit={addNote} className="grid gap-3">
+                <form method="post" onSubmit={addNote} className="grid gap-3">
                   <Labelled label="New note (only for the team)">
                     <Textarea name="note" maxLength={4000} required />
                   </Labelled>

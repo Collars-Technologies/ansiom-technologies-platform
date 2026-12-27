@@ -13,7 +13,7 @@ export const generateStaticParams = () => Object.keys(TITLES).map((action) => ({
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await readLocale(params);
-  const t = await getTranslations("meta");
+  const t = await getTranslations({ locale, namespace: "meta" });
   const title = t("newsletterTitle");
   return pageMetadata({ locale, path: `/newsletter/${(await params).action}`, title, description: title, index: false });
 }
@@ -23,7 +23,7 @@ export default async function NewsletterPage({ params }: Props) {
   const locale = await readLocale(params);
   const { action } = await params;
   if (action !== "confirm" && action !== "unsubscribe") return redirectOrNotFound(`/newsletter/${action}`, locale);
-  const t = await getTranslations("newsletter");
+  const t = await getTranslations({ locale, namespace: "newsletter" });
   return (
     <section className="page section">
       <h1 className="headline mb-8 text-h1">{t(TITLES[action])}</h1>

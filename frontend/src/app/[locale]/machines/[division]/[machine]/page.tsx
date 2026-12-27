@@ -14,7 +14,7 @@ import { ViewerSection } from "@/components/viewer/viewer-section";
 import { QuoteSection } from "@/components/ui/quote-section";
 import { readLocale } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
-import { getAllMachines, getFaqs, getMachine, getSettings, isHindiReady, type Spec } from "@/lib/api";
+import { getFaqs, getMachine, getMachineNames, getMachines, getSettings, isHindiReady, type Spec } from "@/lib/api";
 import { breadcrumbs, product } from "@/lib/json-ld";
 import { redirectOrNotFound } from "@/lib/missing";
 import { whatsappLink } from "@/lib/phone";
@@ -23,7 +23,7 @@ import { clip, localPath, pageMetadata } from "@/lib/seo";
 type Props = { params: Promise<{ locale: string; division: string; machine: string }> };
 
 export const generateStaticParams = async () =>
-  (await getAllMachines("en")).map((m) => ({ division: m.division.slug, machine: m.slug }));
+  (await getMachines("en")).map((m) => ({ division: m.division.slug, machine: m.slug }));
 
 async function load(params: Props["params"]) {
   const locale = await readLocale(params);
@@ -55,13 +55,13 @@ export default async function MachinePage({ params }: Props) {
   const { locale, path, machine } = await load(params);
   const { card, locale: language } = machine;
   const [t, common, nav, catalogue, format, settings, machines, faqs] = await Promise.all([
-    getTranslations("machine"),
-    getTranslations("common"),
-    getTranslations("nav"),
-    getTranslations("catalogue"),
-    getFormatter(),
+    getTranslations({ locale, namespace: "machine" }),
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "catalogue" }),
+    getFormatter({ locale }),
     getSettings(),
-    getAllMachines(locale),
+    getMachineNames(locale),
     getFaqs({ machine: card.slug }, locale),
   ]);
   const photos = machine.media.filter((item) => item.kind === "IMAGE");
@@ -93,7 +93,7 @@ export default async function MachinePage({ params }: Props) {
           }),
         ]}
       />
-      <div className="page pt-8 pb-16">
+      <div className="page pt-8 pb-16" data-revision={`machine-${machine.id}-${machine.version}`}>
         <Breadcrumbs items={trail} />
         <div className="mt-8 grid items-start gap-10 lg:grid-cols-2">
           <ViewTransition name={`machine-${card.slug}`}>
@@ -147,7 +147,7 @@ export default async function MachinePage({ params }: Props) {
         </div>
       </div>
 
-      <ViewerSection machine={machine} />
+      <ViewerSection machine={machine} locale={locale} />
 
       <section className="bg-surface">
         <div className="page section">

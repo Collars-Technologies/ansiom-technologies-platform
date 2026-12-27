@@ -7,7 +7,7 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { Prose } from "@/components/ui/prose";
 import { QuoteSection } from "@/components/ui/quote-section";
 import { readLocale } from "@/i18n/locale";
-import { getAllMachines, getFaqs, getPage, getPages, getSettings, isHindiReady, type PageSummary } from "@/lib/api";
+import { getMachineNames, getFaqs, getPage, getPages, getSettings, isHindiReady, type PageSummary } from "@/lib/api";
 import { prepareHtml } from "@/lib/html";
 import { redirectOrNotFound } from "@/lib/missing";
 import { pageMetadata } from "@/lib/seo";
@@ -45,13 +45,13 @@ export async function LandingPage({ params, kind }: { params: Params; kind: Kind
   const { locale, path, detail } = await load(params, kind);
   const { page, locale: language } = detail;
   const [common, footer, home, text, locations, faqs, machines, settings] = await Promise.all([
-    getTranslations("common"),
-    getTranslations("footer"),
-    getTranslations("home"),
-    getTranslations("solutions"),
-    getTranslations("locations"),
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "footer" }),
+    getTranslations({ locale, namespace: "home" }),
+    getTranslations({ locale, namespace: "solutions" }),
+    getTranslations({ locale, namespace: "locations" }),
     getFaqs({ page: page.slug }, language),
-    getAllMachines(locale),
+    getMachineNames(locale),
     getSettings(),
   ]);
   const trail = [
@@ -64,7 +64,7 @@ export async function LandingPage({ params, kind }: { params: Params; kind: Kind
       <PageIntro trail={trail} title={page.h1} intro={page.intro} lang={language}>
         <EnglishNote shown={language} />
       </PageIntro>
-      <div className="page pb-20">
+      <div className="page pb-20" data-revision={`page-${detail.id}-${detail.version}`}>
         <Prose lang={language} html={prepareHtml(detail.bodyHtml, locale).html} />
       </div>
       {detail.machines.length > 0 && (

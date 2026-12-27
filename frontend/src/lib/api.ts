@@ -7,7 +7,12 @@ const REFRESH_SECONDS = 3600;
 /** Visitors wait 10 seconds at most. A build waits until a server on a free plan has woken up. */
 const TIMEOUT_MS = process.env.NEXT_PHASE === "phase-production-build" ? 100_000 : 10_000;
 
-/** The names the API sends when something changes. */
+/**
+ * The names the API sends when something changes. The plain ones mean that lists, menus or addresses
+ * are different. The narrow ones mean a change that only a few pages show:
+ * - `category-…`: a machine of this category, on its own page, on similar ones and on cards
+ * - `page-…` and `post-…`: the text of one guide, city page or article
+ */
 export type Tag =
   | "division"
   | "category"
@@ -22,7 +27,10 @@ export type Tag =
   | "banner"
   | "media"
   | "settings"
-  | "redirect";
+  | "redirect"
+  | `category-${string}`
+  | `page-${string}`
+  | `post-${string}`;
 
 export interface CategoryView {
   slug: string;
@@ -70,7 +78,17 @@ export interface MachineCard {
   division: { slug: string; name: string };
   category: { slug: string; name: string };
   highlights: Spec[];
+  /** The main photo, or the first of the others. */
   image: Photo | null;
+  /** Name of our own 3D drawing that resembles this machine. */
+  drawnModel: string | null;
+}
+
+/** Enough for the list in the enquiry form. */
+export interface MachineName {
+  slug: string;
+  name: string;
+  category: { slug: string; name: string };
 }
 
 export interface MachineMedia extends Photo {
@@ -79,6 +97,9 @@ export interface MachineMedia extends Photo {
 }
 
 export interface MachineDetail {
+  id: number;
+  /** Goes up with every save. The admin panel looks for it on the page. */
+  version: number;
   card: MachineCard;
   locale: Locale;
   description: string | null;
@@ -111,6 +132,9 @@ export interface PageSummary {
 }
 
 export interface PageDetail {
+  id: number;
+  /** Goes up with every save. The admin panel looks for it on the page. */
+  version: number;
   page: PageSummary;
   locale: Locale;
   bodyHtml: string;
@@ -134,6 +158,9 @@ export interface PostSummary {
 }
 
 export interface PostDetail {
+  id: number;
+  /** Goes up with every save. The admin panel looks for it on the page. */
+  version: number;
   post: PostSummary;
   locale: Locale;
   bodyHtml: string;
@@ -218,25 +245,36 @@ export const getSettings = () => read<Settings>("/settings", ["settings"]);
 
 export const getDivisions = (locale: Locale) => read<DivisionView[]>(`/divisions?locale=${locale}`, CATALOGUE);
 
-export const getAllMachines = (locale: Locale) => readAll<MachineCard>(`/machines?locale=${locale}`, CATALOGUE);
+export const getMachineNames = (locale: Locale) => read<MachineName[]>(`/machine-names?locale=${locale}`, CATALOGUE);
 
-export const getIndustryMachines = (industry: string, locale: Locale) =>
-  readAll<MachineCard>(`/machines?industry=${part(industry)}&locale=${locale}`, [...CATALOGUE, "industry"]);
+/** For answers with cards of any machine. */
+async function cardTags(): Promise<Tag[]> {
+  const slugs = (await getMachineNames("en")).map((machine) => machine.category.slug);
+  return [...CATALOGUE, ...[...new Set(slugs)].map((slug): Tag => `category-${slug}`)];
+}
 
-export const getMachine = (slug: string, locale: Locale) =>
-  find<MachineDetail>(`/machines/${part(slug)}?locale=${locale}`, [...CATALOGUE, "industry"]);
+export const getMachines = async (locale: Locale) => readAll<MachineCard>(`/machines?locale=${locale}`, await cardTags());
+
+export const getIndustryMachines = async (industry: string, locale: Locale) =>
+  readAll<MachineCard>(`/machines?industry=${part(industry)}&locale=${locale}`, [...(await cardTags()), "industry"]);
+
+export async function getMachine(slug: string, locale: Locale): Promise<MachineDetail | null> {
+  const category = (await getMachineNames("en")).find((machine) => machine.slug === slug)?.category.slug;
+  const narrow: Tag[] = category ? [`category-${category}`] : [];
+  return find<MachineDetail>(`/machines/${part(slug)}?locale=${locale}`, [...CATALOGUE, "industry", ...narrow]);
+}
 
 export const getIndustries = (locale: Locale) => read<IndustryView[]>(`/industries?locale=${locale}`, ["industry"]);
 
 export const getPages = (locale: Locale) => read<PageSummary[]>(`/pages?locale=${locale}`, ["page"]);
 
-export const getPage = (slug: string, locale: Locale) =>
-  find<PageDetail>(`/pages/${part(slug)}?locale=${locale}`, ["page", ...CATALOGUE]);
+export const getPage = async (slug: string, locale: Locale) =>
+  find<PageDetail>(`/pages/${part(slug)}?locale=${locale}`, ["page", `page-${slug}`, ...(await cardTags())]);
 
 export const getPosts = (locale: Locale) => readAll<PostSummary>(`/blog/posts?locale=${locale}`, ARTICLES);
 
-export const getPost = (slug: string, locale: Locale) =>
-  find<PostDetail>(`/blog/posts/${part(slug)}?locale=${locale}`, [...ARTICLES, "machine"]);
+export const getPost = async (slug: string, locale: Locale) =>
+  find<PostDetail>(`/blog/posts/${part(slug)}?locale=${locale}`, [...ARTICLES, `post-${slug}`, ...(await cardTags())]);
 
 export const getBlogCategories = (locale: Locale) =>
   read<{ slug: string; name: string }[]>(`/blog/categories?locale=${locale}`, ["blog-category"]);
