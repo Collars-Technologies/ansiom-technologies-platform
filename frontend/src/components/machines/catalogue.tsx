@@ -5,6 +5,7 @@ import * as m from "motion/react-m";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/button";
+import { doEarlyTap } from "@/components/ui/early-taps";
 import { Link } from "@/i18n/navigation";
 import type { MachineCard as Machine } from "@/lib/api";
 import { searchMachines } from "@/lib/search";
@@ -72,7 +73,7 @@ export function Catalogue({ machines, categories }: Props) {
           onChange={(e) => show(category, e.target.value)}
           className="min-h-12 w-full max-w-xl rounded-input border border-control bg-white px-4 text-base text-ink"
         />
-        <div role="group" aria-label={t("filters")} className="mt-5 flex flex-wrap gap-2">
+        <div ref={doEarlyTap} role="group" aria-label={t("filters")} className="mt-5 flex flex-wrap gap-2">
           {chips.map((chip) => {
             const active = chip.slug === category;
             return (

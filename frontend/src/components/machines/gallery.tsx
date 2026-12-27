@@ -1,5 +1,6 @@
 "use client";
 
+import { doEarlyTap } from "@/components/ui/early-taps";
 import { Picture } from "@/components/ui/picture";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -26,7 +27,7 @@ export function Gallery({ photos, name }: { photos: PhotoData[]; name: string })
         />
       </div>
       {photos.length > 1 && (
-        <ul className="mt-3 flex gap-3 overflow-x-auto p-1">
+        <ul ref={doEarlyTap} className="mt-3 flex gap-3 overflow-x-auto p-1">
           {photos.map((small, i) => (
             <li key={small.url}>
               <button

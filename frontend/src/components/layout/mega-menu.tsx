@@ -1,6 +1,7 @@
 "use client";
 
-import { type FocusEvent, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type FocusEvent, type KeyboardEvent, type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
+import { doEarlyTap } from "@/components/ui/early-taps";
 import { ChevronIcon } from "@/components/ui/icons";
 import { usePathname } from "@/i18n/navigation";
 
@@ -45,9 +46,14 @@ export function MegaMenu({ label, children }: { label: string; children: ReactNo
     if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close();
   };
 
+  const started = useCallback((element: HTMLDivElement | null) => {
+    root.current = element;
+    doEarlyTap(element);
+  }, []);
+
   return (
     <div
-      ref={root}
+      ref={started}
       onKeyDown={onKeyDown}
       onBlur={onBlur}
       onPointerEnter={(e) => e.pointerType === "mouse" && hover(true)}

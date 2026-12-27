@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { doEarlyTap } from "@/components/ui/early-taps";
 
 /** A running line of words. It has a pause button, because it never stops by itself. */
 export function Marquee({ label, items }: { label: string; items: string[] }) {
@@ -18,7 +19,7 @@ export function Marquee({ label, items }: { label: string; items: string[] }) {
     </ul>
   );
   return (
-    <section aria-label={label} className="flex items-center border-y border-line bg-white">
+    <section ref={doEarlyTap} aria-label={label} className="flex items-center border-y border-line bg-white">
       <div className="flex flex-1 overflow-hidden py-5" data-paused={paused || undefined}>
         {line(false)}
         {line(true)}

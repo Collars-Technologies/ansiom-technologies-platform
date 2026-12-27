@@ -13,7 +13,7 @@
 - An ordinary save can no longer change the address of anything that was ever public.
 
 ### Fixed
-- B-38 to B-51 in the [bug list](docs/qa/02-bug-report.md).
+- B-38 to B-52 in the [bug list](docs/qa/02-bug-report.md).
 
 ## Tested with the real Neon and R2 (2026-12-26)
 

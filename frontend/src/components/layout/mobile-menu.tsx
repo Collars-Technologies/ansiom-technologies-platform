@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { type MouseEvent, type ReactNode, useRef } from "react";
+import { doEarlyTap } from "@/components/ui/early-taps";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 
 /** The browser's own dialog keeps the focus inside, closes on Escape and returns the focus. */
@@ -12,7 +13,7 @@ export function MobileMenu({ children }: { children: ReactNode }) {
     if ((e.target as Element).closest("a")) dialog.current?.close();
   };
   return (
-    <div className="lg:hidden">
+    <div ref={doEarlyTap} className="lg:hidden">
       <button
         type="button"
         aria-label={t("open")}

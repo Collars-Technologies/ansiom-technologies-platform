@@ -1,29 +1,29 @@
-"use client";
-
-import { useEffect } from "react";
+/**
+ * On a slow phone the buttons are visible seconds before their part of the page has started, and a tap
+ * on them would be lost. This small script runs while the page is still arriving and keeps the last one.
+ * Every part starts at its own moment, so a tap waits for the part that it belongs to.
+ */
+const LISTEN = `(function(){var s=window.earlyTaps={started:new WeakSet()};document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");for(var n=b;n;n=n.parentElement)if(s.started.has(n))return;if(b)s.button=b},true)})()`;
 
 declare global {
   interface Window {
-    earlyTap?: { button?: HTMLButtonElement; note: (e: Event) => void };
+    earlyTaps?: { started: WeakSet<Element>; button?: HTMLButtonElement };
   }
 }
 
-/**
- * Runs while the page is still arriving. On a slow phone the buttons are visible seconds before the
- * page has started, and a tap on them would be lost.
- */
-const LISTEN = `window.earlyTap={note:function(e){var b=e.target.closest&&e.target.closest("button");if(b)window.earlyTap.button=b}};document.addEventListener("click",window.earlyTap.note,true)`;
-
 export const RememberEarlyTaps = () => <script dangerouslySetInnerHTML={{ __html: LISTEN }} />;
 
-/** Does what the last early tap asked for, once the page has started. */
-export function DoEarlyTap() {
-  useEffect(() => {
-    const early = window.earlyTap;
-    if (!early) return;
-    delete window.earlyTap;
-    document.removeEventListener("click", early.note, true);
-    if (early.button?.isConnected) early.button.click();
-  }, []);
-  return null;
+/**
+ * Use as the `ref` of a part with buttons. React calls it at the moment the part has started. From then
+ * on its buttons work by themselves, and a tap that came too early is done now.
+ */
+export function doEarlyTap(part: HTMLElement | null) {
+  const taps = window.earlyTaps;
+  if (!part || !taps) return;
+  taps.started.add(part);
+  const button = taps.button;
+  if (!button || !part.contains(button)) return;
+  taps.button = undefined;
+  // After React has finished what it is doing.
+  setTimeout(() => button.isConnected && button.click());
 }

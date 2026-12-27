@@ -161,23 +161,46 @@ test("the menu works with keyboard or finger", async ({ page, browserName }) => 
   await expect(machines).toBeHidden();
 });
 
-test("a tap before the page has started is not lost", async ({ page }) => {
-  test.skip(!isPhone(), "The menu button is on phones");
-  let arrive = () => {};
-  const code = new Promise<void>((done) => (arrive = done));
+test.describe("a tap before the page has started is not lost", () => {
   // A slow phone: the page is visible, its code arrives later.
-  await page.route("**/_next/static/**/*.js", async (route) => {
-    await code;
-    await route.continue();
+  async function openWithoutCode(page: Page, path: string) {
+    let arrive = () => {};
+    const code = new Promise<void>((done) => (arrive = done));
+    await page.route("**/_next/static/**/*.js", async (route) => {
+      await code;
+      await route.continue();
+    });
+    await page.goto(path, { waitUntil: "commit" });
+    return arrive;
+  }
+
+  test("the menu", async ({ page }) => {
+    test.skip(!isPhone(), "The menu button is on phones");
+    const arrive = await openWithoutCode(page, "/");
+    await page.getByRole("button", { name: en.nav.open }).click();
+    await expect(page.getByRole("dialog")).toBeHidden();
+    arrive();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    // Once only: closing it keeps it closed.
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
   });
-  await page.goto("/", { waitUntil: "commit" });
-  await page.getByRole("button", { name: en.nav.open }).click();
-  await expect(page.getByRole("dialog")).toBeHidden();
-  arrive();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  // Once only: closing it keeps it closed.
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toBeHidden();
+
+  test("a filter", async ({ page }) => {
+    const arrive = await openWithoutCode(page, "/machines");
+    await page.getByRole("button", { name: /^Stone CNC Lathes/ }).click();
+    arrive();
+    await expect(page.locator("main article")).toHaveCount(4);
+    await expect(page).toHaveURL(/category=lathes/);
+  });
+
+  test("a photo", async ({ page }) => {
+    const arrive = await openWithoutCode(page, MACHINE);
+    const second = page.getByRole("button", { name: "Show photo 2" });
+    await second.click();
+    arrive();
+    await expect(second).toHaveAttribute("aria-pressed", "true");
+  });
 });
 
 test("the language switch keeps the page", async ({ page }) => {

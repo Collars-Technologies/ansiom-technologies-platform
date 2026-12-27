@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { type ComponentType, type ReactNode, type Ref, useCallback, useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/button";
+import { doEarlyTap } from "@/components/ui/early-taps";
 import { ArButton } from "./ar-button";
 import { hasWebGL, isCapable, prefersStill, whenIdle } from "./device";
 import type { LoadedModel } from "./load-model";
@@ -112,7 +113,7 @@ export function MachineViewer({ url, name, illustrative, hotspots, children }: P
   const percent = Math.round(progress * 100);
 
   return (
-    <div className="overflow-hidden rounded-card border border-line bg-white">
+    <div ref={doEarlyTap} className="overflow-hidden rounded-card border border-line bg-white">
       <div
         ref={stage}
         role="group"
